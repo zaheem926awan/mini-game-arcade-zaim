@@ -288,8 +288,14 @@ ${GA_SNIPPET}  <title>${esc(title)}</title>
   <meta property="og:site_name" content="Neo Arcade Vault">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(c.metaDesc)}">
+  <meta property="og:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Neo Arcade Vault — 10 free online mini-games">
   <meta property="og:url" content="${url}">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
+  <meta name="twitter:image:alt" content="Neo Arcade Vault — 10 free online mini-games">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(c.metaDesc)}">
 
