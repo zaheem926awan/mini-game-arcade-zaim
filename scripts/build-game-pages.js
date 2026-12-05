@@ -272,19 +272,23 @@ function page(game) {
   <meta name="description" content="${esc(c.metaDesc)}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${url}">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Neo Arcade Vault">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(c.metaDesc)}">
-  <meta property="og:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
+  <meta property="og:image" content="${ORIGIN}/assets/neo-arcade-vault-social.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Neo Arcade Vault — 10 free online mini-games">
   <meta property="og:url" content="${url}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
+  <meta name="twitter:image" content="${ORIGIN}/assets/neo-arcade-vault-social.jpg">
   <meta name="twitter:image:alt" content="Neo Arcade Vault — 10 free online mini-games">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(c.metaDesc)}">
