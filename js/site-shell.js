@@ -77,6 +77,191 @@
     });
   }
 
+
+
+  /**
+   * Privacy-first consent controls.
+   * Non-essential analytics and advertising scripts are not requested until
+   * the visitor makes an affirmative choice. Essential game functionality is
+   * unaffected.
+   */
+  const CONSENT_KEY = 'nav-cookie-consent-v1';
+  const GA4_ID = 'G-LJY94260LN';
+  const ADSENSE_CLIENT = 'ca-pub-8741071461836921';
+  const ADSTERRA_SRC = 'https://bauval.org/21/f5643e09b3751077037f15de9a136f69';
+
+  function readConsent() {
+    try {
+      const raw = root.localStorage.getItem(CONSENT_KEY);
+      if (!raw) return null;
+      const value = JSON.parse(raw);
+      if (!value || value.version !== 1 ||
+          typeof value.analytics !== 'boolean' ||
+          typeof value.advertising !== 'boolean') return null;
+      return value;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function loadAnalytics() {
+    if (root.__navAnalyticsLoaded) return;
+    root.__navAnalyticsLoaded = true;
+    root.dataLayer = root.dataLayer || [];
+    root.gtag = function () { root.dataLayer.push(arguments); };
+    root.gtag('js', new Date());
+    root.gtag('config', GA4_ID);
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
+    document.head.appendChild(script);
+  }
+
+  function loadAdvertising() {
+    // Adsterra Native Banner is used on the Games directory only.
+    const adsterraContainer = document.getElementById('container-f5643e09b3751077037f15de9a136f69');
+    if (adsterraContainer && !root.__navAdsterraLoaded) {
+      root.__navAdsterraLoaded = true;
+      const adScript = document.createElement('script');
+      adScript.async = true;
+      adScript.fetchPriority = 'high';
+      adScript.setAttribute('data-cfasync', 'false');
+      adScript.src = ADSTERRA_SRC;
+      document.head.appendChild(adScript);
+    }
+
+    // The existing AdSense client is loaded on the homepage only.
+    if ((location.pathname === '/' || location.pathname === '/index.html') && !root.__navAdSenseLoaded) {
+      root.__navAdSenseLoaded = true;
+      const adsense = document.createElement('script');
+      adsense.async = true;
+      adsense.crossOrigin = 'anonymous';
+      adsense.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT;
+      document.head.appendChild(adsense);
+    }
+  }
+
+  function saveConsent(analytics, advertising) {
+    const value = {
+      version: 1,
+      analytics: Boolean(analytics),
+      advertising: Boolean(advertising),
+      savedAt: new Date().toISOString()
+    };
+    try {
+      root.localStorage.setItem(CONSENT_KEY, JSON.stringify(value));
+    } catch (_) {
+      // If storage is unavailable, do not enable optional scripts for this visit.
+      return false;
+    }
+    if (value.analytics) loadAnalytics();
+    if (value.advertising) loadAdvertising();
+    return true;
+  }
+
+  function initConsentUI() {
+    if (!document.body || document.getElementById('nav-cookie-consent')) return;
+
+    const saved = readConsent();
+    if (saved) {
+      if (saved.analytics) loadAnalytics();
+      if (saved.advertising) loadAdvertising();
+    }
+
+    const rootEl = document.createElement('section');
+    rootEl.id = 'nav-cookie-consent';
+    rootEl.className = 'nav-cookie-consent';
+    rootEl.setAttribute('aria-label', 'Cookie and privacy choices');
+    rootEl.innerHTML = `
+      <div class="nav-cookie-card" role="region" aria-labelledby="nav-cookie-title">
+        <div class="nav-cookie-copy">
+          <p class="nav-cookie-eyebrow">YOUR PRIVACY</p>
+          <h2 id="nav-cookie-title">Your choice matters</h2>
+          <p>We use essential browser storage to make the games work. With your permission, we also use analytics to understand site usage and advertising services to support the arcade. You can accept, reject, or customize optional services. <a href="/privacy-policy">Read our Privacy Policy</a>.</p>
+        </div>
+        <div class="nav-cookie-actions">
+          <button type="button" class="nav-cookie-btn nav-cookie-accept" data-consent-action="accept">Accept all</button>
+          <button type="button" class="nav-cookie-btn nav-cookie-reject" data-consent-action="reject">Reject optional</button>
+          <button type="button" class="nav-cookie-link" data-consent-action="settings" aria-expanded="false">Cookie settings</button>
+        </div>
+        <div class="nav-cookie-settings" hidden>
+          <div class="nav-cookie-setting-row">
+            <div><strong>Essential storage</strong><small>Required for core site and game features. Always active.</small></div>
+            <span class="nav-cookie-required">Always on</span>
+          </div>
+          <label class="nav-cookie-setting-row" for="nav-consent-analytics">
+            <span><strong>Analytics</strong><small>Helps us understand visits and improve the site (Google Analytics 4).</small></span>
+            <input id="nav-consent-analytics" type="checkbox">
+          </label>
+          <label class="nav-cookie-setting-row" for="nav-consent-advertising">
+            <span><strong>Advertising</strong><small>Allows advertising services such as Adsterra and Google AdSense to load.</small></span>
+            <input id="nav-consent-advertising" type="checkbox">
+          </label>
+          <p class="nav-cookie-note">If a service has already loaded on this page, a changed choice takes full effect on your next page load.</p>
+          <button type="button" class="nav-cookie-btn nav-cookie-save" data-consent-action="save">Save my choices</button>
+        </div>
+      </div>
+    `;
+
+    const reopen = document.createElement('button');
+    reopen.type = 'button';
+    reopen.id = 'nav-cookie-reopen';
+    reopen.className = 'nav-cookie-reopen';
+    reopen.textContent = 'Cookie settings';
+    reopen.setAttribute('aria-label', 'Reopen cookie settings');
+
+    document.body.appendChild(rootEl);
+    document.body.appendChild(reopen);
+
+    const settings = rootEl.querySelector('.nav-cookie-settings');
+    const analyticsInput = rootEl.querySelector('#nav-consent-analytics');
+    const advertisingInput = rootEl.querySelector('#nav-consent-advertising');
+
+    function showBanner(show) {
+      rootEl.hidden = !show;
+      reopen.hidden = show;
+    }
+    function openSettings() {
+      settings.hidden = false;
+      const btn = rootEl.querySelector('[data-consent-action="settings"]');
+      btn.setAttribute('aria-expanded', 'true');
+      const current = readConsent();
+      analyticsInput.checked = current ? current.analytics : false;
+      advertisingInput.checked = current ? current.advertising : false;
+    }
+
+    if (saved) showBanner(false);
+    else showBanner(true);
+
+    rootEl.addEventListener('click', function (event) {
+      const button = event.target.closest('[data-consent-action]');
+      if (!button) return;
+      const action = button.getAttribute('data-consent-action');
+      if (action === 'accept') {
+        if (saveConsent(true, true)) showBanner(false);
+      } else if (action === 'reject') {
+        if (saveConsent(false, false)) showBanner(false);
+      } else if (action === 'settings') {
+        openSettings();
+      } else if (action === 'save') {
+        if (saveConsent(analyticsInput.checked, advertisingInput.checked)) showBanner(false);
+      }
+    });
+
+    reopen.addEventListener('click', function () {
+      showBanner(true);
+      openSettings();
+    });
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initConsentUI, { once: true });
+    } else {
+      initConsentUI();
+    }
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { SiteShell };
   }
