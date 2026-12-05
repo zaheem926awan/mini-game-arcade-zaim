@@ -1034,6 +1034,84 @@ test('SEO and consent: ad/analytics loaders are deferred while Search Console an
   assert(shell.includes('data-consent-action="settings"'), 'visitor must be able to customize optional services');
 });
 
+// ---------------------------------------------------------------------------
+// Favicon and homepage search appearance regression checks
+// ---------------------------------------------------------------------------
+const SEO_FAVICON_PAGES = Object.keys(PAGES)
+  .concat(fs.readdirSync(path.join(ROOT, 'game')).filter(f => f.endsWith('.html')).sort().map(f => 'game/' + f))
+  .concat(fs.readdirSync(path.join(ROOT, 'play')).filter(f => f.endsWith('.html')).sort().map(f => 'play/' + f));
+const SEO_ICON_HREFS = ['/favicon.ico', '/favicon.svg', '/favicon-32x32.png', '/favicon-16x16.png', '/apple-touch-icon.png'];
+const SEO_HEAD = (f) => read(f).split('<head>')[1].split('</head>')[0];
+const SEO_PNG = (f) => { const b = fs.readFileSync(path.join(ROOT, f)); assert.strictEqual(b.slice(1, 4).toString(), 'PNG', f + ' must be PNG'); return { width: b.readUInt32BE(16), height: b.readUInt32BE(20), colorType: b[25] }; };
+
+test('Favicon assets exist and have the required formats and dimensions', () => {
+  for (const f of SEO_ICON_HREFS) assert(fs.existsSync(path.join(ROOT, f.slice(1))), f + ' is missing');
+  const ico = fs.readFileSync(path.join(ROOT, 'favicon.ico'));
+  assert.strictEqual(ico.readUInt16LE(0), 0, 'ICO reserved header');
+  assert.strictEqual(ico.readUInt16LE(2), 1, 'ICO type header');
+  const sizes = [];
+  for (let i = 0; i < ico.readUInt16LE(4); i++) sizes.push(ico[6 + i * 16] || 256);
+  assert.deepStrictEqual(sizes.sort((a, b) => a - b), [16, 32, 48]);
+  assert.deepStrictEqual([SEO_PNG('favicon-16x16.png').width, SEO_PNG('favicon-16x16.png').height], [16, 16]);
+  assert.deepStrictEqual([SEO_PNG('favicon-32x32.png').width, SEO_PNG('favicon-32x32.png').height], [32, 32]);
+  const apple = SEO_PNG('apple-touch-icon.png');
+  assert.deepStrictEqual([apple.width, apple.height], [180, 180]);
+  assert.strictEqual(apple.colorType, 2, 'Apple touch icon must be opaque RGB');
+  const svg = read('favicon.svg');
+  assert(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"') && svg.includes('viewBox="0 0 64 64"'));
+  assert(!svg.includes('<script') && !svg.includes('<image') && !svg.includes('<text') && !svg.includes('href='));
+});
+
+test('All 27 HTML pages reference the same five root-absolute favicon assets exactly once', () => {
+  assert.strictEqual(SEO_FAVICON_PAGES.length, 27);
+  for (const f of SEO_FAVICON_PAGES) {
+    const head = SEO_HEAD(f);
+    const links = head.split('<link ').slice(1).map(x => '<link ' + x.split('>')[0] + '>').filter(x => x.includes('rel="icon"') || x.includes('rel="apple-touch-icon"'));
+    assert.strictEqual(links.length, 5, f + ': expected five icon links');
+    const hrefs = links.map(l => l.split('href="')[1].split('"')[0]);
+    assert.deepStrictEqual(hrefs.slice().sort(), SEO_ICON_HREFS.slice().sort(), f + ': incorrect icon set');
+    assert.strictEqual(new Set(hrefs).size, 5, f + ': duplicate icon reference');
+    for (const href of hrefs) {
+      assert(href.startsWith('/') && !href.startsWith('//'), f + ': icon path must be root-absolute');
+      assert(fs.existsSync(path.join(ROOT, href.slice(1))), f + ': missing ' + href);
+    }
+  }
+});
+
+test('Homepage Google, Open Graph, Twitter and WebSite metadata use the approved title and description', () => {
+  const h = SEO_HEAD('index.html');
+  const title = 'Neo Arcade Vault | Free Online Arcade Games';
+  const desc = h.split('<meta name="description" content="')[1].split('"')[0];
+  assert(h.includes('<title>' + title + '</title>'));
+  assert(desc && desc.length >= 120 && desc.length <= 160);
+  for (const word of ['10 free', 'puzzle', 'action', 'casual', 'classic']) assert(desc.includes(word));
+  assert(h.includes('<meta property="og:title" content="' + title + '">'));
+  assert(h.includes('<meta name="twitter:title" content="' + title + '">'));
+  assert(h.includes('<meta property="og:description" content="' + desc + '">'));
+  assert(h.includes('<meta name="twitter:description" content="' + desc + '">'));
+  const jsonStart = h.indexOf('<script type="application/ld+json">') + '<script type="application/ld+json">'.length;
+  const jsonEnd = h.indexOf('</script>', jsonStart);
+  const data = JSON.parse(h.slice(jsonStart, jsonEnd));
+  assert.strictEqual(data['@type'], 'WebSite');
+  assert.strictEqual(data.name, 'Neo Arcade Vault');
+  assert.strictEqual(data.url, ORIGIN + '/');
+  assert(data.description.includes('10 puzzle, action, casual and classic games'));
+});
+
+test('Favicon generator and crawler rules retain root icon paths', () => {
+  const gen = read('scripts/build-game-pages.js');
+  for (const href of SEO_ICON_HREFS) assert(gen.includes('href="' + href + '"'), 'generator missing ' + href);
+  assert(!gen.includes('data:image/svg+xml'));
+  assert(!read('robots.txt').includes('Disallow:'));
+});
+
+test('Privacy policy accurately describes the basic cookie-choice panel without claiming certified CMP status', () => {
+  const policy = read('privacy-policy.html');
+  assert(policy.includes('basic cookie-choice panel'));
+  assert(policy.includes('not a certified Consent Management Platform (CMP)'));
+  assert(!policy.includes('This website does not currently have a consent-management tool.'));
+});
+
 console.log(`\nResults: ${passed}/${total} tests passed.`);
 
 // Report: domain status (placeholders are now a hard test failure above)
