@@ -307,26 +307,22 @@ test('Privacy Policy discloses Formspree, Vercel, Google Fonts, Google Analytics
   assert(/Last updated: \d{1,2} [A-Z][a-z]+ 20\d\d/.test(t), 'must show a Last updated date');
 });
 
-test('Advertising and consent are described as planned, never as already running', () => {
+test('Advertising and consent disclosures match the consent-gated Adsterra setup', () => {
   const privacy = mainText('privacy-policy.html');
   const terms = mainText('terms.html');
   const about = mainText('about.html');
-  assert(/does not display advertising/.test(privacy), 'privacy: must say no advertising is displayed yet');
-  assert(/No consent-management tool is installed/.test(privacy), 'privacy: must say no consent tool is installed');
-  assert(/Before any advertising goes live, we will update this policy/.test(privacy), 'privacy: must promise an update before ads go live');
-  assert(/no advertising is shown/.test(terms), 'terms: must say no advertising is shown yet');
-  assert(/does not display any advertising/.test(about), 'about: must say no advertising is displayed yet');
+  assert(/Adsterra/.test(privacy) && /cookie-choice panel/.test(privacy), 'privacy: disclose Adsterra and the cookie-choice panel');
+  assert(/does not load Google Analytics 4, Google AdSense or the Adsterra advertising script/.test(privacy), 'privacy: explain optional scripts wait for consent');
+  assert(/nav-cookie-consent-v1/.test(privacy), 'privacy: disclose the saved preference key');
+  assert(/Native Banner advertisement from Adsterra/.test(terms), 'terms: disclose the Games directory ad');
+  assert(/Native Banner advertisement from Adsterra/.test(about), 'about: disclose the Games directory ad');
+  assert(/Cookie settings/.test(terms) && /Cookie settings/.test(about), 'legal/about pages must explain how to change ad preferences');
   const forbidden = [
-    /we (currently )?(use|run|show|display|serve) (Google )?AdSense/i,
-    /ads are (currently )?(shown|displayed|served|running)/i,
-    /our (consent|cookie)[- ](management )?(tool|banner|platform) (is|has been) (installed|enabled|in place)/i,
-    /(footer|privacy settings) link (to|that lets|which lets)/i,
-    /you can (change|withdraw|manage) (your )?consent (at any time )?(using|via|through) the/i,
     /fully compliant|guarantee[sd]? (approval|compliance)/i
   ];
   for (const f of LEGAL_PAGES) {
     const t = mainText(f);
-    for (const re of forbidden) assert(!re.test(t), `${f}: contains a premature or unsafe claim matching ${re}`);
+    for (const re of forbidden) assert(!re.test(t), `${f}: contains an unsafe compliance claim matching ${re}`);
   }
 });
 
@@ -503,13 +499,13 @@ test('Play guides: structured data (VideoGame, BreadcrumbList, FAQPage) is valid
   }
 });
 
-test('Play guides: no ads, third-party scripts besides GA4, fake ratings, play counts or embedded games', () => {
+test('Play guides: no ads, no optional third-party scripts before consent, fake ratings, play counts or embedded games', () => {
   for (const slug of Object.values(PLAY_SLUGS)) {
     const h = playHtml(slug);
     assert(!/adsbygoogle|googlesyndication|doubleclick|adsense/i.test(h), `${slug}: advertising code found`);
     const scripts = [...h.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m => m[1]);
-    assert.deepStrictEqual(scripts, ['https://www.googletagmanager.com/gtag/js?id=G-LJY94260LN', '/js/site-shell.js'], `${slug}: only the GA4 tag and site-shell.js may be loaded`);
-    assert.strictEqual((h.match(/gtag\('config'/g) || []).length, 1, `${slug}: GA4 config must appear exactly once`);
+    assert.deepStrictEqual(scripts, ['/js/site-shell.js'], `${slug}: only the site shell is loaded before consent`);
+    assert(!/googletagmanager\.com|gtag\('config'/i.test(h), `${slug}: GA4 must wait for analytics consent`);
     assert(!/<canvas|js\/arcade\.js|js\/games\/|js\/game\.js/.test(h), `${slug}: games must not be embedded in Phase 1`);
     const text = mainText(`play/${slug}.html`);
     assert(!/\b(\d{1,3}(,\d{3})+|\d{3,}|\d+(\.\d+)?\s*(million|thousand|k))\+?\s*(players|plays|downloads|reviews|users|votes)\b/i.test(text), `${slug}: contains a play-count style claim`);
@@ -855,14 +851,14 @@ test('Game pages: internal links, assets and in-page anchors resolve', () => {
   }
 });
 
-test('Game pages: no ads, no ads, only the GA4 tag as third-party script', () => {
+test('Game pages: optional analytics and advertising scripts wait for visitor consent', () => {
   for (const slug of Object.values(PLAY_SLUGS)) {
     const h = gameHtml(slug);
-    assert(!/adsbygoogle|googlesyndication|doubleclick|google-analytics|fbq\(/i.test(h), `${slug}: ad/other tracking code found`);
-    assert.strictEqual((h.match(/gtag\('config'/g) || []).length, 1, `${slug}: GA4 config must appear exactly once`);
+    assert(!/adsbygoogle|googlesyndication|doubleclick|google-analytics|fbq\(|googletagmanager\.com/i.test(h), `${slug}: optional third-party script found before consent`);
+    assert(!/gtag\('config'/i.test(h), `${slug}: GA4 config must not run before consent`);
     const scripts = [...h.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m => m[1]);
-    assert.strictEqual(scripts[0], 'https://www.googletagmanager.com/gtag/js?id=G-LJY94260LN', `${slug}: GA4 tag must load first`);
-    assert(scripts.slice(1).every(s => s.startsWith('/js/')), `${slug}: only same-site scripts allowed besides GA4`);
+    assert(scripts.every(s => s.startsWith('/js/')), `${slug}: only same-site scripts may load before consent`);
+    assert(h.includes('/js/site-shell.js'), `${slug}: consent manager must be present`);
   }
 });
 
@@ -1023,19 +1019,19 @@ test('SEO: canonical, robots and structured data on game pages are consistent', 
   }
 });
 
-test('SEO: AdSense, GA4, Search Console, ads.txt, robots.txt and sitemap configuration are untouched', () => {
+test('SEO and consent: ad/analytics loaders are deferred while Search Console and crawl files stay intact', () => {
   const idx = read('index.html');
-  assert(idx.includes('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8741071461836921'), 'AdSense script must stay on index.html');
+  const shell = read('js/site-shell.js');
+  assert(!idx.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'), 'AdSense must not load before consent');
+  assert(shell.includes('ca-pub-8741071461836921'), 'consent manager must retain the AdSense client');
+  assert(shell.includes('G-LJY94260LN'), 'consent manager must retain the GA4 measurement ID');
   assert(idx.includes('name="google-site-verification" content="EUzjwsrCJ7rOlLMAv9V49wVVUIMJ9vyyOce6aKRHFRs"'), 'Search Console tag must stay');
   assert.strictEqual(read('ads.txt').trim(), 'google.com, pub-8741071461836921, DIRECT, f08c47fec0942fa0');
   assert.strictEqual(read('robots.txt').trim(), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml`);
   assert.strictEqual((read('sitemap.xml').match(/<loc>/g) || []).length, 26, 'sitemap must keep its 26 URLs');
-  for (const g of Object.values(PLAY_SLUGS)) {
-    const h = gameHtml(g);
-    assert.strictEqual((h.match(/googletagmanager\.com\/gtag\/js\?id=G-LJY94260LN/g) || []).length, 1, `${g}: GA4 loader exactly once`);
-    assert.strictEqual((h.match(/gtag\('config', 'G-LJY94260LN'\)/g) || []).length, 1, `${g}: GA4 config exactly once`);
-    assert(!/pagead2\.googlesyndication|adsbygoogle/.test(h), `${g}: game pages must not gain ad code as part of the SEO change`);
-  }
+  assert(shell.includes('nav-cookie-consent-v1'), 'consent preference must persist');
+  assert(shell.includes('data-consent-action="reject"'), 'visitor must be able to reject optional services');
+  assert(shell.includes('data-consent-action="settings"'), 'visitor must be able to customize optional services');
 });
 
 console.log(`\nResults: ${passed}/${total} tests passed.`);

@@ -954,3 +954,141 @@ svg.ico { flex: none; vertical-align: middle; }
 .game-page-info { display: flex; flex-direction: column; gap: 20px; }
 .game-details-box a { color: var(--cyan); }
 .game-details-box a:hover { text-decoration: none; }
+
+
+/* ==========================================================================
+   Privacy / cookie consent controls
+   ========================================================================== */
+.nav-cookie-consent[hidden],
+.nav-cookie-reopen[hidden] { display: none !important; }
+
+.nav-cookie-consent {
+  position: fixed;
+  z-index: 9999;
+  inset: auto 18px 18px 18px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  font-family: var(--f-body, 'Instrument Sans', sans-serif);
+}
+.nav-cookie-card {
+  width: min(100%, 980px);
+  max-height: min(78vh, 720px);
+  overflow: auto;
+  padding: 22px 24px;
+  color: #f4eee3;
+  background: rgba(19, 18, 16, .97);
+  border: 1px solid rgba(214, 255, 61, .28);
+  border-radius: 16px;
+  box-shadow: 0 18px 70px rgba(0, 0, 0, .48);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px 26px;
+  pointer-events: auto;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.nav-cookie-copy { min-width: 0; }
+.nav-cookie-eyebrow {
+  margin: 0 0 6px;
+  color: #d6ff3d;
+  font: 700 10px/1.2 var(--f-mono, monospace);
+  letter-spacing: .16em;
+}
+.nav-cookie-copy h2 {
+  margin: 0 0 7px;
+  color: #f4eee3;
+  font: 700 22px/1.15 var(--f-display, sans-serif);
+}
+.nav-cookie-copy p:not(.nav-cookie-eyebrow) {
+  margin: 0;
+  max-width: 68ch;
+  color: #c3bdb2;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.nav-cookie-copy a { color: #d6ff3d; text-decoration: underline; text-underline-offset: 3px; }
+.nav-cookie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.nav-cookie-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(244, 238, 227, .22);
+  border-radius: 9px;
+  background: #24221e;
+  color: #f4eee3;
+  font: 700 12px/1 var(--f-body, sans-serif);
+  cursor: pointer;
+}
+.nav-cookie-btn:hover { border-color: rgba(244, 238, 227, .6); }
+.nav-cookie-accept { color: #11130b; background: #d6ff3d; border-color: #d6ff3d; }
+.nav-cookie-accept:hover { background: #e2ff70; border-color: #e2ff70; }
+.nav-cookie-link {
+  padding: 8px 4px;
+  border: 0;
+  background: transparent;
+  color: #d6ff3d;
+  font: 700 12px/1 var(--f-body, sans-serif);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.nav-cookie-settings {
+  grid-column: 1 / -1;
+  padding-top: 15px;
+  border-top: 1px solid rgba(244, 238, 227, .13);
+}
+.nav-cookie-settings[hidden] { display: none; }
+.nav-cookie-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(244, 238, 227, .1);
+  color: #f4eee3;
+  cursor: pointer;
+}
+.nav-cookie-setting-row strong,
+.nav-cookie-setting-row small { display: block; }
+.nav-cookie-setting-row strong { font-size: 13px; }
+.nav-cookie-setting-row small { margin-top: 3px; color: #aaa397; font-size: 12px; line-height: 1.4; }
+.nav-cookie-setting-row input { width: 18px; height: 18px; accent-color: #d6ff3d; flex: none; }
+.nav-cookie-required { color: #d6ff3d; font: 700 11px var(--f-mono, monospace); white-space: nowrap; }
+.nav-cookie-save { margin-top: 14px; }
+.nav-cookie-reopen {
+  position: fixed;
+  z-index: 9998;
+  left: 14px;
+  bottom: 14px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(214, 255, 61, .4);
+  border-radius: 999px;
+  background: rgba(19, 18, 16, .92);
+  color: #d6ff3d;
+  font: 700 11px var(--f-body, sans-serif);
+  cursor: pointer;
+  box-shadow: 0 5px 24px rgba(0, 0, 0, .28);
+}
+.nav-cookie-reopen:hover { background: #24221e; }
+@media (max-width: 700px) {
+  .nav-cookie-consent { inset: auto 10px 10px; }
+  .nav-cookie-card { grid-template-columns: 1fr; gap: 14px; padding: 18px; max-height: 82vh; }
+  .nav-cookie-copy h2 { font-size: 20px; }
+  .nav-cookie-actions { justify-content: flex-start; }
+  .nav-cookie-btn { flex: 1 1 auto; }
+  .nav-cookie-link { flex: 1 1 100%; text-align: left; }
+  .nav-cookie-reopen { left: 10px; bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-cookie-consent *, .nav-cookie-reopen { transition: none !important; }
+}
+
+.nav-cookie-note { margin: 12px 0 0; color: #aaa397; font-size: 11px; line-height: 1.45; }
