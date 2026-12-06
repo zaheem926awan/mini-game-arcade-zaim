@@ -56,17 +56,17 @@ const GAMES = {
   },
   'snake': {
     seoTitle: 'Play Neon Snake: Free Online Snake Game',
-    metaDesc: 'Play Neon Snake free online: steer a glowing snake around a 22 x 22 grid, eat apples, catch golden stars and avoid the walls. Keyboard, swipe or D-pad controls.',
-    quickStart: 'You start with a three-cell snake heading right and one red apple on the board. Each apple is worth 10 points, and a step only gets shorter after every third apple, so the early game is the time to settle into a routine. Your first golden star, worth 50 points, shows up after your fifth apple.',
+    metaDesc: 'Play Neon Snake free online: four modes, four arenas, Energy Shift and combo scoring. Steer with the keyboard, swipe or D-pad. No download or sign-up needed.',
+    quickStart: 'Pick a mode and an arena, then press PLAY. You start with a three-cell snake heading right and one red apple on the board. Each apple is worth 10 points, and chaining pickups within 3.5 seconds raises your multiplier. Collect blue energy orbs and press Space to try Energy Shift.',
     deviceNote: 'On a computer, use the keyboard or click the on-screen D-pad. The mouse cannot steer on the board itself.',
-    closing: 'Neon Snake is free, runs in your browser and needs no download or account. Your best score stays on your own device.',
+    closing: 'Neon Snake is free, runs in your browser and needs no download or account. Your best scores and progress stay on your own device.',
     intro: [
-      'Neon Snake moves one cell per step on a 22 x 22 board with solid walls. Every apple makes the snake longer and the game faster, and one crash ends the run.',
-      'After every fifth apple a golden star appears for six seconds, worth as much as five apples. There is no wrap-around and no difficulty menu, just you, the grid and a growing tail.'
+      'Neon Snake moves one cell per step on a 22 x 22 board with solid walls. Choose Classic, Survival, Time Attack or one of six Challenge levels, and play in Neon Grid, Cyber Garden, Crystal Cavern or Volcanic Circuit as you unlock them.',
+      'Energy Shift lets the snake slip through hazards and its own tail for a few seconds, but it costs energy, cannot collect pickups and never passes the outer wall. There is no wrap-around, just you, the arena and a growing tail.'
     ],
-    facts: [['Category', 'Arcade'], ['Board', '22 x 22 cells'], ['Starting length', '3 cells'], ['Best score', 'Saved in this browser']],
-    controls: [['Arrow keys or W A S D', 'Steer the snake.'], ['P or Esc', 'Pause and resume.'], ['Swipe', 'Swipe on the board to turn (about 25 pixels or more).'], ['On-screen D-pad', 'Four arrow buttons below the board, for touch or mouse.']],
-    tips: ['The first apples are the slowest part of a run. Settle into a steady rhythm before the speed rises.', 'Tap a direction once and wait for the snake to move. Only one pending turn is stored per step.', 'As the snake grows, keep an open lane to turn into. Long snakes end runs far more often than walls do.']
+    facts: [['Category', 'Arcade'], ['Board', '22 x 22 cells'], ['Modes', '4 (Classic, Survival, Time Attack, Challenge)'], ['Progress', 'Saved in this browser']],
+    controls: [['Arrow keys or W A S D', 'Steer the snake.'], ['Space, Shift or E', 'Start or stop Energy Shift.'], ['P or Esc', 'Pause and resume.'], ['Swipe', 'Swipe on the board to turn (about 22 pixels or more).'], ['On-screen D-pad and SHIFT', 'Buttons below the board, for touch or mouse.']],
+    tips: ['Start with Classic in Neon Grid. The first apples are the slowest part of a run, so settle into a rhythm.', 'Keep your chain alive: a pickup within 3.5 seconds of the last one raises your multiplier.', 'Save Energy Shift for a real problem and end it on free ground, because ending it inside an obstacle is a crash.']
   },
   'brick-breaker': {
     seoTitle: 'Play Brick Breaker: Free Paddle Game',
@@ -258,7 +258,7 @@ function page(game) {
     ]
   };
 
-  const scripts = ['site-shell.js'].concat(SCRIPTS[game.id], ['arcade.js']).map(s => `  <script src="/js/${s}"></script>`).join('\n');
+  const scripts = ['site-shell.js'].concat(SCRIPTS[game.id], ['game-display.js', 'arcade.js']).map(s => `  <script src="/js/${s}"></script>`).join('\n');
   const tpl = game.id === 'fruit-slice' ? `\n  <!-- Markup for the Fruit Slice engine (same template the arcade portal uses) -->\n  ${fruitTemplate()}\n` : '';
 
   return `<!DOCTYPE html>
@@ -272,23 +272,19 @@ function page(game) {
   <meta name="description" content="${esc(c.metaDesc)}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${url}">
-    <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
-  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Neo Arcade Vault">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(c.metaDesc)}">
-  <meta property="og:image" content="${ORIGIN}/assets/neo-arcade-vault-social.jpg">
+  <meta property="og:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Neo Arcade Vault — 10 free online mini-games">
   <meta property="og:url" content="${url}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="${ORIGIN}/assets/neo-arcade-vault-social.jpg">
+  <meta name="twitter:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
   <meta name="twitter:image:alt" content="Neo Arcade Vault — 10 free online mini-games">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(c.metaDesc)}">
