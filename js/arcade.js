@@ -29,6 +29,7 @@ const ICONS = {
   back: '<path d="m15 18-6-6 6-6"/>',
   refresh: '<path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/>',
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  collapse: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
   help: '<circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
   trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -53,7 +54,7 @@ const BRAND_MARK = '<svg class="vx-mark" viewBox="0 0 32 32" width="32" height="
 // `slug` is the public URL name: the page /game/<slug> plays the game; its written guide uses the same slug.
 const ARCADE_GAMES = [
   { id: 'fruit-slice', slug: 'fruit-slice', title: 'Fruit Slice', category: 'action', badge: 'REFLEX', icon: '🍉', gradient: 'linear-gradient(135deg, #ff3d54 0%, #ff9a3c 100%)', description: 'Swift blade slashing arcade! Slice juicy watermelons, oranges, and pineapples in 60 seconds while avoiding hazard skull bombs.', featured: true, tags: ['blade', 'fruits', 'slicing', 'reflex'], controls: 'Mouse Drag or Touch Swipe across flying fruits.', scoreKey: 'fruit_arcade_high_score', scoreLabel: 'Best score', scoreUnit: '' },
-  { id: 'snake', slug: 'neon-snake', title: 'Neon Snake', category: 'arcade', badge: 'CLASSIC', icon: '🐍', gradient: 'linear-gradient(135deg, #0a8f7c 0%, #35d9a0 100%)', description: 'Cybernetic slither game! Eat glowing apples, track down golden stars for 50-point bonuses, and conquer the cyber grid.', featured: true, tags: ['retro', 'grid', 'cyber', 'classic'], controls: 'Arrow Keys / WASD, Swipe, or Virtual D-Pad.', scoreKey: 'arcade_snake_highscore', scoreLabel: 'Best score', scoreUnit: '' },
+  { id: 'snake', slug: 'neon-snake', title: 'Neon Snake', category: 'arcade', badge: 'CLASSIC', icon: '🐍', gradient: 'linear-gradient(135deg, #0a8f7c 0%, #35d9a0 100%)', description: 'Cybernetic slither game! Four modes, four arenas, golden stars for 50-point bonuses and an Energy Shift ability that lets you phase through danger.', featured: true, tags: ['retro', 'grid', 'cyber', 'classic'], controls: 'Arrow Keys / WASD, Swipe, or Virtual D-Pad. Space for Energy Shift.', scoreKey: 'arcade_snake_highscore', scoreLabel: 'Best score', scoreUnit: '' },
   { id: 'brick-breaker', slug: 'brick-breaker', title: 'Brick Breaker', category: 'arcade', badge: 'BREAKOUT', icon: '🧱', gradient: 'linear-gradient(135deg, #e5483a 0%, #f7a23b 100%)', description: 'High-octane breakout action with angle deflections, multi-ball capsules, paddle expanders, and 3 progressive stages.', featured: false, tags: ['breakout', 'paddle', 'ball', 'powerups'], controls: 'Mouse Drag, Left/Right Arrows, or Touch Screen.', scoreKey: 'arcade_bricks_highscore', scoreLabel: 'Best score', scoreUnit: '' },
   { id: 'space-shooter', slug: 'space-shooter', title: 'Space Shooter', category: 'action', badge: 'SHOOTER', icon: '🚀', gradient: 'linear-gradient(135deg, #2a1c8c 0%, #2e8fe0 100%)', description: 'Campaign space combat! Unlock five ships, upgrade your fighter, clear six sectors and take down six bosses.', featured: true, tags: ['space', 'aliens', 'lasers', 'shooter'], controls: 'Arrow Keys / WASD / Drag to fly, Space to fire, Shift for your ability.', scoreKey: 'arcade_space_highscore', scoreLabel: 'Best score', scoreUnit: '' },
   { id: 'puzzle-2048', slug: '2048-puzzle', title: '2048 Puzzle', category: 'puzzle', badge: 'BRAIN', icon: '🔢', gradient: 'linear-gradient(135deg, #5b3df5 0%, #a76bff 100%)', description: 'Smooth 4x4 tile-sliding puzzle. Merge matching powers of 2, plan with Undo, and engineer the mythical 2048 core!', featured: false, tags: ['numbers', 'merge', 'logic', 'strategy'], controls: 'Arrow Keys / WASD, Swipe, or Touch D-Pad.', scoreKey: 'arcade_2048_highscore', scoreLabel: 'Best score', scoreUnit: '' },
@@ -117,6 +118,7 @@ class ArcadePortal {
     this.currentRoute = 'home';
     this.currentGameId = null;
     this.activeGameInstance = null;
+    this.display = null;
     this.searchQuery = '';
     this.selectedCategory = 'all';
     this.featList = [];
@@ -267,6 +269,7 @@ class ArcadePortal {
     this.currentRoute = 'home';
     this.stopBestScoreRefresh();
 
+    this.detachDisplay();
     if (this.activeGameInstance) {
       if (typeof this.activeGameInstance.destroy === 'function') this.activeGameInstance.destroy();
       this.activeGameInstance = null;
@@ -537,6 +540,7 @@ class ArcadePortal {
     this.setPageTitle(`Play ${game.title} Free Online | Neo Arcade Vault`);
     this.recordPlay(gameId);
 
+    this.detachDisplay();
     if (this.activeGameInstance) {
       if (typeof this.activeGameInstance.destroy === 'function') this.activeGameInstance.destroy();
       this.activeGameInstance = null;
@@ -645,10 +649,9 @@ class ArcadePortal {
       e.currentTarget.innerHTML = ico(this.sound.enabled ? 'volume' : 'mute');
     });
 
-    document.getElementById('gv-btn-fullscreen')?.addEventListener('click', () => {
-      const vp = document.getElementById('game-viewport');
-      if (!document.fullscreenElement) vp?.requestFullscreen?.().catch(() => {});
-      else document.exitFullscreen?.().catch(() => {});
+    document.getElementById('gv-btn-fullscreen')?.addEventListener('click', (e) => {
+      this.toggleFullscreen(document.getElementById('game-viewport'));
+      e.currentTarget.blur();
     });
 
     document.getElementById('gv-btn-help')?.addEventListener('click', () => {
@@ -656,8 +659,54 @@ class ArcadePortal {
     });
 
     const viewport = document.getElementById('game-viewport');
+    this.attachDisplay(game, viewport);
     this.mountGame(game.id, viewport);
     this.startBestScoreRefresh(game);
+  }
+
+  /**
+   * Shared Fit screen + Fullscreen system (js/game-display.js). It wraps the game viewport, so the
+   * same controls and behaviour apply to every game on both the game pages and the portal routes.
+   * If that script is missing the game still runs; the toolbar button falls back to plain fullscreen.
+   */
+  attachDisplay(game, viewport) {
+    this.detachDisplay();
+    if (typeof GameDisplay === 'undefined' || !viewport) return;
+    try {
+      this.display = new GameDisplay({
+        viewport,
+        gameId: game.id,
+        title: game.title,
+        sound: this.sound,
+        getGame: () => this.activeGameInstance,
+        onChange: (info) => this.syncFullscreenButton(info)
+      }).mount();
+    } catch (err) {
+      this.display = null;
+    }
+  }
+
+  detachDisplay() {
+    if (this.display) {
+      try { this.display.destroy(); } catch (err) { /* never block leaving a game */ }
+      this.display = null;
+    }
+  }
+
+  toggleFullscreen(viewport) {
+    if (this.display) { this.display.toggleFullscreen(); return; }
+    if (!document.fullscreenElement) viewport?.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  }
+
+  syncFullscreenButton(info) {
+    const btn = document.getElementById('gv-btn-fullscreen');
+    if (!btn) return;
+    const on = info && info.mode !== 'standard';
+    btn.innerHTML = ico(on ? 'collapse' : 'expand');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('title', on ? 'Exit fullscreen' : 'Fullscreen');
+    btn.setAttribute('aria-label', on ? 'Exit fullscreen' : 'Fullscreen');
   }
 
   updateGameViewFavBtn() {
@@ -703,13 +752,14 @@ class ArcadePortal {
         this.sound.toggle();
         e.currentTarget.innerHTML = ico(this.sound.enabled ? 'volume' : 'mute');
       });
-      bar.querySelector('#gv-btn-fullscreen').addEventListener('click', () => {
-        if (!document.fullscreenElement) viewport.requestFullscreen?.().catch(() => {});
-        else document.exitFullscreen?.().catch(() => {});
+      bar.querySelector('#gv-btn-fullscreen').addEventListener('click', (e) => {
+        this.toggleFullscreen(viewport);
+        e.currentTarget.blur();
       });
     }
 
     viewport.innerHTML = '';   // drop the "needs JavaScript" notice
+    this.attachDisplay(game, viewport);
     this.mountGame(game.id, viewport);
 
     const best = document.getElementById('gd-best-score');

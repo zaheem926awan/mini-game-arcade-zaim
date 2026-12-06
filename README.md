@@ -11,7 +11,7 @@ Zero frameworks, zero external image assets, zero build step overheads. Instant 
 | # | Game | Category | Core Mechanics | Controls |
 |---|---|---|---|---|
 | 1 | **🍉 Fruit Slice** | Action / Arcade | 60-second fruit slicing frenzy, split halves with physics, combo bonuses, and hazard bombs. | Mouse drag / Touch swipe |
-| 2 | **🐍 Neon Snake** | Arcade / Retro | Cyber snake, growing segments, golden stars (+50 pts bonus), speed scaling. | Arrow Keys / WASD / D-Pad / Swipe |
+| 2 | **🐍 Neon Snake** | Arcade / Retro | Snake: Neon Frontier. Four modes (Classic, Survival, Time Attack, Challenge), four arenas, Energy Shift ability, combo scoring, ranks, skins and achievements. | Arrow Keys / WASD / D-Pad / Swipe |
 | 3 | **🧱 Brick Breaker** | Arcade / Action | Angle deflection paddle, colored brick tiers, power-ups (Multi-Ball, Expand, Slow, Laser), 3 stages. | Mouse / Touch drag / Left & Right arrows |
 | 4 | **🚀 Space Shooter** | Action / Retro | Parallax starfield, player starfighter, alien drones, laser cruisers, asteroids, shields, smart bomb. | Arrow Keys / Mouse / Drag + Space to fire |
 | 5 | **🔢 2048 Puzzle** | Puzzle / Strategy | 4x4 sliding number puzzle, tile merges, animated neon palette, Undo move, victory at 2048. | Arrow Keys / WASD / Swipe / D-Pad |
@@ -287,3 +287,12 @@ Conventions:
 - Game HUD labels use `<span class="lbl">`; the start-screen kicker comes from the `--kicker` custom property.
 - Generated pages (`game/*.html`) come from `npm run build-game-pages` (`scripts/build-game-pages.js`). Edit the generator, not the output.
 - Motion is limited to short transitions and is disabled under `prefers-reduced-motion`.
+
+
+## Display system (Fit screen and Fullscreen)
+
+Every game is wrapped by `js/game-display.js`, loaded before `js/arcade.js` on the game pages and the homepage. It adds the Fit screen and Fullscreen buttons, uses the real Fullscreen API where it exists (and a clearly labelled full-window fallback where it does not, e.g. iPhone Safari), and scales each game uniformly so canvases are never stretched or cropped. Styles live at the end of `css/arcade.css` under `.gd-*`. Tests: `tests/display-system.test.js`.
+
+## Snake: Neon Frontier
+
+`js/games/snake.js` is a full rebuild behind the original public surface (`NeonSnakeGame`, element ids, the `arcade_snake_highscore` key). New progress is stored under `arcade_snake_v2`. Styles are the `.nf-*` block at the end of `css/arcade.css`. Tests: `tests/snake-frontier.test.js` (rules, plain Node) and `tests/snake-frontier-browser.test.js` (real Chromium).

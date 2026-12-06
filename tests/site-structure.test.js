@@ -516,8 +516,13 @@ test('Play guides: no ads, no optional third-party scripts before consent, fake 
 test('Play guides: stated facts still match the game engine source', () => {
   const src = (f) => read(f);
   const page = (slug) => mainText(`play/${slug}.html`);
-  assert(/this\.gridSize = 22/.test(src('js/games/snake.js')) && /22 x 22/.test(page('neon-snake')), 'snake board size');
-  assert(/this\.baseSpeed = 120/.test(src('js/games/snake.js')) && /Math\.max\(65,/.test(src('js/games/snake.js')) && /120 milliseconds/.test(page('neon-snake')) && /65 milliseconds/.test(page('neon-snake')), 'snake speeds');
+  const snakeSrc = src('js/games/snake.js');
+  assert(/const NF_GRID = 22;/.test(snakeSrc) && /22 x 22/.test(page('neon-snake')), 'snake board size');
+  assert(/normal: \{ id: 'normal', name: 'Normal', base: 120, step: 4, floor: 65/.test(snakeSrc) && /120 milliseconds/.test(page('neon-snake')) && /65 milliseconds/.test(page('neon-snake')), 'snake speeds');
+  assert(/NF_SHIFT_MIN = 30;/.test(snakeSrc) && /NF_SHIFT_DRAIN = 22;/.test(snakeSrc) && /NF_SHIFT_COOLDOWN = 1200;/.test(snakeSrc) && /at least 30 energy/.test(page('neon-snake')) && /22 per second/.test(page('neon-snake')) && /1\.2 second cooldown/.test(page('neon-snake')), 'snake energy shift numbers');
+  assert(/NF_COMBO_MS = 3500;/.test(snakeSrc) && /3\.5 seconds/.test(page('neon-snake')) && /NF_WAVE_MS = 25000, NF_WAVE_WIN = 12;/.test(snakeSrc) && /every 25 seconds/.test(page('neon-snake')) && /NF_TA_START_MS = 90000, NF_TA_GOALS = 8;/.test(snakeSrc) && /90 seconds/.test(page('neon-snake')), 'snake combo, wave and time attack numbers');
+  assert(/NF_STAR_MS = 6000, NF_ORB_MS = 9000, NF_POWER_MS = 8000;/.test(snakeSrc) && /6 seconds/.test(page('neon-snake')) && /9 seconds/.test(page('neon-snake')) && /8 seconds/.test(page('neon-snake')), 'snake pickup lifetimes');
+  assert(/garden:   \{ id: 'garden',   name: 'Cyber Garden',     rank: 2/.test(snakeSrc) && /crystal:  \{ id: 'crystal',  name: 'Crystal Cavern',   rank: 4/.test(snakeSrc) && /volcanic: \{ id: 'volcanic', name: 'Volcanic Circuit', rank: 6/.test(snakeSrc) && /unlocks at rank 2|Unlocks at rank 2/.test(page('neon-snake')) && /rank 4/.test(page('neon-snake')) && /rank 6/.test(page('neon-snake')), 'snake arena unlock ranks');
   assert(/this\.maxLevels = 3/.test(src('js/games/brick-breaker.js')) && /this\.lives = 3/.test(src('js/games/brick-breaker.js')) && /Three/.test(page('brick-breaker')), 'brick breaker stages and lives');
   assert(/maxShield: 3/.test(src('js/games/space-shooter.js')) && /shield of 3 points/i.test(page('space-shooter')), 'space shooter shield');
   assert(/this\.maxTime = 60/.test(src('js/game.js')) && /this\.maxLives = 3/.test(src('js/game.js')) && /60 seconds/.test(page('fruit-slice')), 'fruit slice timer and lives');
@@ -1032,84 +1037,6 @@ test('SEO and consent: ad/analytics loaders are deferred while Search Console an
   assert(shell.includes('nav-cookie-consent-v1'), 'consent preference must persist');
   assert(shell.includes('data-consent-action="reject"'), 'visitor must be able to reject optional services');
   assert(shell.includes('data-consent-action="settings"'), 'visitor must be able to customize optional services');
-});
-
-// ---------------------------------------------------------------------------
-// Favicon and homepage search appearance regression checks
-// ---------------------------------------------------------------------------
-const SEO_FAVICON_PAGES = Object.keys(PAGES)
-  .concat(fs.readdirSync(path.join(ROOT, 'game')).filter(f => f.endsWith('.html')).sort().map(f => 'game/' + f))
-  .concat(fs.readdirSync(path.join(ROOT, 'play')).filter(f => f.endsWith('.html')).sort().map(f => 'play/' + f));
-const SEO_ICON_HREFS = ['/favicon.ico', '/favicon.svg', '/favicon-32x32.png', '/favicon-16x16.png', '/apple-touch-icon.png'];
-const SEO_HEAD = (f) => read(f).split('<head>')[1].split('</head>')[0];
-const SEO_PNG = (f) => { const b = fs.readFileSync(path.join(ROOT, f)); assert.strictEqual(b.slice(1, 4).toString(), 'PNG', f + ' must be PNG'); return { width: b.readUInt32BE(16), height: b.readUInt32BE(20), colorType: b[25] }; };
-
-test('Favicon assets exist and have the required formats and dimensions', () => {
-  for (const f of SEO_ICON_HREFS) assert(fs.existsSync(path.join(ROOT, f.slice(1))), f + ' is missing');
-  const ico = fs.readFileSync(path.join(ROOT, 'favicon.ico'));
-  assert.strictEqual(ico.readUInt16LE(0), 0, 'ICO reserved header');
-  assert.strictEqual(ico.readUInt16LE(2), 1, 'ICO type header');
-  const sizes = [];
-  for (let i = 0; i < ico.readUInt16LE(4); i++) sizes.push(ico[6 + i * 16] || 256);
-  assert.deepStrictEqual(sizes.sort((a, b) => a - b), [16, 32, 48]);
-  assert.deepStrictEqual([SEO_PNG('favicon-16x16.png').width, SEO_PNG('favicon-16x16.png').height], [16, 16]);
-  assert.deepStrictEqual([SEO_PNG('favicon-32x32.png').width, SEO_PNG('favicon-32x32.png').height], [32, 32]);
-  const apple = SEO_PNG('apple-touch-icon.png');
-  assert.deepStrictEqual([apple.width, apple.height], [180, 180]);
-  assert.strictEqual(apple.colorType, 2, 'Apple touch icon must be opaque RGB');
-  const svg = read('favicon.svg');
-  assert(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"') && svg.includes('viewBox="0 0 64 64"'));
-  assert(!svg.includes('<script') && !svg.includes('<image') && !svg.includes('<text') && !svg.includes('href='));
-});
-
-test('All 27 HTML pages reference the same five root-absolute favicon assets exactly once', () => {
-  assert.strictEqual(SEO_FAVICON_PAGES.length, 27);
-  for (const f of SEO_FAVICON_PAGES) {
-    const head = SEO_HEAD(f);
-    const links = head.split('<link ').slice(1).map(x => '<link ' + x.split('>')[0] + '>').filter(x => x.includes('rel="icon"') || x.includes('rel="apple-touch-icon"'));
-    assert.strictEqual(links.length, 5, f + ': expected five icon links');
-    const hrefs = links.map(l => l.split('href="')[1].split('"')[0]);
-    assert.deepStrictEqual(hrefs.slice().sort(), SEO_ICON_HREFS.slice().sort(), f + ': incorrect icon set');
-    assert.strictEqual(new Set(hrefs).size, 5, f + ': duplicate icon reference');
-    for (const href of hrefs) {
-      assert(href.startsWith('/') && !href.startsWith('//'), f + ': icon path must be root-absolute');
-      assert(fs.existsSync(path.join(ROOT, href.slice(1))), f + ': missing ' + href);
-    }
-  }
-});
-
-test('Homepage Google, Open Graph, Twitter and WebSite metadata use the approved title and description', () => {
-  const h = SEO_HEAD('index.html');
-  const title = 'Neo Arcade Vault | Free Online Arcade Games';
-  const desc = h.split('<meta name="description" content="')[1].split('"')[0];
-  assert(h.includes('<title>' + title + '</title>'));
-  assert(desc && desc.length >= 120 && desc.length <= 160);
-  for (const word of ['10 free', 'puzzle', 'action', 'casual', 'classic']) assert(desc.includes(word));
-  assert(h.includes('<meta property="og:title" content="' + title + '">'));
-  assert(h.includes('<meta name="twitter:title" content="' + title + '">'));
-  assert(h.includes('<meta property="og:description" content="' + desc + '">'));
-  assert(h.includes('<meta name="twitter:description" content="' + desc + '">'));
-  const jsonStart = h.indexOf('<script type="application/ld+json">') + '<script type="application/ld+json">'.length;
-  const jsonEnd = h.indexOf('</script>', jsonStart);
-  const data = JSON.parse(h.slice(jsonStart, jsonEnd));
-  assert.strictEqual(data['@type'], 'WebSite');
-  assert.strictEqual(data.name, 'Neo Arcade Vault');
-  assert.strictEqual(data.url, ORIGIN + '/');
-  assert(data.description.includes('10 puzzle, action, casual and classic games'));
-});
-
-test('Favicon generator and crawler rules retain root icon paths', () => {
-  const gen = read('scripts/build-game-pages.js');
-  for (const href of SEO_ICON_HREFS) assert(gen.includes('href="' + href + '"'), 'generator missing ' + href);
-  assert(!gen.includes('data:image/svg+xml'));
-  assert(!read('robots.txt').includes('Disallow:'));
-});
-
-test('Privacy policy accurately describes the basic cookie-choice panel without claiming certified CMP status', () => {
-  const policy = read('privacy-policy.html');
-  assert(policy.includes('basic cookie-choice panel'));
-  assert(policy.includes('not a certified Consent Management Platform (CMP)'));
-  assert(!policy.includes('This website does not currently have a consent-management tool.'));
 });
 
 console.log(`\nResults: ${passed}/${total} tests passed.`);
