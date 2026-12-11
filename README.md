@@ -12,7 +12,7 @@ Zero frameworks, zero external image assets, zero build step overheads. Instant 
 |---|---|---|---|---|
 | 1 | **🍉 Fruit Slice** | Action / Arcade | 60-second fruit slicing frenzy, split halves with physics, combo bonuses, and hazard bombs. | Mouse drag / Touch swipe |
 | 2 | **🐍 Neon Snake** | Arcade / Retro | Snake: Neon Frontier. Four modes (Classic, Survival, Time Attack, Challenge), four arenas, Energy Shift ability, combo scoring, ranks, skins and achievements. | Arrow Keys / WASD / D-Pad / Swipe |
-| 3 | **🧱 Brick Breaker** | Arcade / Action | Angle deflection paddle, colored brick tiers, power-ups (Multi-Ball, Expand, Slow, Laser), 3 stages. | Mouse / Touch drag / Left & Right arrows |
+| 3 | **🧱 Brick Breaker** | Arcade / Action | 12 sectors of normal, armored, explosive, bonus, chain and unbreakable bricks, six power-up capsules (Multi-ball, Wide paddle, Slow motion, Score x2, Laser, Extra life), combo multiplier up to x5. | Mouse / Touch drag / Left & Right arrows |
 | 4 | **🚀 Space Shooter** | Action / Retro | Parallax starfield, player starfighter, alien drones, laser cruisers, asteroids, shields, smart bomb. | Arrow Keys / Mouse / Drag + Space to fire |
 | 5 | **🔢 2048 Puzzle** | Puzzle / Strategy | 4x4 sliding number puzzle, tile merges, animated neon palette, Undo move, victory at 2048. | Arrow Keys / WASD / Swipe / D-Pad |
 | 6 | **✕◯ Tic-Tac-Toe** | Strategy / Classic | Unbeatable Minimax AI, 3 difficulty levels (Easy, Medium, Hard), 2-Player local pass-and-play. | Click / Tap grid cells |
@@ -86,7 +86,7 @@ npm test
 3. `tests/arcade-games.test.js`: Comprehensive test suite for all 10 arcade games:
    - Catalog integrity (10 games, metadata, unique IDs).
    - Neon Snake motion, food collision, and growth.
-   - Brick Breaker level generation and brick damage.
+   - Brick Breaker construction (the full engine tests live in `tests/brick-breaker.test.js`).
    - Space Shooter laser firing, enemy damage, and shield depletion.
    - 2048 Puzzle tile sliding, merging, and game-over detection.
    - Tic-Tac-Toe Minimax AI winning & blocking evaluations.
@@ -100,6 +100,10 @@ npm test
 
 5. `tests/gameplay-regression.test.js`: Zero-dependency regression tests for the gameplay fixes: Resume continues a paused run instead of restarting it (6 pausable games), `P` / `Esc` pause consistently everywhere (including Whack-a-Mole) and ignore key auto-repeat, Tic-Tac-Toe never highlights a winning line before somebody has won, and a pending computer move is cancelled when the round is reset, the mode or difficulty changes, or the game is closed.
 6. `tests/browser-regression.test.js`: Real-Chromium tests of the same fixes plus every `/game/<slug>` URL (direct visit, refresh, no console errors) and the old hash routes. Playwright is **not** a project dependency, so this file prints `SKIP` and passes when it is not installed. To run it: `npm i -D playwright && npx playwright install chromium && npm test`.
+7. `tests/brick-breaker.test.js`: 40 zero-dependency engine tests for the premium Brick Breaker (12 sector maps and difficulty ramp, every brick type, explosions and chains, combo/multiplier maths, all six capsules, stage clear / victory / game over, high-score storage, single-loop pause/resume/restart, keyboard/mouse/touch input).
+8. `tests/brick-breaker-browser.test.js`: real-Chromium Brick Breaker tests (direct page and portal route, pause/resume/restart, mouse/keyboard/touch, stage progression, capsules, game over/victory, reload persistence, mobile layout). `BB_SHOTS=/dir` also writes screenshots.
+9. `tests/guides-seo.test.js`: guide quality and SEO (metadata, canonicals, OG/Twitter parity, FAQ JSON-LD parity, no duplicated sentences between guides, internal links, heading ids, honest structured data, Brick Breaker guide numbers vs the engine, sitemap/robots).
+10. `tests/motion.test.js`: motion system contract plus real-browser checks (scroll reveal, headline split, reduced motion, no-JS, CLS, mobile overflow, console errors).
 
 ---
 
@@ -286,7 +290,8 @@ Conventions:
 - Every game owns a marquee colour pair (`--m1`, `--m2`), taken from its existing `gradient` in `js/arcade.js`. Game pages set it inline on `#portal-app`; the in-page game view sets it on `#game-portal-view`.
 - Game HUD labels use `<span class="lbl">`; the start-screen kicker comes from the `--kicker` custom property.
 - Generated pages (`game/*.html`) come from `npm run build-game-pages` (`scripts/build-game-pages.js`). Edit the generator, not the output.
-- Motion is limited to short transitions and is disabled under `prefers-reduced-motion`.
+- Motion: `css/motion.css` + `js/motion.js` (no dependencies) add scroll reveals, word-by-word headlines, ambient embers in heroes/footer, button ripple and magnet, card hover, a scroll progress bar and a footer power-on. Only transform/opacity are animated, content is never hidden without JS or under `prefers-reduced-motion`, and phones get a lighter version.
+- Brick Breaker has its own scoped stylesheet, `css/brick-breaker.css` (every rule is under `.bricks-arcade`).
 
 
 ## Display system (Fit screen and Fullscreen)
