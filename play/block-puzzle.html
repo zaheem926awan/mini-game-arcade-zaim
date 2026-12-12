@@ -131,10 +131,34 @@
         },
         {
           "@type": "Question",
-          "name": "Does it work on a phone?",
+          "name": "How do I play Block Puzzle on a phone?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes, using the on-screen buttons below the board."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many lines do I need to reach top speed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "100 lines. At Level 11 the time per row reaches its 120 millisecond limit and does not get faster."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my piece lock when I pressed Down?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Soft drop moves a piece one row down, and if the piece is already resting on something, the same key locks it in place."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a four-line clear really worth the wait?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It scores 800 x your level, which is double what four single lines score, and it clears more of the stack at once."
           }
         }
       ]
@@ -152,6 +176,7 @@
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/vault.css">
+  <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -226,6 +251,8 @@
           <li><a href="#scoring">Scoring</a></li>
           <li><a href="#how-it-ends">How a round ends</a></li>
           <li><a href="#features">Special features</a></li>
+          <li><a href="#progression">Difficulty and progression</a></li>
+          <li><a href="#strategy">Strategy for higher scores</a></li>
           <li><a href="#tips">Tips for beginners</a></li>
           <li><a href="#good-to-know">Good to know</a></li>
           <li><a href="#faq">Block Puzzle FAQ</a></li>
@@ -294,6 +321,43 @@
         </ul>
       </section>
 
+      <section class="content-card prose" aria-labelledby="progression">
+        <h2 id="progression">Difficulty and progression</h2>
+        <p>You gain a level for every 10 lines you clear, and each level makes pieces fall faster, down to a limit.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Level</th><th scope="col">Lines cleared</th><th scope="col">Time per row</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>0</td><td>800 ms</td></tr>
+              <tr><td>2</td><td>10</td><td>730 ms</td></tr>
+              <tr><td>3</td><td>20</td><td>660 ms</td></tr>
+              <tr><td>4</td><td>30</td><td>590 ms</td></tr>
+              <tr><td>5</td><td>40</td><td>520 ms</td></tr>
+              <tr><td>6</td><td>50</td><td>450 ms</td></tr>
+              <tr><td>7</td><td>60</td><td>380 ms</td></tr>
+              <tr><td>8</td><td>70</td><td>310 ms</td></tr>
+              <tr><td>9</td><td>80</td><td>240 ms</td></tr>
+              <tr><td>10</td><td>90</td><td>170 ms</td></tr>
+              <tr><td>11 and above</td><td>100</td><td>120 ms (the limit)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Level also multiplies your line scores, so the game rewards you for surviving the speed-up: a four-line clear is worth 800 at Level 1 and 8,000 at Level 10. The pieces are random, not shuffled in sets of seven, so long gaps without a particular shape are possible.</p>
+      </section>
+
+      <section class="content-card prose" aria-labelledby="strategy">
+        <h2 id="strategy">Strategy for higher scores</h2>
+        <ul>
+          <li><strong>Build for four-line clears.</strong> Four lines at once is 800 x your level, while four single lines are 400 x your level, exactly half. Keep the right-hand column empty and fill the rest of the board flat, then wait for a long piece.</li>
+          <li><strong>Do not depend on one shape.</strong> The pieces are random, so you cannot count on a long piece arriving. Keep the surface flat enough that any piece fits, and be ready to clear singles when the stack gets high.</li>
+          <li><strong>Use Hold for the awkward piece.</strong> You can hold once per turn. Store a piece that does not fit and bring it back when a matching gap appears, and use Hold to save a long piece for your open column.</li>
+          <li><strong>Hard drop for speed, not for points.</strong> A hard drop pays 2 points per row, only a few dozen points per piece, while one cleared line is worth at least 100 x your level. Use Space to save time, and judge a move by the lines it prepares.</li>
+          <li><strong>Check the ghost outline every time.</strong> It shows exactly where the piece will land, which prevents the holes that make a stack hard to clear.</li>
+          <li><strong>Be careful with Down.</strong> A soft drop on a piece that is already resting locks it immediately, so one extra tap can place a piece where you did not want it.</li>
+        </ul>
+        <p>Spatial puzzles like this one connect to the <a href="/play/2048-puzzle">2048 Puzzle guide</a>. Or <a href="/game/block-puzzle">drop some blocks</a> now.</p>
+      </section>
+
       <section class="content-card prose" aria-labelledby="tips">
         <h2 id="tips">Tips for beginners</h2>
         <ul>
@@ -335,8 +399,20 @@
           <p>One. You can hold once per turn, and you can swap with the held piece after the next piece locks.</p>
         </div>
         <div class="faq-item">
-          <h3>Does it work on a phone?</h3>
+          <h3>How do I play Block Puzzle on a phone?</h3>
           <p>Yes, using the on-screen buttons below the board.</p>
+        </div>
+              <div class="faq-item">
+          <h3>How many lines do I need to reach top speed?</h3>
+          <p>100 lines. At Level 11 the time per row reaches its 120 millisecond limit and does not get faster.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why did my piece lock when I pressed Down?</h3>
+          <p>Soft drop moves a piece one row down, and if the piece is already resting on something, the same key locks it in place.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is a four-line clear really worth the wait?</h3>
+          <p>Yes. It scores 800 x your level, which is double what four single lines score, and it clears more of the stack at once.</p>
         </div>
       </section>
 
@@ -353,7 +429,7 @@
           </article>
           <article class="info-card">
             <h3><a href="/play/brick-breaker">Brick Breaker guide</a></h3>
-            <p>Clear three stages of bricks with a paddle and a ball.</p>
+            <p>Clear 12 sectors of armored, explosive and bonus bricks.</p>
           </article>
         </div>
         <div class="btn-row">
@@ -379,5 +455,6 @@
   </div>
 
   <script src="/js/site-shell.js"></script>
+  <script src="/js/motion.js"></script>
 </body>
 </html>

@@ -131,10 +131,42 @@
         },
         {
           "@type": "Question",
-          "name": "Is my best score saved?",
+          "name": "Is my Fruit Slice best score saved?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes, in this browser on this device. It is not shared online and it is cleared if you clear your browser data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many levels are there and when do they change?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Six. The level rises every 12 seconds of play. Level 6 only starts after 60 seconds of play, so you only see it if golden apples have extended the clock."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do bombs appear in a Fruit Frenzy wave?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A Fruit Frenzy wave is five fruits with no bombs, and it can only happen from Level 3."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How likely is a bomb?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the level: about one wave in five at Level 1, rising to a cap of 42% at Level 6. Bombs never appear in the first 4 seconds or when Hazard Bombs is off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What score do I need for the top rank?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Legendary Slicer starts at 130 points. Fruit Ninja starts at 90 and Slice Master at 60."
           }
         }
       ]
@@ -152,6 +184,7 @@
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/vault.css">
+  <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -226,6 +259,8 @@
           <li><a href="#scoring">Scoring</a></li>
           <li><a href="#how-it-ends">How a round ends</a></li>
           <li><a href="#features">Special features</a></li>
+          <li><a href="#progression">Difficulty and progression</a></li>
+          <li><a href="#strategy">Strategy for higher scores</a></li>
           <li><a href="#tips">Tips for beginners</a></li>
           <li><a href="#good-to-know">Good to know</a></li>
           <li><a href="#faq">Fruit Slice FAQ</a></li>
@@ -301,6 +336,39 @@
         </ul>
       </section>
 
+      <section class="content-card prose" aria-labelledby="progression">
+        <h2 id="progression">Difficulty and progression</h2>
+        <p>Fruit Slice measures difficulty by time, not by score. The level goes up every 12 seconds of play, from Level 1 to Level 6. A round is only 60 seconds long, so Level 6 starts only after 60 seconds of play, which means you normally reach it only if golden apples have stretched your clock.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Level</th><th scope="col">Starts at</th><th scope="col">What changes</th><th scope="col">Chance a wave holds a bomb</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>0 s</td><td>One or two fruits per wave. No bombs in the first 4 seconds.</td><td>about 20%</td></tr>
+              <tr><td>2</td><td>12 s</td><td>A third fruit can join a wave.</td><td>25%</td></tr>
+              <tr><td>3</td><td>24 s</td><td>Fruit Frenzy waves can appear: five fruits across the screen and no bombs.</td><td>about 30%</td></tr>
+              <tr><td>4</td><td>36 s</td><td>A fourth fruit can join a wave, and a big wave can hold two bombs.</td><td>34%</td></tr>
+              <tr><td>5</td><td>48 s</td><td>Same patterns, with more bombs mixed in.</td><td>about 38%</td></tr>
+              <tr><td>6</td><td>60 s of play</td><td>Top difficulty.</td><td>42% (the cap)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Fruit also falls a little faster at each level. A wave that contains a bomb always has at least one fruit with it, so you never face a bomb on its own. With the Hazard Bombs setting off, none of the bomb figures above apply.</p>
+      </section>
+
+      <section class="content-card prose" aria-labelledby="strategy">
+        <h2 id="strategy">Strategy for higher scores</h2>
+        <p>The scoring table rewards long strokes, so the best plan is to give every swipe a purpose.</p>
+        <ul>
+          <li><strong>Wait for the wave to spread out.</strong> Fruit rises and then falls, and for a moment several pieces hang near the top of their arc. A stroke that crosses three of them scores +5 on top of the fruit, and four is worth +10.</li>
+          <li><strong>Treat Fruit Frenzy as a free combo.</strong> It sends five fruits across the width of the screen with no bombs, so one wide swipe can catch most of them. Five in one stroke pays +15, and four or more also triggers a brief slow motion that makes the rest easier.</li>
+          <li><strong>Build a lead early.</strong> At Level 1 about one wave in five carries a bomb, and by Level 5 it is closer to two in five. Be bold while it is cheap and more selective later.</li>
+          <li><strong>Count the real cost of a bomb.</strong> It takes 5 seconds off the clock, one of your 3 lives and 10 points, and it breaks your swipe combo. Five seconds is about 8% of a whole round.</li>
+          <li><strong>Use the rank titles as targets.</strong> Legendary Slicer needs 130 points, an average of just over 2 points per second across 60 seconds. If you are stuck below 60, work on combos before speed.</li>
+          <li><strong>Practise with bombs off.</strong> Zen Mode lets you rehearse long strokes without risk, and the score still counts toward your best.</li>
+        </ul>
+        <p>Enjoy the avoid-the-wrong-target rhythm? The <a href="/play/whack-a-mole">Whack-a-Mole guide</a> covers another game where one wrong tap costs you. When you are ready, <a href="/game/fruit-slice">play Fruit Slice</a>.</p>
+      </section>
+
       <section class="content-card prose" aria-labelledby="tips">
         <h2 id="tips">Tips for beginners</h2>
         <ul>
@@ -343,8 +411,24 @@
           <p>Yes. Swipe your finger across the fruit. The page will not scroll while you are touching the game area.</p>
         </div>
         <div class="faq-item">
-          <h3>Is my best score saved?</h3>
+          <h3>Is my Fruit Slice best score saved?</h3>
           <p>Yes, in this browser on this device. It is not shared online and it is cleared if you clear your browser data.</p>
+        </div>
+              <div class="faq-item">
+          <h3>How many levels are there and when do they change?</h3>
+          <p>Six. The level rises every 12 seconds of play. Level 6 only starts after 60 seconds of play, so you only see it if golden apples have extended the clock.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do bombs appear in a Fruit Frenzy wave?</h3>
+          <p>No. A Fruit Frenzy wave is five fruits with no bombs, and it can only happen from Level 3.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How likely is a bomb?</h3>
+          <p>It depends on the level: about one wave in five at Level 1, rising to a cap of 42% at Level 6. Bombs never appear in the first 4 seconds or when Hazard Bombs is off.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What score do I need for the top rank?</h3>
+          <p>Legendary Slicer starts at 130 points. Fruit Ninja starts at 90 and Slice Master at 60.</p>
         </div>
       </section>
 
@@ -387,5 +471,6 @@
   </div>
 
   <script src="/js/site-shell.js"></script>
+  <script src="/js/motion.js"></script>
 </body>
 </html>

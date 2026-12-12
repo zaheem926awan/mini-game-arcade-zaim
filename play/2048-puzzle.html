@@ -131,10 +131,42 @@
         },
         {
           "@type": "Question",
-          "name": "Does it work on a phone?",
+          "name": "Can I play 2048 Puzzle on a phone?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. Swipe on the board or use the on-screen arrow buttons."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many moves does it take to reach 2048?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At least about 930 successful moves. Merging never changes the total value on the board, and each new tile averages 2.2, so the board has to receive about 2048 / 2.2 worth of tiles before a 2048 tile can exist."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the board fill up even when I keep merging?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every move that works adds a tile, and a merge removes only one tile from the board. To stay level you need about one merge per move."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it better to keep the big tile in a corner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most strong players do, because it keeps the big tile out of the way. The game does not require it, but it makes the board easier to read."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get a tile bigger than 2048?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose KEEP PLAYING when 2048 appears. On a 4 x 4 board the largest tile that can ever exist is 131,072."
           }
         }
       ]
@@ -152,6 +184,7 @@
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/vault.css">
+  <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -226,6 +259,8 @@
           <li><a href="#scoring">Scoring</a></li>
           <li><a href="#how-it-ends">How a round ends</a></li>
           <li><a href="#features">Special features</a></li>
+          <li><a href="#progression">Difficulty and progression</a></li>
+          <li><a href="#strategy">Strategy for higher scores</a></li>
           <li><a href="#tips">Tips for beginners</a></li>
           <li><a href="#faq">2048 Puzzle FAQ</a></li>
         </ol>
@@ -284,6 +319,35 @@
         </ul>
       </section>
 
+      <section class="content-card prose" aria-labelledby="progression">
+        <h2 id="progression">Difficulty and progression</h2>
+        <p>2048 has no levels and no speed. Difficulty comes from space: the board has 16 cells, and every move that works adds one new tile. A merge turns two tiles into one, so the number of tiles on the board changes by one added, minus one for each merge in that move. You stay level if you average one merge per move, and the board fills up if you do not.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Milestone</th><th scope="col">What it takes</th></tr></thead>
+            <tbody>
+              <tr><td>A tile of 2048</td><td>The tiles on the board add up to at least 2048 when you win, and every new tile averages 2.2 in value (90% twos, 10% fours), so a win needs roughly 930 or more successful moves.</td></tr>
+              <tr><td>Score at 2048</td><td>Each merge scores the new tile, so a board that has reached 2048 has usually scored in the region of 20,000 points.</td></tr>
+              <tr><td>Beyond 2048</td><td>You can choose KEEP PLAYING. On a 4 x 4 board with 2s and 4s the largest tile that can ever be built is 131,072.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Because the game is about avoiding a full board, a long game is mostly about discipline, not about luck. The random tiles only decide where the next 2 or 4 lands.</p>
+      </section>
+
+      <section class="content-card prose" aria-labelledby="strategy">
+        <h2 id="strategy">Strategy for higher scores</h2>
+        <ul>
+          <li><strong>Pick a corner and keep your biggest tile in it.</strong> Use two directions most of the time, such as down and left, and use the other two only when you must. A big tile stuck in the middle splits your board in half.</li>
+          <li><strong>Use the merge-once rule.</strong> Four equal tiles in a row slide into two merged tiles in a single move, while three equal tiles merge only the pair nearest the wall. Lining up four of a kind clears more space than three.</li>
+          <li><strong>Keep a row ordered.</strong> If your bottom row runs from large to small, a new 2 or 4 is easy to merge into the chain. A gap in that row is a warning sign.</li>
+          <li><strong>Count merges, not points.</strong> Points are a side effect. If a move does not create a merge or keep your big tile where it is, check whether a different direction does.</li>
+          <li><strong>Treat Undo as a one-time probe.</strong> It only goes back one move, so use it when a new tile lands in a bad place, and remember a blocked press replaces the saved step.</li>
+          <li><strong>Near the end, look for pairs.</strong> With a nearly full board, scan every row and column for two equal neighbours before you move. One available merge gives you one more tile of breathing room.</li>
+        </ul>
+        <p>The same stacking-and-clearing skill transfers to the <a href="/play/block-puzzle">Block Puzzle guide</a>. Or <a href="/game/2048-puzzle">play 2048 Puzzle</a> now.</p>
+      </section>
+
       <section class="content-card prose" aria-labelledby="tips">
         <h2 id="tips">Tips for beginners</h2>
         <ul>
@@ -318,8 +382,24 @@
           <p>No. Only your best score is saved, in this browser. The current board is not.</p>
         </div>
         <div class="faq-item">
-          <h3>Does it work on a phone?</h3>
+          <h3>Can I play 2048 Puzzle on a phone?</h3>
           <p>Yes. Swipe on the board or use the on-screen arrow buttons.</p>
+        </div>
+              <div class="faq-item">
+          <h3>How many moves does it take to reach 2048?</h3>
+          <p>At least about 930 successful moves. Merging never changes the total value on the board, and each new tile averages 2.2, so the board has to receive about 2048 / 2.2 worth of tiles before a 2048 tile can exist.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why does the board fill up even when I keep merging?</h3>
+          <p>Every move that works adds a tile, and a merge removes only one tile from the board. To stay level you need about one merge per move.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is it better to keep the big tile in a corner?</h3>
+          <p>Most strong players do, because it keeps the big tile out of the way. The game does not require it, but it makes the board easier to read.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I get a tile bigger than 2048?</h3>
+          <p>Yes. Choose KEEP PLAYING when 2048 appears. On a 4 x 4 board the largest tile that can ever exist is 131,072.</p>
         </div>
       </section>
 
@@ -362,5 +442,6 @@
   </div>
 
   <script src="/js/site-shell.js"></script>
+  <script src="/js/motion.js"></script>
 </body>
 </html>

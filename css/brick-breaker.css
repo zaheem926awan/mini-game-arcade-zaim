@@ -1,0 +1,61 @@
+/* ==========================================================================
+   BRICK BREAKER - premium HUD, lives, combo meter, legend.
+   Every rule is scoped to .bricks-arcade, so no other game is touched.
+   ========================================================================== */
+.bricks-arcade { --bb-accent: var(--signal, #d6ff3d); }
+.bricks-arcade .canvas-container { background: #070504; }
+.bricks-arcade canvas { touch-action: none; -webkit-user-select: none; user-select: none; cursor: none; }
+
+/* HUD: SCORE / BEST / LIVES / STAGE / COMBO + two buttons */
+.vault-game .bricks-arcade .game-hud,
+.bricks-arcade .game-hud.bb-hud { display: grid; grid-template-columns: 1.35fr 1fr 0.9fr 0.8fr 1fr auto; align-items: stretch; }
+.bricks-arcade .hud-stat { position: relative; padding: 9px 11px; }
+.bricks-arcade .hud-stat .val { font-size: 19px; white-space: nowrap; }
+.bricks-arcade .hud-stat.bb-combo .val { color: var(--bb-accent); }
+.bricks-arcade .bb-lives { display: flex; gap: 5px; align-items: center; min-height: 19px; }
+.bricks-arcade .bb-pip { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid rgba(244, 238, 227, 0.35); background: transparent; transition: transform 0.3s var(--ease, ease), background 0.3s, box-shadow 0.3s; }
+.bricks-arcade .bb-pip.on { background: radial-gradient(circle at 35% 30%, #fff, var(--bb-accent) 55%, #8aa81f); border-color: var(--bb-accent); box-shadow: 0 0 8px rgba(214, 255, 61, 0.55); }
+.bricks-arcade .bb-combo-bar { position: absolute; left: 11px; right: 11px; bottom: 5px; height: 2px; background: rgba(244, 238, 227, 0.12); border-radius: 2px; overflow: hidden; }
+.bricks-arcade .bb-combo-bar b { display: block; height: 100%; width: 0; background: var(--bb-accent); box-shadow: 0 0 6px var(--bb-accent); }
+
+/* start / pause / stage / game-over panel */
+.bricks-arcade .bb-modal { align-items: center; }
+.vault-game .bricks-arcade .overlay-modal::before { content: none; }   /* this game writes its own kicker line */
+.bricks-arcade .bb-kicker { font: 700 11px var(--f-mono, monospace); letter-spacing: 0.2em; text-transform: uppercase; color: var(--bb-accent); }
+.bricks-arcade .overlay-modal .neon-title { font-size: clamp(46px, 9.5vw, 72px); }
+.bricks-arcade .game-overlay { animation: bbOverlayIn 0.35s var(--ease, ease) both; }
+.bricks-arcade .game-overlay.hidden { animation: none; }
+.bricks-arcade .overlay-modal > * { animation: bbRise 0.5s var(--ease, ease) both; }
+.bricks-arcade .overlay-modal > *:nth-child(2) { animation-delay: 0.05s; }
+.bricks-arcade .overlay-modal > *:nth-child(3) { animation-delay: 0.1s; }
+.bricks-arcade .overlay-modal > *:nth-child(4) { animation-delay: 0.15s; }
+.bricks-arcade .overlay-modal > *:nth-child(5) { animation-delay: 0.2s; }
+.bricks-arcade .overlay-modal > *:nth-child(6) { animation-delay: 0.25s; }
+.bricks-arcade .modal-stats.hidden, .bricks-arcade .bb-legend.hidden { display: none; }
+.bricks-arcade .modal-stats { display: grid; width: 100%; }
+.bricks-arcade .stat-box .num { font-size: 20px; }
+
+.bricks-arcade .bb-legend { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: 0; padding: 0; font: 600 11px var(--f-mono, monospace); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft, #cfc6b8); }
+.bricks-arcade .bb-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.bricks-arcade .bb-chip { width: 16px; height: 10px; border-radius: 3px; display: inline-block; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.3); }
+.bricks-arcade .bb-chip.armor { background: #a8b4c9; }
+.bricks-arcade .bb-chip.explosive { background: #ff3b30; }
+.bricks-arcade .bb-chip.bonus { background: #ffc83d; }
+.bricks-arcade .bb-chip.chain { background: #2ee6ff; }
+
+@keyframes bbOverlayIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bbRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 540px) {
+  .vault-game .bricks-arcade .game-hud, .bricks-arcade .game-hud.bb-hud { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
+  .bricks-arcade .hud-stat { padding: 7px 9px; }
+  .bricks-arcade .hud-stat .val { font-size: 16px; }
+  .bricks-arcade .hud-controls-bar { grid-row: 1 / span 2; grid-column: 4; }
+  .bricks-arcade canvas { cursor: default; }
+  .bricks-arcade .overlay-modal { gap: 10px; }
+  .bricks-arcade .overlay-modal p { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bricks-arcade .game-overlay, .bricks-arcade .overlay-modal > * { animation: none; }
+  .bricks-arcade .bb-pip { transition: none; }
+}

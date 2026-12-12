@@ -115,7 +115,7 @@
         },
         {
           "@type": "Question",
-          "name": "Can I use the keyboard?",
+          "name": "Can I use the keyboard in Whack-a-Mole?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No. Click or tap the holes."
@@ -131,10 +131,42 @@
         },
         {
           "@type": "Question",
-          "name": "Is my best score saved?",
+          "name": "Is my Whack-a-Mole best score saved?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes, in this browser on this device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many pop-ups appear in a round?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 44 on average. One appears every 0.45 to 0.9 seconds for 30 seconds, and roughly 58% are moles, 22% stars and 20% bombs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does missing a golden star break my combo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Only hitting a bomb resets the combo. A star or mole that disappears has no effect on it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my score go down?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You hit a bomb, which costs 15 points (never below 0) and resets your combo to 0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best way to improve?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Slow down enough to see what is in a hole. Avoid bombs, take stars first and keep your combo at 4 or more."
           }
         }
       ]
@@ -152,6 +184,7 @@
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/vault.css">
+  <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -226,6 +259,8 @@
           <li><a href="#scoring">Scoring</a></li>
           <li><a href="#how-it-ends">How a round ends</a></li>
           <li><a href="#features">Special features</a></li>
+          <li><a href="#progression">Difficulty and progression</a></li>
+          <li><a href="#strategy">Strategy for higher scores</a></li>
           <li><a href="#tips">Tips for beginners</a></li>
           <li><a href="#good-to-know">Good to know</a></li>
           <li><a href="#faq">Whack-a-Mole FAQ</a></li>
@@ -285,6 +320,37 @@
         </ul>
       </section>
 
+      <section class="content-card prose" aria-labelledby="progression">
+        <h2 id="progression">Difficulty and progression</h2>
+        <p>Whack-a-Mole has no levels and does not speed up. The 30 seconds are all the same, so the game is about what you choose to hit.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">What the round contains</th><th scope="col">Roughly</th></tr></thead>
+            <tbody>
+              <tr><td>Time between pop-ups</td><td>0.45 to 0.9 seconds, about 0.7 on average</td></tr>
+              <tr><td>Pop-ups in a 30-second round</td><td>about 44</td></tr>
+              <tr><td>Moles (58%)</td><td>about 25</td></tr>
+              <tr><td>Golden stars (22%)</td><td>about 10</td></tr>
+              <tr><td>Bombs (20%)</td><td>about 9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Those counts are estimates from the spawn rates, and a pop-up is skipped when no hole is free. They show that about one pop-up in five is a bomb and one in five is a star, so reading what you are about to hit matters more than clicking fast.</p>
+      </section>
+
+      <section class="content-card prose" aria-labelledby="strategy">
+        <h2 id="strategy">Strategy for higher scores</h2>
+        <ul>
+          <li><strong>A combo is only broken by a bomb.</strong> A mole or star that escapes does not reset it, and clicking an empty hole does nothing. That means a long combo is really a streak of not hitting bombs.</li>
+          <li><strong>Be selective, not fast.</strong> A star is worth three moles but stays up only 0.75 seconds. Moles stay up 0.9 to 1.3 seconds and bombs about 1.1 seconds, so you have time to look before you click.</li>
+          <li><strong>Protect the double multiplier.</strong> At combo 4 every hit is worth double, so a bomb costs the 15 points and also turns a 60-point star into a 30-point one on your next hit.</li>
+          <li><strong>Take stars first.</strong> They disappear soonest and are worth the most, so they are the one case where you should react quickly.</li>
+          <li><strong>Rest your pointer in the middle.</strong> The holes form a 3 x 3 grid, so from the centre hole every other hole is within one step.</li>
+          <li><strong>Check accuracy at the end.</strong> It is the share of your whacks that were moles or stars. An accuracy of 100% means you never hit a bomb, which is the main route to a top score.</li>
+        </ul>
+        <p>Looking for another game that punishes the wrong target? The <a href="/play/fruit-slice">Fruit Slice guide</a> is a good next step. Or <a href="/game/whack-a-mole">play Whack-a-Mole</a>.</p>
+      </section>
+
       <section class="content-card prose" aria-labelledby="tips">
         <h2 id="tips">Tips for beginners</h2>
         <ul>
@@ -318,7 +384,7 @@
           <p>The share of your whacks that were moles or stars rather than bombs. Missed moles do not count.</p>
         </div>
         <div class="faq-item">
-          <h3>Can I use the keyboard?</h3>
+          <h3>Can I use the keyboard in Whack-a-Mole?</h3>
           <p>No. Click or tap the holes.</p>
         </div>
         <div class="faq-item">
@@ -326,8 +392,24 @@
           <p>30 seconds.</p>
         </div>
         <div class="faq-item">
-          <h3>Is my best score saved?</h3>
+          <h3>Is my Whack-a-Mole best score saved?</h3>
           <p>Yes, in this browser on this device.</p>
+        </div>
+              <div class="faq-item">
+          <h3>How many pop-ups appear in a round?</h3>
+          <p>About 44 on average. One appears every 0.45 to 0.9 seconds for 30 seconds, and roughly 58% are moles, 22% stars and 20% bombs.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does missing a golden star break my combo?</h3>
+          <p>No. Only hitting a bomb resets the combo. A star or mole that disappears has no effect on it.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why did my score go down?</h3>
+          <p>You hit a bomb, which costs 15 points (never below 0) and resets your combo to 0.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the best way to improve?</h3>
+          <p>Slow down enough to see what is in a hole. Avoid bombs, take stars first and keep your combo at 4 or more.</p>
         </div>
       </section>
 
@@ -370,5 +452,6 @@
   </div>
 
   <script src="/js/site-shell.js"></script>
+  <script src="/js/motion.js"></script>
 </body>
 </html>

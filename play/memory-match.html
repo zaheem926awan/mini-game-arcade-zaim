@@ -131,10 +131,26 @@
         },
         {
           "@type": "Question",
-          "name": "Can I use the keyboard?",
+          "name": "Can I play Memory Match with the keyboard?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No. Click or tap the cards."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the fewest moves possible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Eight, one for each pair, which only happens if every pair is found on the first try."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can I not click right after a mismatch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The two cards stay locked for about 0.75 seconds so you can see them. Clicks during that time are ignored."
           }
         }
       ]
@@ -152,6 +168,7 @@
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/vault.css">
+  <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -226,6 +243,8 @@
           <li><a href="#scoring">Scoring</a></li>
           <li><a href="#how-it-ends">How a round ends</a></li>
           <li><a href="#features">Special features</a></li>
+          <li><a href="#progression">Difficulty and progression</a></li>
+          <li><a href="#strategy">Strategy for higher scores</a></li>
           <li><a href="#tips">Tips for beginners</a></li>
           <li><a href="#good-to-know">Good to know</a></li>
           <li><a href="#faq">Memory Match FAQ</a></li>
@@ -283,6 +302,36 @@
         </ul>
       </section>
 
+      <section class="content-card prose" aria-labelledby="progression">
+        <h2 id="progression">Difficulty and progression</h2>
+        <p>Memory Match never changes: the board is always 4 x 4 with 16 cards and 8 pairs, and the cards are shuffled at the start of every game. There are no levels, so improvement shows up in your move count and your stars.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Moves</th><th scope="col">Stars</th><th scope="col">What it means</th></tr></thead>
+            <tbody>
+              <tr><td>8</td><td>3 stars</td><td>The theoretical minimum: every pair found on the first try.</td></tr>
+              <tr><td>9 to 14</td><td>3 stars</td><td>Excellent. You have 6 spare moves above the minimum.</td></tr>
+              <tr><td>15 to 20</td><td>2 stars</td><td>Good, with a few wasted guesses.</td></tr>
+              <tr><td>21 or more</td><td>1 star</td><td>You are still learning the layout.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A move is one pair of flips, not one flip. The timer counts seconds while you play but does not affect your stars. The best score is the fewest moves you have ever needed, saved in this browser.</p>
+      </section>
+
+      <section class="content-card prose" aria-labelledby="strategy">
+        <h2 id="strategy">Strategy for higher scores</h2>
+        <ul>
+          <li><strong>Use your first flip on a card you have not seen.</strong> Each turn, start by turning an unknown card. If its partner is already known, flip that for a free match. If not, turn a second unknown card and learn two positions at once.</li>
+          <li><strong>A miss is not wasted.</strong> If both cards were new, you just learned two positions. Only a miss where you could have matched a known card is a real mistake.</li>
+          <li><strong>Name positions as you go.</strong> Say "row 2, column 3 is the rocket" out loud or in your head. The eight symbols are an alien, a rocket, a gem, a bolt, a gamepad, a cherry, a bomb and a crown, and short names make them easier to hold.</li>
+          <li><strong>Wait for the flip-back.</strong> After a miss, the cards stay locked for about 0.75 seconds and clicks in that window are ignored. Look at both cards for the whole time instead of clicking early.</li>
+          <li><strong>Work the map from one edge.</strong> Exploring in a fixed order, such as row by row, means you always know which cards are still unseen.</li>
+          <li><strong>Chase moves, not speed.</strong> Stars depend only on moves, so there is no reason to rush. A slow, careful game earns the same three stars.</li>
+        </ul>
+        <p>For another game built on pattern memory and planning, try the <a href="/play/tic-tac-toe">Tic-Tac-Toe guide</a>. Or <a href="/game/memory-match">play Memory Match</a>.</p>
+      </section>
+
       <section class="content-card prose" aria-labelledby="tips">
         <h2 id="tips">Tips for beginners</h2>
         <ul>
@@ -324,8 +373,16 @@
           <p>No. The cards are shuffled at the start of every game and whenever you restart.</p>
         </div>
         <div class="faq-item">
-          <h3>Can I use the keyboard?</h3>
+          <h3>Can I play Memory Match with the keyboard?</h3>
           <p>No. Click or tap the cards.</p>
+        </div>
+              <div class="faq-item">
+          <h3>What is the fewest moves possible?</h3>
+          <p>Eight, one for each pair, which only happens if every pair is found on the first try.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why can I not click right after a mismatch?</h3>
+          <p>The two cards stay locked for about 0.75 seconds so you can see them. Clicks during that time are ignored.</p>
         </div>
       </section>
 
@@ -368,5 +425,6 @@
   </div>
 
   <script src="/js/site-shell.js"></script>
+  <script src="/js/motion.js"></script>
 </body>
 </html>

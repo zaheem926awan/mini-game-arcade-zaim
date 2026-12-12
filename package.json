@@ -4,7 +4,7 @@
   "private": true,
   "description": "A polished, responsive 60-second fruit slicing arcade mini-game built with vanilla HTML5, Canvas, CSS, and Web Audio API.",
   "scripts": {
-    "test": "node tests/favicon.test.js && node tests/game.test.js && node tests/render.test.js && node tests/arcade-games.test.js && node tests/gameplay-regression.test.js && node tests/site-structure.test.js && node tests/space-shooter.test.js && node tests/browser-regression.test.js && node tests/display-system.test.js && node tests/snake-frontier.test.js && node tests/snake-frontier-browser.test.js",
+    "test": "node tests/favicon.test.js && node tests/game.test.js && node tests/render.test.js && node tests/arcade-games.test.js && node tests/gameplay-regression.test.js && node tests/site-structure.test.js && node tests/space-shooter.test.js && node tests/browser-regression.test.js && node tests/display-system.test.js && node tests/snake-frontier.test.js && node tests/snake-frontier-browser.test.js && node tests/brick-breaker.test.js && node tests/brick-breaker-browser.test.js && node tests/guides-seo.test.js && node tests/motion.test.js",
     "start": "npx serve .",
     "set-domain": "node scripts/set-domain.js",
     "build-game-pages": "node scripts/build-game-pages.js"

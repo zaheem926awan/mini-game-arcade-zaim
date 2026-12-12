@@ -137,6 +137,30 @@
             "@type": "Answer",
             "text": "It chooses the best move about 65% of the time and a random move the rest of the time."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a fork?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A move that creates two winning threats at the same time. The opponent can block only one, so you win with the other."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many ways are there to win?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Eight: three rows, three columns and two diagonals."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best first move?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A corner or the centre. Against perfect play both lead at least to a draw, and both sit on more winning lines than an edge square does (four for the centre, three for a corner, two for an edge)."
+          }
         }
       ]
     }
@@ -153,6 +177,7 @@
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/vault.css">
+  <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -227,6 +252,8 @@
           <li><a href="#scoring">Scoring</a></li>
           <li><a href="#how-it-ends">How a round ends</a></li>
           <li><a href="#features">Special features</a></li>
+          <li><a href="#progression">Difficulty and progression</a></li>
+          <li><a href="#strategy">Strategy for higher scores</a></li>
           <li><a href="#tips">Tips for beginners</a></li>
           <li><a href="#good-to-know">Good to know</a></li>
           <li><a href="#faq">Tic-Tac-Toe FAQ</a></li>
@@ -287,6 +314,36 @@
         </ul>
       </section>
 
+      <section class="content-card prose" aria-labelledby="progression">
+        <h2 id="progression">Difficulty and progression</h2>
+        <p>Tic-Tac-Toe has no levels, so the only difficulty is who you play. In VS Computer mode you are X and always move first, and the computer is O.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Setting</th><th scope="col">How the computer plays</th><th scope="col">What you can achieve</th></tr></thead>
+            <tbody>
+              <tr><td>Easy</td><td>Every move is chosen at random.</td><td>You should win most games by making two threats at once.</td></tr>
+              <tr><td>Medium</td><td>Plays the best move 65% of the time and a random move the other 35%.</td><td>You can win: about one turn in three is a random move that may not block your line.</td></tr>
+              <tr><td>Invincible (Minimax)</td><td>Searches every possible continuation and never makes a mistake.</td><td>The best result is a draw. It cannot be beaten.</td></tr>
+              <tr><td>2 Players</td><td>No computer. Two people share the board and take turns.</td><td>Whoever sets up two threats first wins.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The board has 9 squares and 8 winning lines: 3 rows, 3 columns and 2 diagonals. The win tally counts X wins, O wins and ties while the page stays open and starts again from zero when you reload.</p>
+      </section>
+
+      <section class="content-card prose" aria-labelledby="strategy">
+        <h2 id="strategy">Strategy for higher scores</h2>
+        <ul>
+          <li><strong>Open in a corner or the centre.</strong> Both are safe first moves. Against the Invincible setting, a corner opening forces the computer to answer in the centre to hold the draw, and any other reply gives you a winning position.</li>
+          <li><strong>Always scan for two in a row.</strong> Before every move, check whether the other side has two marks on a line with the third square empty. That square is your next move unless you can win first.</li>
+          <li><strong>Win with a fork.</strong> A fork is a move that creates two winning threats at once, so the opponent can only block one. This is how every win against Easy or Medium is made, and it is the main reason to take corners.</li>
+          <li><strong>Do not chase a win against Invincible.</strong> It does not play randomly, so no trap works. Use it to practise defence and to learn the forced draws.</li>
+          <li><strong>Against Medium, set traps early.</strong> Its random move can leave a threat unblocked, so create a threat on your second move and keep creating them.</li>
+          <li><strong>Play 2 Players to see real mistakes.</strong> A human opponent misses forks that the computer never would, which is the best way to practise spotting them.</li>
+        </ul>
+        <p>Thinking ahead is also the heart of the <a href="/play/memory-match">Memory Match guide</a>. Or <a href="/game/tic-tac-toe">play Tic-Tac-Toe</a> against the computer.</p>
+      </section>
+
       <section class="content-card prose" aria-labelledby="tips">
         <h2 id="tips">Tips for beginners</h2>
         <ul>
@@ -331,6 +388,18 @@
           <h3>How does Medium play?</h3>
           <p>It chooses the best move about 65% of the time and a random move the rest of the time.</p>
         </div>
+              <div class="faq-item">
+          <h3>What is a fork?</h3>
+          <p>A move that creates two winning threats at the same time. The opponent can block only one, so you win with the other.</p>
+        </div>
+              <div class="faq-item">
+          <h3>How many ways are there to win?</h3>
+          <p>Eight: three rows, three columns and two diagonals.</p>
+        </div>
+              <div class="faq-item">
+          <h3>What is the best first move?</h3>
+          <p>A corner or the centre. Against perfect play both lead at least to a draw, and both sit on more winning lines than an edge square does (four for the centre, three for a corner, two for an edge).</p>
+        </div>
       </section>
 
       <section class="content-card prose" aria-labelledby="more-games">
@@ -372,5 +441,6 @@
   </div>
 
   <script src="/js/site-shell.js"></script>
+  <script src="/js/motion.js"></script>
 </body>
 </html>

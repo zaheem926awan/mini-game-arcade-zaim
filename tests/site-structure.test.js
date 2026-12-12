@@ -504,7 +504,7 @@ test('Play guides: no ads, no optional third-party scripts before consent, fake 
     const h = playHtml(slug);
     assert(!/adsbygoogle|googlesyndication|doubleclick|adsense/i.test(h), `${slug}: advertising code found`);
     const scripts = [...h.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m => m[1]);
-    assert.deepStrictEqual(scripts, ['/js/site-shell.js'], `${slug}: only the site shell is loaded before consent`);
+    assert.deepStrictEqual(scripts, ['/js/site-shell.js', '/js/motion.js'], `${slug}: only first-party scripts (site shell + motion, no cookies, no network) are loaded before consent`);
     assert(!/googletagmanager\.com|gtag\('config'/i.test(h), `${slug}: GA4 must wait for analytics consent`);
     assert(!/<canvas|js\/arcade\.js|js\/games\/|js\/game\.js/.test(h), `${slug}: games must not be embedded in Phase 1`);
     const text = mainText(`play/${slug}.html`);
@@ -523,7 +523,13 @@ test('Play guides: stated facts still match the game engine source', () => {
   assert(/NF_COMBO_MS = 3500;/.test(snakeSrc) && /3\.5 seconds/.test(page('neon-snake')) && /NF_WAVE_MS = 25000, NF_WAVE_WIN = 12;/.test(snakeSrc) && /every 25 seconds/.test(page('neon-snake')) && /NF_TA_START_MS = 90000, NF_TA_GOALS = 8;/.test(snakeSrc) && /90 seconds/.test(page('neon-snake')), 'snake combo, wave and time attack numbers');
   assert(/NF_STAR_MS = 6000, NF_ORB_MS = 9000, NF_POWER_MS = 8000;/.test(snakeSrc) && /6 seconds/.test(page('neon-snake')) && /9 seconds/.test(page('neon-snake')) && /8 seconds/.test(page('neon-snake')), 'snake pickup lifetimes');
   assert(/garden:   \{ id: 'garden',   name: 'Cyber Garden',     rank: 2/.test(snakeSrc) && /crystal:  \{ id: 'crystal',  name: 'Crystal Cavern',   rank: 4/.test(snakeSrc) && /volcanic: \{ id: 'volcanic', name: 'Volcanic Circuit', rank: 6/.test(snakeSrc) && /unlocks at rank 2|Unlocks at rank 2/.test(page('neon-snake')) && /rank 4/.test(page('neon-snake')) && /rank 6/.test(page('neon-snake')), 'snake arena unlock ranks');
-  assert(/this\.maxLevels = 3/.test(src('js/games/brick-breaker.js')) && /this\.lives = 3/.test(src('js/games/brick-breaker.js')) && /Three/.test(page('brick-breaker')), 'brick breaker stages and lives');
+  { // Brick Breaker was upgraded from 3 stages to 12 sectors: the guide must state the real numbers from the engine
+    const bb = src('js/games/brick-breaker.js');
+    const sectors = (bb.match(/\{ name: '[^']+', speed: [\d.]+, map: \[/g) || []).length;
+    assert(/this\.maxLevels = BB_LEVELS\.length/.test(bb) && sectors === 12, 'brick breaker has 12 sectors in the engine');
+    assert(/const BB_START_LIVES = 3;/.test(bb) && /const BB_MAX_LIVES = 5;/.test(bb), 'brick breaker lives');
+    assert(/12 (sectors|stages)/i.test(page('brick-breaker')) && /three lives|3 lives/i.test(page('brick-breaker')), 'brick breaker guide states sectors and lives');
+  }
   assert(/maxShield: 3/.test(src('js/games/space-shooter.js')) && /shield of 3 points/i.test(page('space-shooter')), 'space shooter shield');
   assert(/this\.maxTime = 60/.test(src('js/game.js')) && /this\.maxLives = 3/.test(src('js/game.js')) && /60 seconds/.test(page('fruit-slice')), 'fruit slice timer and lives');
   assert(/this\.size = 4/.test(src('js/games/puzzle-2048.js')) && /4 x 4/.test(page('2048-puzzle')), '2048 board');

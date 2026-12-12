@@ -147,10 +147,42 @@
         },
         {
           "@type": "Question",
-          "name": "Is my progress saved?",
+          "name": "Are my rank and unlocks saved?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes, in this browser on this device: your best scores, rank, experience, unlocked content and achievements. There is no account."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long is the snake when it stops speeding up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 45 cells on Normal in Classic mode: the 3 starting cells plus roughly 42 apples. At that point each step takes 65 milliseconds, and the speed stays the same from then on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I keep a combo going?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Collect another pickup within 3.5 seconds of the last one. The window is measured in time, so a snake moving faster can cover more cells in it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a Survival run take to win?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are 12 waves and a new wave starts every 25 seconds, so a win takes roughly five minutes of staying alive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a safe way to play without hazards?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Neon Grid arena has no hazards and is available from the start, which makes it the best place to learn the speed ramp and Energy Shift."
           }
         }
       ]
@@ -168,6 +200,7 @@
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/vault.css">
+  <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -251,6 +284,8 @@
           <li><a href="#scoring">Scoring</a></li>
           <li><a href="#how-it-ends">How a round ends</a></li>
           <li><a href="#features">Modes, arenas and special features</a></li>
+          <li><a href="#progression">Difficulty and progression</a></li>
+          <li><a href="#strategy">Strategy for higher scores</a></li>
           <li><a href="#tips">Tips for beginners</a></li>
           <li><a href="#good-to-know">Good to know</a></li>
           <li><a href="#faq">Neon Snake FAQ</a></li>
@@ -337,6 +372,38 @@
         </ul>
       </section>
 
+      <section class="content-card prose" aria-labelledby="progression">
+        <h2 id="progression">Difficulty and progression</h2>
+        <p>In Classic mode the snake speeds up as you eat. These are the step times on Normal difficulty, where every 3 apples cut 4 milliseconds from the starting 120.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Apples eaten</th><th scope="col">Snake length</th><th scope="col">Time per step</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>3</td><td>120 ms</td></tr>
+              <tr><td>12</td><td>15</td><td>104 ms</td></tr>
+              <tr><td>24</td><td>27</td><td>88 ms</td></tr>
+              <tr><td>36</td><td>39</td><td>72 ms</td></tr>
+              <tr><td>42 or more</td><td>45 or more</td><td>65 ms (the fastest)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The fastest step is reached at about 42 apples, when the snake is 45 cells long on a 22 x 22 board. After that the speed stays put and the real challenge is the length of your own tail. Easy starts at 140 milliseconds and Hard at 100, and Survival raises the speed with each 25-second wave instead of with apples.</p>
+        <p>Off the board, progress is measured in rank. Experience from every run raises your rank, and ranks unlock the Cyber Garden, Crystal Cavern and Volcanic Circuit arenas and the Aurora and Prism skins, so the game keeps offering new goals long after the first apples.</p>
+      </section>
+
+      <section class="content-card prose" aria-labelledby="strategy">
+        <h2 id="strategy">Strategy for higher scores</h2>
+        <ul>
+          <li><strong>Learn a loop in Neon Grid.</strong> The board is 22 x 22, an even size, so a snake can in theory follow one closed loop through every cell. Pick a loop such as a wide spiral or a comb and stick to it. It lets you reach the apple without ever trapping yourself, and it works best on the hazard-free Neon Grid arena.</li>
+          <li><strong>Think in seconds, not steps, for combos.</strong> The chain timer is 3.5 seconds. At 120 milliseconds per step that is roughly 29 cells of travel, and at the fastest 65 milliseconds it is more than 50, so a faster snake actually has more room to keep a chain going.</li>
+          <li><strong>Plan the golden star before the 5th apple.</strong> The star appears after every 5th apple and lasts 6 seconds. It is worth 50 points against 10 for an apple, so end your 5th apple on the side of the board with the safest route onward.</li>
+          <li><strong>Keep 30 energy in reserve.</strong> One blue orb gives exactly the 30 you need to start Energy Shift, and a shift started at 30 lasts only about 1.4 seconds, so use it to cross one hazard or tail section, not as a general escape.</li>
+          <li><strong>Choose difficulty by what you want.</strong> Hard scores 125% but gives 15% less energy. Easy scores 80%. For a first high score on Normal, aim to beat the speed ramp rather than the multiplier.</li>
+          <li><strong>In Survival, count the waves.</strong> A wave starts every 25 seconds and all 12 must be survived, which is about five minutes. The arena edge flashes for 4 seconds on waves 3, 5, 7 and 9 before it turns solid, so move away from the edge while it flashes.</li>
+        </ul>
+        <p>Spatial planning like this carries over to the <a href="/play/block-puzzle">Block Puzzle guide</a>. Or jump in and <a href="/game/neon-snake">play Neon Snake</a>.</p>
+      </section>
+
       <section class="content-card prose" aria-labelledby="tips">
         <h2 id="tips">Tips for beginners</h2>
         <ul>
@@ -389,8 +456,24 @@
           <p>Nothing. The snake cannot reverse straight into itself, so that input is ignored.</p>
         </div>
         <div class="faq-item">
-          <h3>Is my progress saved?</h3>
+          <h3>Are my rank and unlocks saved?</h3>
           <p>Yes, in this browser on this device: your best scores, rank, experience, unlocked content and achievements. There is no account.</p>
+        </div>
+              <div class="faq-item">
+          <h3>How long is the snake when it stops speeding up?</h3>
+          <p>About 45 cells on Normal in Classic mode: the 3 starting cells plus roughly 42 apples. At that point each step takes 65 milliseconds, and the speed stays the same from then on.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I keep a combo going?</h3>
+          <p>Collect another pickup within 3.5 seconds of the last one. The window is measured in time, so a snake moving faster can cover more cells in it.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How long does a Survival run take to win?</h3>
+          <p>There are 12 waves and a new wave starts every 25 seconds, so a win takes roughly five minutes of staying alive.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is there a safe way to play without hazards?</h3>
+          <p>Yes. The Neon Grid arena has no hazards and is available from the start, which makes it the best place to learn the speed ramp and Energy Shift.</p>
         </div>
       </section>
 
@@ -399,7 +482,7 @@
         <div class="card-grid">
           <article class="info-card">
             <h3><a href="/play/brick-breaker">Brick Breaker guide</a></h3>
-            <p>Clear three stages of bricks with a paddle and a ball.</p>
+            <p>Clear 12 sectors of armored, explosive and bonus bricks.</p>
           </article>
           <article class="info-card">
             <h3><a href="/play/endless-runner">Endless Runner guide</a></h3>
@@ -433,5 +516,6 @@
   </div>
 
   <script src="/js/site-shell.js"></script>
+  <script src="/js/motion.js"></script>
 </body>
 </html>
