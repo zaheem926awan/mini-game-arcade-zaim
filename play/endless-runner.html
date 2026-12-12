@@ -131,10 +131,34 @@
         },
         {
           "@type": "Question",
-          "name": "Is my best score saved?",
+          "name": "Is my runner high score saved?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes, in this browser on this device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I chase crystals or just survive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Survive first. Distance gives most of your score and crystals give +25 each. Collect crystals that are on your path and skip the ones that need a risky move."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do obstacles come closer together as I run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The target spacing falls from 310 at the start to 200 at top speed, and you also travel faster, so the time between obstacles shrinks a lot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it better to jump or slide when both are possible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The obstacle decides: spikes are jumped and drones are slid under. The crystals that follow match the move you need."
           }
         }
       ]
@@ -152,6 +176,7 @@
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/vault.css">
+  <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -226,6 +251,8 @@
           <li><a href="#scoring">Scoring</a></li>
           <li><a href="#how-it-ends">How a round ends</a></li>
           <li><a href="#features">Special features</a></li>
+          <li><a href="#progression">Difficulty and progression</a></li>
+          <li><a href="#strategy">Strategy for higher scores</a></li>
           <li><a href="#tips">Tips for beginners</a></li>
           <li><a href="#good-to-know">Good to know</a></li>
           <li><a href="#faq">Endless Runner FAQ</a></li>
@@ -289,6 +316,37 @@
         </ul>
       </section>
 
+      <section class="content-card prose" aria-labelledby="progression">
+        <h2 id="progression">Difficulty and progression</h2>
+        <p>The runner gets faster the further you go. Speed starts at 5.5 and rises smoothly with distance until it reaches a cap of 11 at 4,400 m, exactly double the starting speed.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Distance</th><th scope="col">Speed</th><th scope="col">Obstacle spacing</th></tr></thead>
+            <tbody>
+              <tr><td>0 m</td><td>5.5</td><td>310</td></tr>
+              <tr><td>1,200 m</td><td>7.0</td><td>280</td></tr>
+              <tr><td>2,400 m</td><td>8.5</td><td>250</td></tr>
+              <tr><td>3,600 m</td><td>10.0</td><td>220</td></tr>
+              <tr><td>4,400 m and beyond</td><td>11 (cap)</td><td>200</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Obstacles are spawned by distance, and the target spacing shrinks as speed grows. At the same time the distance counter climbs faster, so the time between obstacles falls from about two and a half seconds at the start to under one second at top speed on a 60 frames per second screen. After 4,400 m the difficulty stops rising, so very long runs are about staying consistent.</p>
+      </section>
+
+      <section class="content-card prose" aria-labelledby="strategy">
+        <h2 id="strategy">Strategy for higher scores</h2>
+        <ul>
+          <li><strong>Read the obstacle and the crystals together.</strong> Orange spikes are jumped and are followed by crystals at jump height. Red drones are slid under and are followed by crystals near the ground. The trail tells you which move you are about to need.</li>
+          <li><strong>Slide early, jump late.</strong> Start your slide before a drone reaches you and hold it until the drone has passed. For spikes, centre your jump over the obstacle, because jumping too early lands you on it or in front of the next one.</li>
+          <li><strong>Treat the double jump as a safety net.</strong> The counter refills only when you land. A jump that clears a spike and still has a second jump left lets you correct a bad landing.</li>
+          <li><strong>Value crystals correctly.</strong> A crystal is +25 and a trail of three is +75. Your distance climbs by far more than that every second, so crystals are a bonus that is worth a small detour, not a reason to risk a collision.</li>
+          <li><strong>Survival is the score.</strong> Because points come mostly from distance, the best way to raise your score is to survive the speed ramp. A clean run to 4,400 m is worth more than a dozen risky crystals.</li>
+          <li><strong>Rely on the forgiving hitbox sparingly.</strong> The collision box is slightly generous, but do not plan around it. Clear obstacles properly and treat near misses as luck.</li>
+        </ul>
+        <p>Like reading patterns at speed? The <a href="/play/neon-snake">Neon Snake guide</a> has another fast-moving game. Or <a href="/game/endless-runner">run now</a>.</p>
+      </section>
+
       <section class="content-card prose" aria-labelledby="tips">
         <h2 id="tips">Tips for beginners</h2>
         <ul>
@@ -330,8 +388,20 @@
           <p>Yes. The runner speeds up with distance until it reaches a maximum speed, and obstacles appear closer together.</p>
         </div>
         <div class="faq-item">
-          <h3>Is my best score saved?</h3>
+          <h3>Is my runner high score saved?</h3>
           <p>Yes, in this browser on this device.</p>
+        </div>
+              <div class="faq-item">
+          <h3>Should I chase crystals or just survive?</h3>
+          <p>Survive first. Distance gives most of your score and crystals give +25 each. Collect crystals that are on your path and skip the ones that need a risky move.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do obstacles come closer together as I run?</h3>
+          <p>Yes. The target spacing falls from 310 at the start to 200 at top speed, and you also travel faster, so the time between obstacles shrinks a lot.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is it better to jump or slide when both are possible?</h3>
+          <p>The obstacle decides: spikes are jumped and drones are slid under. The crystals that follow match the move you need.</p>
         </div>
       </section>
 
@@ -374,5 +444,6 @@
   </div>
 
   <script src="/js/site-shell.js"></script>
+  <script src="/js/motion.js"></script>
 </body>
 </html>

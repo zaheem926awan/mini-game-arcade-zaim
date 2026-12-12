@@ -131,7 +131,7 @@
         },
         {
           "@type": "Question",
-          "name": "Is my progress saved?",
+          "name": "Are my coins, ships and upgrades saved?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. Your coins, unlocked ships, selected ship, upgrades, mission progress, medals and best score are saved in your browser on your own device. They are not sent anywhere. If you clear your browser data, your progress is cleared too."
@@ -155,10 +155,26 @@
         },
         {
           "@type": "Question",
-          "name": "Does it work on a phone?",
+          "name": "Can I fly my ship on a phone?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. Drag your finger to fly: the ship moves with your finger without being hidden under it, and fires automatically while you drag. A large Ability button and a Fire button sit under the board."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which ship should I buy first?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Striker (500 coins) is the cheapest upgrade in firepower, with 7.2 shots per second, but it has only 2 shield. If you keep getting hit, the Bulwark (1,500 coins) with 5 shield is the safer second ship."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I lose my coins if my ship is destroyed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The coins you picked up are kept even when a mission fails."
           }
         }
       ]
@@ -176,6 +192,7 @@
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/vault.css">
+  <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -254,6 +271,7 @@
           <li><a href="#scoring">Scoring and coins</a></li>
           <li><a href="#how-it-ends">How a round ends</a></li>
           <li><a href="#features">Power-ups and medals</a></li>
+          <li><a href="#strategy">Strategy for higher scores</a></li>
           <li><a href="#tips">Tips for beginners</a></li>
           <li><a href="#good-to-know">Good to know</a></li>
           <li><a href="#faq">Space Shooter FAQ</a></li>
@@ -473,6 +491,20 @@
         </div>
       </section>
 
+      <section class="content-card prose" aria-labelledby="strategy">
+        <h2 id="strategy">Strategy for higher scores</h2>
+        <p>All of the numbers here come from the tables above, so you can check any of them.</p>
+        <ul>
+          <li><strong>Buy shield first, then speed.</strong> The Vanguard has 3 shield points, so the first level of Shield Strength (150 coins) adds a third more health. Levels 3 and 5 also repair 1 point every 12 and 8 seconds, which matters in long boss fights.</li>
+          <li><strong>Pick a ship for the job.</strong> The Striker fires 7.2 shots a second against the Vanguard 4.2, about 70% more, but has only 2 shield. The Bulwark has 5 shield and is the forgiving choice for the Sector 5 and 6 bosses, while the Phantom pairs 3 seconds of untouchable Phase Cloak with 60% more damage.</li>
+          <li><strong>Save your special for bosses and elites.</strong> Elites have 2.4 times the health and always drop a power-up, and a boss changes phase at 66% and 33% health. Pulse Wave wipes enemy bolts and damages everything on screen, and Nova Burst fires a ring of 28 piercing lances, so both do the most good when something big is in front of you.</li>
+          <li><strong>Kill snipers and gunships first.</strong> They are the enemies that shoot back. A sniper charges a telegraphed beam before firing, so use that warning to move rather than to keep shooting.</li>
+          <li><strong>Protect the combo.</strong> Kills within 2.6 seconds build the multiplier, 0.5 for every 6 kills up to x4, and any hit resets it. Bonus objectives such as "Reach a x12 combo" in mission 4-1 are about staying untouched, not about killing faster.</li>
+          <li><strong>Use Free Flight to earn coins.</strong> Coins you pick up are kept even if your ship is destroyed, and replaying a mission pays only 30% of its reward. An endless run is the better way to fund upgrades.</li>
+        </ul>
+        <p>Want a quieter test of timing? The <a href="/play/endless-runner">Endless Runner guide</a> covers a game built around reading a pattern at speed. Or <a href="/game/space-shooter">launch Space Shooter</a>.</p>
+      </section>
+
       <section class="content-card prose" aria-labelledby="tips">
         <h2 id="tips">Tips for beginners</h2>
         <ul>
@@ -519,7 +551,7 @@
           <p>Destroy enemies and pick up the gold coins they drop, clear missions for a coin reward, complete each mission's bonus objective, and score points (1 coin per 400 points at the end of a run). Coins you pick up are kept even if the mission fails.</p>
         </div>
         <div class="faq-item">
-          <h3>Is my progress saved?</h3>
+          <h3>Are my coins, ships and upgrades saved?</h3>
           <p>Yes. Your coins, unlocked ships, selected ship, upgrades, mission progress, medals and best score are saved in your browser on your own device. They are not sent anywhere. If you clear your browser data, your progress is cleared too.</p>
         </div>
         <div class="faq-item">
@@ -531,8 +563,16 @@
           <p>Yes. Replays pay 30% of the mission reward (at least 10 coins), and the first time you complete a bonus objective it pays in full. Free Flight is an endless mode for chasing a high score in any sector you have unlocked.</p>
         </div>
         <div class="faq-item">
-          <h3>Does it work on a phone?</h3>
+          <h3>Can I fly my ship on a phone?</h3>
           <p>Yes. Drag your finger to fly: the ship moves with your finger without being hidden under it, and fires automatically while you drag. A large Ability button and a Fire button sit under the board.</p>
+        </div>
+              <div class="faq-item">
+          <h3>Which ship should I buy first?</h3>
+          <p>The Striker (500 coins) is the cheapest upgrade in firepower, with 7.2 shots per second, but it has only 2 shield. If you keep getting hit, the Bulwark (1,500 coins) with 5 shield is the safer second ship.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do I lose my coins if my ship is destroyed?</h3>
+          <p>No. The coins you picked up are kept even when a mission fails.</p>
         </div>
       </section>
 
@@ -541,7 +581,7 @@
         <div class="card-grid">
           <article class="info-card">
             <h3><a href="/play/brick-breaker">Brick Breaker guide</a></h3>
-            <p>Clear three stages of bricks with a paddle and a ball.</p>
+            <p>Clear 12 sectors of armored, explosive and bonus bricks.</p>
           </article>
           <article class="info-card">
             <h3><a href="/play/endless-runner">Endless Runner guide</a></h3>
@@ -575,5 +615,6 @@
   </div>
 
   <script src="/js/site-shell.js"></script>
+  <script src="/js/motion.js"></script>
 </body>
 </html>
