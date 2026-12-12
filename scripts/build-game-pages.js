@@ -37,6 +37,8 @@ const SCRIPTS = {
   'whack-a-mole': ['audio.js', 'games/whack-a-mole.js']
 };
 
+const EXTRA_CSS = { 'brick-breaker': '/css/brick-breaker.css' };
+
 // Written content per game. Every fact here is taken from the matching /play guide page,
 // which tests/site-structure.test.js already checks against the game engine source.
 const GAMES = {
@@ -69,18 +71,18 @@ const GAMES = {
     tips: ['Start with Classic in Neon Grid. The first apples are the slowest part of a run, so settle into a rhythm.', 'Keep your chain alive: a pickup within 3.5 seconds of the last one raises your multiplier.', 'Save Energy Shift for a real problem and end it on free ground, because ending it inside an obstacle is a crash.']
   },
   'brick-breaker': {
-    seoTitle: 'Play Brick Breaker: Free Paddle Game',
-    metaDesc: 'Play Brick Breaker free online: bounce the ball off your paddle, smash bricks across three stages and catch power-up capsules. Mouse, keyboard or touch.',
-    quickStart: 'The ball launches the moment you press LAUNCH BALL, so get the paddle under it first. Stage 1 has five rows across 8 columns of bricks. Gold bricks take three hits and show a small number, while red and green bricks fall to a single hit.',
-    deviceNote: 'The mouse needs no clicking: the paddle simply follows the pointer. On a touch screen, drag a finger or hold the MOVE buttons.',
-    closing: 'Brick Breaker is free, runs in your browser and needs no download or account. Your best score is saved on your own device when a run ends.',
+    seoTitle: 'Play Brick Breaker: Free 12-Stage Paddle Game',
+    metaDesc: 'Play Brick Breaker free online: 12 sectors of armored, explosive and bonus bricks, six power-up capsules, combo multipliers and a laser paddle. No download.',
+    quickStart: 'Press LAUNCH BALL and the ball rolls out after a short countdown, or press Space or click the board to serve straight away. Sector 1 is a gentle grid with two gold bonus bricks. Aim with the paddle edges and keep hitting bricks, because every hit within about 2.3 seconds of the last one builds your combo multiplier.',
+    deviceNote: 'The mouse needs no clicking: the paddle simply follows the pointer. On a touch screen, drag a finger across the board or hold the MOVE buttons.',
+    closing: 'Brick Breaker is free, runs in your browser and needs no download or account. Your best score is saved on your own device.',
     intro: [
-      'Brick Breaker gives you three lives and three stages of bricks. Move the paddle with the mouse, the keyboard or a finger and keep the ball in play while it chips away at the rows above.',
-      'Bricks that need several hits show a number. Falling capsules can add extra balls, widen the paddle, give bonus points or slow the ball down.'
+      'Brick Breaker is a 12-sector breakout run. Every sector has its own layout, from an open grid to a fortress with unbreakable walls, and the ball gets a little faster each time. You start with three lives and can hold up to five.',
+      'Six brick types change how you aim: normal, armored (two or three hits), explosive, bonus, chain and unbreakable wall. Six falling capsules add balls, widen the paddle, slow the ball, double your score, fire lasers or give an extra life.'
     ],
-    facts: [['Category', 'Arcade'], ['Stages', '3'], ['Lives', '3'], ['Best score', 'Saved in this browser']],
-    controls: [['Mouse', 'Move the pointer over the board. The paddle follows it.'], ['Left / Right arrows or A / D', 'Move the paddle.'], ['P or Esc', 'Pause and resume.'], ['Touch', 'Drag a finger across the board, or hold the on-screen move buttons.']],
-    tips: ['Hit the ball with the paddle edge to send it sideways and reach bricks in the corners.', 'With multi-ball you only lose a life when the last ball falls, so it is the safest capsule to chase.', 'Check the numbers on bricks. A 3-hit gold brick takes three hits, so do not leave it behind.']
+    facts: [['Category', 'Arcade'], ['Sectors', '12'], ['Lives', '3 (up to 5)'], ['Best score', 'Saved in this browser']],
+    controls: [['Mouse', 'Move the pointer over the board. The paddle follows it.'], ['Left / Right arrows or A / D', 'Move the paddle.'], ['Space or click', 'Serve the ball early at the start of a sector.'], ['P or Esc', 'Pause and resume.'], ['Touch', 'Drag a finger across the board, or hold the on-screen move buttons.']],
+    tips: ['Hit the ball with the paddle edge to send it sideways and reach bricks in the corners.', 'Keep hitting bricks to protect your combo: it runs out after about 2.3 seconds without a hit.', 'Explosive bricks destroy their neighbours, so aim for them early in a crowded sector.']
   },
   'space-shooter': {
     seoTitle: 'Play Space Shooter: Free Arcade Campaign',
@@ -186,7 +188,7 @@ const GAMES = {
 const BLURB = {
   'fruit-slice': 'A 60-second blade game with combos and bombs.',
   'snake': 'Steer a growing snake around a 22 x 22 board.',
-  'brick-breaker': 'Clear three stages of bricks with a paddle and a ball.',
+  'brick-breaker': 'Clear 12 sectors of armored, explosive and bonus bricks.',
   'space-shooter': 'A campaign shooter with five ships, six sectors, bosses and upgrades.',
   'puzzle-2048': 'Slide and merge tiles on a 4 x 4 board.',
   'tic-tac-toe': 'Play the computer or a friend on a 3 x 3 grid.',
@@ -258,7 +260,7 @@ function page(game) {
     ]
   };
 
-  const scripts = ['site-shell.js'].concat(SCRIPTS[game.id], ['game-display.js', 'arcade.js']).map(s => `  <script src="/js/${s}"></script>`).join('\n');
+  const scripts = ['site-shell.js'].concat(SCRIPTS[game.id], ['motion.js', 'game-display.js', 'arcade.js']).map(s => `  <script src="/js/${s}"></script>`).join('\n');
   const tpl = game.id === 'fruit-slice' ? `\n  <!-- Markup for the Fruit Slice engine (same template the arcade portal uses) -->\n  ${fruitTemplate()}\n` : '';
 
   return `<!DOCTYPE html>
@@ -305,7 +307,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <link rel="stylesheet" href="/css/arcade.css">
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/vault.css">
+  <link rel="stylesheet" href="/css/vault.css">${EXTRA_CSS[game.id] ? `\n  <link rel="stylesheet" href="${EXTRA_CSS[game.id]}">` : ''}\n  <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body data-game-page="${game.id}">
   <a class="skip-link" href="#main-content">Skip to main content</a>
