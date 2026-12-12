@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f0d0b">
   <!-- GA4 is loaded only after the visitor enables analytics in Cookie Settings. -->
-  <title>Play Brick Breaker: Free Paddle Game | Neo Arcade Vault</title>
-  <meta name="description" content="Play Brick Breaker free online: bounce the ball off your paddle, smash bricks across three stages and catch power-up capsules. Mouse, keyboard or touch.">
+  <title>Play Brick Breaker: Free 12-Stage Paddle Game | Neo Arcade Vault</title>
+  <meta name="description" content="Play Brick Breaker free online: 12 sectors of armored, explosive and bonus bricks, six power-up capsules, combo multipliers and a laser paddle. No download.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://mini-game-arcade-zaim.vercel.app/game/brick-breaker">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -17,8 +17,8 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Neo Arcade Vault">
-  <meta property="og:title" content="Play Brick Breaker: Free Paddle Game | Neo Arcade Vault">
-  <meta property="og:description" content="Play Brick Breaker free online: bounce the ball off your paddle, smash bricks across three stages and catch power-up capsules. Mouse, keyboard or touch.">
+  <meta property="og:title" content="Play Brick Breaker: Free 12-Stage Paddle Game | Neo Arcade Vault">
+  <meta property="og:description" content="Play Brick Breaker free online: 12 sectors of armored, explosive and bonus bricks, six power-up capsules, combo multipliers and a laser paddle. No download.">
   <meta property="og:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,8 +27,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
   <meta name="twitter:image:alt" content="Neo Arcade Vault — 10 free online mini-games">
-  <meta name="twitter:title" content="Play Brick Breaker: Free Paddle Game | Neo Arcade Vault">
-  <meta name="twitter:description" content="Play Brick Breaker free online: bounce the ball off your paddle, smash bricks across three stages and catch power-up capsules. Mouse, keyboard or touch.">
+  <meta name="twitter:title" content="Play Brick Breaker: Free 12-Stage Paddle Game | Neo Arcade Vault">
+  <meta name="twitter:description" content="Play Brick Breaker free online: 12 sectors of armored, explosive and bonus bricks, six power-up capsules, combo multipliers and a laser paddle. No download.">
 
   <script type="application/ld+json">
 {
@@ -38,7 +38,7 @@
       "@type": "VideoGame",
       "@id": "https://mini-game-arcade-zaim.vercel.app/game/brick-breaker#game",
       "name": "Brick Breaker",
-      "description": "Play Brick Breaker free online: bounce the ball off your paddle, smash bricks across three stages and catch power-up capsules. Mouse, keyboard or touch.",
+      "description": "Play Brick Breaker free online: 12 sectors of armored, explosive and bonus bricks, six power-up capsules, combo multipliers and a laser paddle. No download.",
       "url": "https://mini-game-arcade-zaim.vercel.app/game/brick-breaker",
       "genre": [
         "Arcade"
@@ -96,6 +96,8 @@
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/vault.css">
+  <link rel="stylesheet" href="/css/brick-breaker.css">
+  <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body data-game-page="brick-breaker">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -150,7 +152,7 @@
           <div class="gd-col">
             <h2>How to play Brick Breaker online</h2>
             <p>Mouse Drag, Left/Right Arrows, or Touch Screen.</p>
-            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.88rem;">The mouse needs no clicking: the paddle simply follows the pointer. On a touch screen, drag a finger or hold the MOVE buttons.</p>
+            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.88rem;">The mouse needs no clicking: the paddle simply follows the pointer. On a touch screen, drag a finger across the board or hold the MOVE buttons.</p>
             <p style="margin-top: 8px; font-size: 0.88rem;"><a href="/play/brick-breaker">Read the full Brick Breaker guide: rules, scoring and tips</a></p>
           </div>
           <div class="gd-col stats-box">
@@ -165,14 +167,14 @@
         <div class="game-page-info">
           <section class="content-card prose" aria-labelledby="about-game">
             <h2 id="about-game">About Brick Breaker</h2>
-            <p>Brick Breaker gives you three lives and three stages of bricks. Move the paddle with the mouse, the keyboard or a finger and keep the ball in play while it chips away at the rows above.</p>
-            <p>Bricks that need several hits show a number. Falling capsules can add extra balls, widen the paddle, give bonus points or slow the ball down.</p>
-            <p>Brick Breaker is free, runs in your browser and needs no download or account. Your best score is saved on your own device when a run ends. It is one of 10 free games in the <a href="/games">Neo Arcade Vault games collection</a>.</p>
+            <p>Brick Breaker is a 12-sector breakout run. Every sector has its own layout, from an open grid to a fortress with unbreakable walls, and the ball gets a little faster each time. You start with three lives and can hold up to five.</p>
+            <p>Six brick types change how you aim: normal, armored (two or three hits), explosive, bonus, chain and unbreakable wall. Six falling capsules add balls, widen the paddle, slow the ball, double your score, fire lasers or give an extra life.</p>
+            <p>Brick Breaker is free, runs in your browser and needs no download or account. Your best score is saved on your own device. It is one of 10 free games in the <a href="/games">Neo Arcade Vault games collection</a>.</p>
           </section>
 
           <section class="content-card prose" aria-labelledby="game-quickstart">
             <h2 id="game-quickstart">Quick start for Brick Breaker</h2>
-            <p>The ball launches the moment you press LAUNCH BALL, so get the paddle under it first. Stage 1 has five rows across 8 columns of bricks. Gold bricks take three hits and show a small number, while red and green bricks fall to a single hit.</p>
+            <p>Press LAUNCH BALL and the ball rolls out after a short countdown, or press Space or click the board to serve straight away. Sector 1 is a gentle grid with two gold bonus bricks. Aim with the paddle edges and keep hitting bricks, because every hit within about 2.3 seconds of the last one builds your combo multiplier.</p>
           </section>
 
           <section aria-labelledby="game-facts">
@@ -183,12 +185,12 @@
                 <p>Arcade</p>
               </div>
               <div class="info-card">
-                <h3>Stages</h3>
-                <p>3</p>
+                <h3>Sectors</h3>
+                <p>12</p>
               </div>
               <div class="info-card">
                 <h3>Lives</h3>
-                <p>3</p>
+                <p>3 (up to 5)</p>
               </div>
               <div class="info-card">
                 <h3>Best score</h3>
@@ -205,6 +207,7 @@
                 <tbody>
                   <tr><td>Mouse</td><td>Move the pointer over the board. The paddle follows it.</td></tr>
                   <tr><td>Left / Right arrows or A / D</td><td>Move the paddle.</td></tr>
+                  <tr><td>Space or click</td><td>Serve the ball early at the start of a sector.</td></tr>
                   <tr><td>P or Esc</td><td>Pause and resume.</td></tr>
                   <tr><td>Touch</td><td>Drag a finger across the board, or hold the on-screen move buttons.</td></tr>
                 </tbody>
@@ -216,8 +219,8 @@
             <h2 id="game-tips">Quick tips for Brick Breaker</h2>
             <ul>
               <li>Hit the ball with the paddle edge to send it sideways and reach bricks in the corners.</li>
-              <li>With multi-ball you only lose a life when the last ball falls, so it is the safest capsule to chase.</li>
-              <li>Check the numbers on bricks. A 3-hit gold brick takes three hits, so do not leave it behind.</li>
+              <li>Keep hitting bricks to protect your combo: it runs out after about 2.3 seconds without a hit.</li>
+              <li>Explosive bricks destroy their neighbours, so aim for them early in a crowded sector.</li>
             </ul>
             <p>Want the full rules, scoring table and answers to common questions? Read the <a href="/play/brick-breaker">Brick Breaker guide</a>.</p>
           </section>
@@ -268,6 +271,7 @@
   <script src="/js/site-shell.js"></script>
   <script src="/js/audio.js"></script>
   <script src="/js/games/brick-breaker.js"></script>
+  <script src="/js/motion.js"></script>
   <script src="/js/game-display.js"></script>
   <script src="/js/arcade.js"></script>
 </body>
