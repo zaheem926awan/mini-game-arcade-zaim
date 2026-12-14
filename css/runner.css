@@ -1,0 +1,184 @@
+/* ==========================================================================
+   ENDLESS RUNNER - premium arcade UI (HUD, menus, runner select, upgrade shop)
+   Loaded after vault.css on the runner game page and the portal.
+   Uses the site tokens (--signal, --ink-*, --f-display, --f-mono, --f-body).
+   ========================================================================== */
+.vault-game .runner-arcade.game-wrapper,
+.runner-arcade.game-wrapper {
+  --rn-gold: #ffc93d; --rn-cyan: #2de2e6; --rn-pink: #ff4fd8; --rn-panel: rgba(12, 8, 28, 0.94);
+  max-width: 880px; width: 100%; margin-inline: auto; background: #07050f;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.runner-arcade .rn-ico { display: block; flex: none; }
+.runner-arcade .hidden { display: none !important; }
+.runner-arcade .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ----- stage ----- */
+.rn-stage { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #07050f; overflow: hidden; touch-action: none; overscroll-behavior: contain; }
+.rn-stage > #runner-canvas { position: absolute; left: 0; top: 0; width: 100%; height: auto; aspect-ratio: 16 / 10; display: block; touch-action: none; }   /* never stretched, even when a menu makes the stage taller */
+
+/* ----- HUD ----- */
+.rn-hud { position: absolute; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 10px 12px; pointer-events: none; z-index: 6; transition: opacity 0.25s; }
+.rn-hud.rn-hud-off { opacity: 0; visibility: hidden; }
+.rn-hud-left, .rn-hud-right { display: flex; align-items: center; gap: 6px; flex: 1 1 0; min-width: 0; }
+.rn-hud-right { justify-content: flex-end; }
+.rn-hud-mid { text-align: center; flex: 0 0 auto; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); }
+.rn-dist { font: 700 30px/1 var(--f-display); letter-spacing: 0.02em; color: #fff; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.rn-score { font: 700 11px var(--f-mono); letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.75); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.rn-score .rn-lbl { color: var(--signal); }
+.rn-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px 6px 9px; border-radius: 999px; background: rgba(10, 6, 24, 0.66); border: 1px solid rgba(255, 255, 255, 0.16); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.rn-chip-val { font: 700 16px/1 var(--f-mono); font-variant-numeric: tabular-nums; }
+.rn-chip-coin { color: var(--rn-gold); border-color: rgba(255, 201, 61, 0.45); }
+.rn-chip-coin .rn-chip-val { color: #fff; }
+.rn-chip-coin.pulse { animation: rnPulse 0.22s ease-out; }
+.rn-chip-best { color: var(--signal); }
+.rn-chip-power { color: #5ad1ff; padding: 6px; }
+.rn-chip-power + .rn-chip-power { color: var(--rn-gold); }
+.rn-hud-btn { pointer-events: auto; width: 38px; height: 38px; display: grid; place-items: center; font-size: 0; background: rgba(10, 6, 24, 0.66); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px; color: #fff; cursor: pointer; transition: border-color 0.2s, background 0.2s, transform 0.15s; }
+.vault-game .rn-hud-btn::before { content: none; }       /* the shared HUD button draws a mask icon; this one uses inline SVG */
+.rn-hud-btn:hover { background: rgba(40, 24, 80, 0.85); border-color: var(--signal); }
+.rn-hud-btn:active { transform: scale(0.94); }
+.rn-banner { position: absolute; left: 50%; top: 22%; transform: translate(-50%, 0); z-index: 6; opacity: 0; pointer-events: none; font: 700 clamp(22px, 5vw, 40px)/1 var(--f-display); letter-spacing: 0.12em; text-transform: uppercase; color: #fff; text-shadow: 0 0 24px var(--m1, #2de2e6), 0 3px 12px rgba(0, 0, 0, 0.7); white-space: nowrap; }
+.rn-banner.show { animation: rnBanner 2.6s var(--ease, ease) both; }
+
+/* ----- focus ----- */
+.runner-arcade button:focus-visible, .runner-arcade [tabindex]:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; border-radius: 10px; }
+
+/* ----- overlay (menu / pause / game over) ----- */
+.rn-overlay.game-overlay { z-index: 10; padding: 16px; background: radial-gradient(ellipse at 50% 45%, rgba(16, 8, 42, 0.62), rgba(6, 3, 16, 0.86)); animation: rnFade 0.3s ease both; overflow-y: auto; }
+.rn-overlay.game-overlay.hidden { animation: none; }
+.rn-overlay.game-overlay::before { display: none; }
+.rn-modal.overlay-modal { max-width: 460px; gap: 12px; margin: auto; padding: 8px; }
+.rn-modal.overlay-modal::before { display: none; }
+.rn-kicker { font: 700 11px var(--f-mono) !important; letter-spacing: 0.2em; text-transform: uppercase; color: var(--signal) !important; margin: 0; max-width: none !important; }
+.rn-modal .neon-title { font-size: clamp(46px, 9vw, 78px); line-height: 0.88; text-shadow: 0 0 34px rgba(45, 226, 230, 0.35); }
+.rn-modal > p { margin: 0; }
+.rn-stats.modal-stats { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); width: 100%; }
+.rn-stats .stat-box.rn-new { border-color: var(--signal); box-shadow: 0 0 24px -8px var(--signal); }
+.rn-wallet { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255, 201, 61, 0.1); border: 1px solid rgba(255, 201, 61, 0.45); color: var(--rn-gold); }
+.rn-wallet-val { font: 700 18px/1 var(--f-mono); color: #fff; font-variant-numeric: tabular-nums; }
+.rn-wallet-lbl { font: 700 10px var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--rn-gold); }
+.rn-wallet.rn-deny { animation: rnShake 0.4s ease; border-color: #ff4757; }
+.rn-actions { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.rn-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rn-keys { font: 500 12px/1.7 var(--f-body) !important; color: var(--ink-muted) !important; max-width: none !important; }
+.rn-keys kbd { font: 700 11px var(--f-mono); padding: 2px 6px; border-radius: 5px; border: 1px solid var(--ink-line); background: var(--ink-1); color: var(--ink-text); }
+
+/* ----- buttons ----- */
+.vault-game .runner-arcade .arcade-btn-primary span { display: inline-flex; }   /* vault.css hides emoji spans in primary buttons; ours hold the label and an SVG */
+.rn-modal .neon-title, .rn-modal > p { text-shadow: 0 2px 14px rgba(4, 2, 14, 0.85); }
+.vault-game .rn-btn-primary.arcade-btn-primary, .rn-btn-primary.arcade-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; font: 700 22px/1 var(--f-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.rn-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); color: #fff; font: 700 14px/1 var(--f-body); letter-spacing: 0.02em; cursor: pointer; transition: background 0.18s, border-color 0.18s, transform 0.15s, box-shadow 0.18s; }
+.rn-btn:hover:not(:disabled):not([aria-disabled='true']) { background: rgba(255, 255, 255, 0.14); border-color: var(--signal); transform: translateY(-1px); }
+.rn-btn:active:not(:disabled) { transform: scale(0.97); }
+.rn-btn-go { background: var(--signal); color: #14110d; border-color: var(--signal); }
+.rn-btn-go:hover:not(:disabled) { background: #e6ff7a !important; color: #14110d; box-shadow: 0 8px 24px -8px var(--signal); }
+.rn-btn-sel { background: rgba(214, 255, 61, 0.12); color: var(--signal); border-color: rgba(214, 255, 61, 0.4); cursor: default; }
+.rn-btn-ghost { background: transparent; }
+.rn-btn[aria-disabled='true'] { opacity: 0.6; cursor: not-allowed; }
+
+/* ----- full panels (runner select + shop) ----- */
+.rn-panel { position: absolute; inset: 0; z-index: 11; display: flex; flex-direction: column; gap: 14px; padding: 16px 18px; background: radial-gradient(ellipse at 50% 0%, rgba(40, 20, 90, 0.9), var(--rn-panel) 70%); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; animation: rnFade 0.3s ease both; }
+.rn-panel.hidden { animation: none; }
+.rn-panel-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
+.rn-panel-title { text-align: center; }
+.rn-panel-title h2 { margin: 2px 0 0; font: 700 clamp(26px, 4.4vw, 38px)/1 var(--f-display); letter-spacing: 0.04em; color: #fff; text-transform: uppercase; }
+.rn-panel-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: auto; }
+.rn-panel-foot p, .rn-panel-note { margin: 0; font-size: 13px; color: var(--ink-muted); max-width: 46ch; }
+.rn-panel-foot .rn-btn-primary { width: auto; min-width: 220px; padding-inline: 26px; }
+.rn-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.rn-card { --accent: #2de2e6; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14); transition: transform 0.25s var(--ease, ease), border-color 0.25s, box-shadow 0.25s; }
+.rn-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.rn-card.is-selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 18px 40px -18px var(--accent); }
+.rn-preview { width: 100%; height: auto; aspect-ratio: 240 / 190; display: block; background: #120b2e; }
+.rn-card-body { display: flex; flex-direction: column; gap: 5px; padding: 10px 14px 12px; flex: 1; }
+.rn-card-top, .rn-up-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rn-card h3, .rn-up h3 { margin: 0; font: 700 24px/1 var(--f-display); letter-spacing: 0.04em; color: #fff; text-transform: uppercase; }
+.rn-up h3 { font-size: 21px; }
+.rn-role { margin: 0; font: 700 11px var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.rn-desc { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.rn-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; }
+.rn-card-foot .rn-btn { flex: 1; padding-inline: 10px; }
+.rn-price { display: inline-flex; align-items: center; gap: 5px; font: 700 15px var(--f-mono); color: var(--rn-gold); }
+.rn-price-free { color: var(--ink-muted); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+.rn-tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; font: 700 10px var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+.rn-tag-sel { background: rgba(214, 255, 61, 0.14); color: var(--signal); }
+.rn-tag-own { background: rgba(90, 209, 255, 0.14); color: #5ad1ff; }
+.rn-tag-lock { background: rgba(255, 255, 255, 0.08); color: var(--ink-muted); }
+.rn-ups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rn-up { display: flex; gap: 14px; padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14); transition: border-color 0.25s, transform 0.25s var(--ease, ease); }
+.rn-up:hover { border-color: rgba(214, 255, 61, 0.5); transform: translateY(-2px); }
+.rn-up.is-max { border-color: rgba(214, 255, 61, 0.45); }
+.rn-up-ico { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; color: var(--signal); background: rgba(214, 255, 61, 0.1); border: 1px solid rgba(214, 255, 61, 0.3); }
+.rn-up-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+.rn-effect { margin: 0; display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--ink-muted); }
+.rn-effect strong { color: #fff; font-weight: 700; font-size: 13px; }
+.rn-up-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.rn-pips { display: flex; align-items: center; gap: 4px; }
+.rn-pip { width: 14px; height: 7px; border-radius: 3px; background: rgba(255, 255, 255, 0.14); }
+.rn-pip.on { background: var(--signal); box-shadow: 0 0 10px -2px var(--signal); }
+.rn-lv { margin-left: 6px; font: 700 11px var(--f-mono); color: var(--ink-muted); }
+
+/* ----- touch controls ----- */
+.runner-arcade .runner-controls-row { padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); gap: 10px; }
+.runner-arcade .runner-touch-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 64px; font: 700 18px var(--f-display); letter-spacing: 0.1em; touch-action: none; -webkit-touch-callout: none; }
+.runner-arcade .runner-touch-btn.jump { flex: 1.6; }
+@media (hover: hover) and (pointer: fine) { .runner-arcade .runner-controls-row { display: none; } }
+
+/* ----- animation ----- */
+@keyframes rnFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rnPulse { 50% { transform: scale(1.12); } }
+@keyframes rnShake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@keyframes rnBanner { 0% { opacity: 0; transform: translate(-50%, 10px); } 14%, 70% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -8px); } }
+
+/* ----- small screens: menus get real height instead of being squeezed into the 16:10 stage ----- */
+@media (max-width: 860px) {
+  .rn-cards { grid-template-columns: 1fr; }
+  .rn-card { flex-direction: row; }
+  .rn-preview { width: 36%; aspect-ratio: auto; height: auto; min-height: 190px; object-fit: cover; }
+  .rn-ups { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .runner-arcade:not([data-rn-screen='play']) .rn-stage { aspect-ratio: auto; min-height: 560px; }
+  .runner-arcade[data-rn-screen='select'] .rn-stage, .runner-arcade[data-rn-screen='shop'] .rn-stage { min-height: 780px; }
+  .rn-panel { position: relative; inset: auto; min-height: 100%; }
+  .rn-hud { padding: 8px; }
+  .rn-dist { font-size: 22px; }
+  .rn-score { font-size: 10px; }
+  .rn-chip { padding: 5px 8px 5px 7px; gap: 5px; }
+  .rn-chip-val { font-size: 14px; }
+  .rn-hud-btn { width: 34px; height: 34px; }
+  .rn-chip-best { display: none; }
+  .rn-panel-head { grid-template-columns: auto 1fr; }
+  .rn-panel-head .rn-wallet { grid-column: 1 / -1; justify-self: center; }
+  .rn-panel-foot .rn-btn-primary { width: 100%; }
+}
+@media (max-width: 420px) { .rn-card { flex-direction: column; } .rn-preview { width: 100%; min-height: 0; aspect-ratio: 240 / 190; } }
+@media (prefers-reduced-motion: reduce) {
+  .rn-overlay.game-overlay, .rn-panel, .rn-banner.show, .rn-chip-coin.pulse, .rn-wallet.rn-deny { animation: none; }
+  .rn-banner.show { opacity: 1; }
+  .rn-card, .rn-up, .rn-btn { transition: none; }
+}
+
+/* ----- direct game page: give the runner the full width instead of the 600px side-by-side column ----- */
+body[data-game-page='endless-runner'] .vault-game .vx-stage,
+.vault-game body[data-game-page='endless-runner'] .vx-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'crumbs' 'head' 'view' 'panel'; }
+body[data-game-page='endless-runner'] .vx-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'crumbs' 'head' 'view' 'panel'; row-gap: 18px; }
+body[data-game-page='endless-runner'] .gv-title { font-size: clamp(40px, 5vw, 72px); }
+body[data-game-page='endless-runner'] .game-details-box { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 22px; }
+@media (max-width: 700px) { body[data-game-page='endless-runner'] .game-details-box { grid-template-columns: minmax(0, 1fr); } }
+
+/* ----- the menu card shrinks with the stage so it always fits the 16:10 frame ----- */
+.rn-stage { container-type: inline-size; }
+@container (max-width: 860px) and (min-width: 561px) {
+  .rn-modal.overlay-modal { gap: 8px; }
+  .rn-modal .neon-title { font-size: clamp(40px, 8cqw, 60px); }
+  .rn-keys { display: none; }
+  .rn-modal #run-overlay-desc { font-size: 13px; line-height: 1.4; }
+  .rn-btn-primary.arcade-btn-primary { min-height: 46px; }
+  .rn-btn { min-height: 40px; }
+}
+
+/* the shared site CSS adds a mask icon in front of primary buttons; ours carry their own SVG */
+.vault-game .runner-arcade .arcade-btn-primary::before, .vault-game .runner-arcade .arcade-btn-primary::after { content: none; display: none; }
+.runner-arcade[data-rn-screen='over'] .rn-modal .neon-title, .runner-arcade[data-rn-screen='pause'] .rn-modal .neon-title { font-size: clamp(38px, 7cqw, 58px); line-height: 0.95; }
