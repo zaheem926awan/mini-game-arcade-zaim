@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f0d0b">
   <!-- GA4 is loaded only after the visitor enables analytics in Cookie Settings. -->
   <title>Play Endless Runner: Free Running Game | Neo Arcade Vault</title>
-  <meta name="description" content="Play Endless Runner free online: jump, double jump and slide across neon rooftops, dodge spikes and laser drones and collect crystals. Keyboard or touch.">
+  <meta name="description" content="Play Endless Runner free online: pick one of three runners, jump, double jump and slide across neon rooftops and collect coins for upgrades. Keyboard or touch.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://mini-game-arcade-zaim.vercel.app/game/endless-runner">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Neo Arcade Vault">
   <meta property="og:title" content="Play Endless Runner: Free Running Game | Neo Arcade Vault">
-  <meta property="og:description" content="Play Endless Runner free online: jump, double jump and slide across neon rooftops, dodge spikes and laser drones and collect crystals. Keyboard or touch.">
+  <meta property="og:description" content="Play Endless Runner free online: pick one of three runners, jump, double jump and slide across neon rooftops and collect coins for upgrades. Keyboard or touch.">
   <meta property="og:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
   <meta name="twitter:image:alt" content="Neo Arcade Vault — 10 free online mini-games">
   <meta name="twitter:title" content="Play Endless Runner: Free Running Game | Neo Arcade Vault">
-  <meta name="twitter:description" content="Play Endless Runner free online: jump, double jump and slide across neon rooftops, dodge spikes and laser drones and collect crystals. Keyboard or touch.">
+  <meta name="twitter:description" content="Play Endless Runner free online: pick one of three runners, jump, double jump and slide across neon rooftops and collect coins for upgrades. Keyboard or touch.">
 
   <script type="application/ld+json">
 {
@@ -38,7 +38,7 @@
       "@type": "VideoGame",
       "@id": "https://mini-game-arcade-zaim.vercel.app/game/endless-runner#game",
       "name": "Endless Runner",
-      "description": "Play Endless Runner free online: jump, double jump and slide across neon rooftops, dodge spikes and laser drones and collect crystals. Keyboard or touch.",
+      "description": "Play Endless Runner free online: pick one of three runners, jump, double jump and slide across neon rooftops and collect coins for upgrades. Keyboard or touch.",
       "url": "https://mini-game-arcade-zaim.vercel.app/game/endless-runner",
       "genre": [
         "Action"
@@ -96,6 +96,7 @@
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/vault.css">
+  <link rel="stylesheet" href="/css/runner.css">
   <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body data-game-page="endless-runner">
@@ -151,7 +152,7 @@
           <div class="gd-col">
             <h2>How to play Endless Runner online</h2>
             <p>Space / Up Arrow to Jump, Down Arrow to Slide.</p>
-            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.88rem;">On a computer, play with the keyboard: the game area and on-screen buttons respond to touch only, not to mouse clicks.</p>
+            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.88rem;">Works with the keyboard, a mouse click on the game area, or touch: tap to jump, swipe down or hold SLIDE to slide.</p>
             <p style="margin-top: 8px; font-size: 0.88rem;"><a href="/play/endless-runner">Read the full Endless Runner guide: rules, scoring and tips</a></p>
           </div>
           <div class="gd-col stats-box">
@@ -166,14 +167,14 @@
         <div class="game-page-info">
           <section class="content-card prose" aria-labelledby="about-game">
             <h2 id="about-game">About Endless Runner</h2>
-            <p>In Endless Runner your character runs forward on its own and you decide when to jump, double jump or slide. Spikes need a jump, laser drones need a slide, and energy crystals add to your score.</p>
-            <p>You have a single life, so one collision ends the run. The challenge is simply how far you can get.</p>
-            <p>Endless Runner is free, runs in your browser and needs no download or account. Your best score is saved on your own device during the run. It is one of 10 free games in the <a href="/games">Neo Arcade Vault games collection</a>.</p>
+            <p>In Endless Runner your character runs forward on its own and you decide when to jump, double jump or slide. Spikes, crates and saws need a jump, laser drones can be slid under, and ceiling gates must be slid under.</p>
+            <p>You have a single life, so one collision ends the run, unless a Shield upgrade absorbs it. Coins you collect are banked at the end of every run and can unlock two more runners and four upgrades.</p>
+            <p>Endless Runner is free, runs in your browser and needs no download or account. Your best score, coins, runners and upgrades are saved on your own device. It is one of 10 free games in the <a href="/games">Neo Arcade Vault games collection</a>.</p>
           </section>
 
           <section class="content-card prose" aria-labelledby="game-quickstart">
             <h2 id="game-quickstart">Quick start for Endless Runner</h2>
-            <p>The runner starts at a steady pace and gets faster as your distance grows, up to a top speed. Your score is distance plus 25 points for every energy crystal, so a trail of three is worth 75. The hitbox is slightly forgiving, so very close misses do not always count as hits.</p>
+            <p>The runner starts at a steady pace and gets faster as your distance grows, up to a top speed. Your score is distance plus 25 points for every coin you pick up. Coins are also your currency: they are saved on this device and spent on new runners and upgrades. The hitbox is slightly forgiving, so very close misses do not always count as hits.</p>
           </section>
 
           <section aria-labelledby="game-facts">
@@ -207,7 +208,7 @@
                   <tr><td>Space, Up arrow or W</td><td>Jump. Press again in the air for a double jump.</td></tr>
                   <tr><td>Down arrow or S (hold)</td><td>Slide. Release to stand up again.</td></tr>
                   <tr><td>P or Esc</td><td>Pause and resume.</td></tr>
-                  <tr><td>Touch</td><td>Tap the game area to jump, or use the JUMP and SLIDE buttons.</td></tr>
+                  <tr><td>Touch</td><td>Tap the game area to jump, swipe down to slide, or use the JUMP and SLIDE buttons.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -218,7 +219,7 @@
             <ul>
               <li>Start your slide just before a drone reaches you and hold it until it has passed.</li>
               <li>Use the double jump on a tight spike so you do not land on the next obstacle.</li>
-              <li>Crystals are worth a small detour, but never a collision.</li>
+              <li>Coins are worth a small detour, but never a collision.</li>
             </ul>
             <p>Want the full rules, scoring table and answers to common questions? Read the <a href="/play/endless-runner">Endless Runner guide</a>.</p>
           </section>
@@ -268,6 +269,8 @@
 
   <script src="/js/site-shell.js"></script>
   <script src="/js/audio.js"></script>
+  <script src="/js/games/runner-core.js"></script>
+  <script src="/js/games/runner-art.js"></script>
   <script src="/js/games/endless-runner.js"></script>
   <script src="/js/motion.js"></script>
   <script src="/js/game-display.js"></script>
