@@ -32,6 +32,7 @@
   <meta name="twitter:title" content="About Neo Arcade Vault | Free Browser Mini-Games">
   <meta name="twitter:description" content="Learn about Neo Arcade Vault, a free collection of 10 browser-based mini-games you can play instantly on desktop, tablet and mobile.">
 
+  <link rel="preload" as="image" href="/assets/about/hero-runners.webp" imagesrcset="/assets/about/hero-runners-800.webp 800w, /assets/about/hero-runners.webp 1600w" imagesizes="(max-width: 900px) 100vw, 56vw" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -42,6 +43,7 @@
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/vault.css">
   <link rel="stylesheet" href="/css/motion.css">
+  <link rel="stylesheet" href="/css/about.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -72,75 +74,167 @@
       </nav>
     </header>
 
-    <main id="main-content" class="page-main">
+    <main id="main-content" class="page-main about-main">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <span>About</span></nav>
 
-      <section class="page-hero">
-        <div class="hero-tag">ABOUT US</div>
-        <h1 class="page-title">About Neo Arcade Vault</h1>
-        <p class="page-lead">Neo Arcade Vault is a free collection of ten browser-based mini-games. Open the site, pick a game and start playing in seconds on your phone, tablet or computer &mdash; no downloads and no account required.</p>
+      <section class="page-hero ab-hero" aria-labelledby="about-title">
+        <div class="ab-hero-copy">
+          <div class="hero-tag">ABOUT US</div>
+          <h1 id="about-title" class="page-title ab-title">Play instantly. <span>Nothing to install.</span></h1>
+          <p class="page-lead">Neo Arcade Vault is a free collection of ten browser-based mini-games. Open the site, pick a game and start playing in seconds on your phone, tablet or computer, with no downloads and no account required.</p>
+          <div class="btn-row">
+            <a class="btn-link ab-btn ab-btn-primary" href="/games">Explore Games <svg class="ab-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn-link secondary ab-btn ab-btn-ghost" href="/contact">Contact Us <svg class="ab-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
+          </div>
+          <ul class="ab-chips" aria-label="At a glance"><li>Free to play</li><li>No account needed</li><li>Phone, tablet and desktop</li></ul>
+        </div>
+        <figure class="ab-hero-art">
+          <img src="/assets/about/hero-runners.webp" width="1600" height="900" fetchpriority="high" decoding="async"
+               srcset="/assets/about/hero-runners-800.webp 800w, /assets/about/hero-runners.webp 1600w" sizes="(max-width: 900px) 100vw, 56vw"
+               alt="Three Endless Runner characters sprinting across a neon rooftop at dusk, past spikes, a laser drone and a trail of coins.">
+          <figcaption>Artwork from Endless Runner, one of the games in the vault.</figcaption>
+        </figure>
       </section>
 
-      <section class="content-card prose" aria-labelledby="mission">
-        <h2 id="mission">Our mission</h2>
-        <p>Short, satisfying games should be easy to reach. We built Neo Arcade Vault to bring a handful of classic arcade ideas &mdash; slicing, snaking, breaking bricks, merging tiles, stacking blocks and more &mdash; together in one fast, good-looking place that works on whatever device you happen to have in your hand.</p>
-        <p>Every game is designed for quick sessions: you can play for two minutes while waiting for a bus, or keep chasing a high score for an evening. Where it makes sense, games include touch controls, keyboard controls or both, so they feel natural on any screen.</p>
-      </section>
-
-      <section aria-labelledby="highlights">
-        <h2 id="highlights" class="sr-only">Highlights</h2>
-        <div class="card-grid">
-          <article class="info-card"><span class="info-icon">🎮</span><h3>10 playable games</h3><p>Action, arcade, puzzle, strategy and casual games, each with its own rules, scoring and difficulty.</p></article>
-          <article class="info-card"><span class="info-icon">📱</span><h3>Works on any device</h3><p>Responsive layouts and built-in touch controls for phones and tablets, plus keyboard and mouse support on desktop.</p></article>
-          <article class="info-card"><span class="info-icon">🔊</span><h3>Synthesized sound</h3><p>Sound effects are generated in your browser with the Web Audio API, so there are no audio files to download. Sound can be switched off at any time.</p></article>
-          <article class="info-card"><span class="info-icon">💾</span><h3>Progress stays on your device</h3><p>High scores, favorites and settings are saved in your own browser storage. See our <a href="/privacy-policy">Privacy Policy</a> for details.</p></article>
+      <section class="ab-section ab-story" aria-labelledby="story">
+        <div class="ab-wrap ab-split">
+          <div>
+            <p class="ab-eyebrow">Our story</p>
+            <h2 id="story" class="ab-h2">One place for quick, good-looking arcade games.</h2>
+          </div>
+          <div class="ab-prose">
+            <p>I created Neo Arcade Vault as an independent gaming project to bring free, fun and accessible browser games together in one place. It is run from Pakistan, and it is built for the kind of games that fit into a spare couple of minutes or an evening of chasing a high score.</p>
+            <p>The vault brings classic arcade ideas together &mdash; slicing, snaking, breaking bricks, merging tiles, stacking blocks and more &mdash; in one fast site that works on whatever device you have in your hand. Where it makes sense, games include touch controls, keyboard controls or both, so they feel natural on any screen.</p>
+            <ul class="ab-facts" aria-label="The vault in numbers">
+              <li><strong>10</strong><span>playable games</span></li>
+              <li><strong>0</strong><span>downloads</span></li>
+              <li><strong>0</strong><span>accounts to create</span></li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section class="content-card prose" aria-labelledby="games-we-offer">
-        <h2 id="games-we-offer">The games</h2>
-        <p>Here is everything currently in the vault. Each link opens the game directly:</p>
-        <ul>
-          <li><a href="/game/fruit-slice">🍉 Fruit Slice</a> &mdash; action</li>
-          <li><a href="/game/neon-snake">🐍 Neon Snake</a> &mdash; arcade</li>
-          <li><a href="/game/brick-breaker">🧱 Brick Breaker</a> &mdash; arcade</li>
-          <li><a href="/game/space-shooter">🚀 Space Shooter</a> &mdash; action</li>
-          <li><a href="/game/2048-puzzle">🔢 2048 Puzzle</a> &mdash; puzzle</li>
-          <li><a href="/game/tic-tac-toe">✕◯ Tic-Tac-Toe</a> &mdash; strategy</li>
-          <li><a href="/game/memory-match">🃏 Memory Match</a> &mdash; casual</li>
-          <li><a href="/game/endless-runner">🏃 Endless Runner</a> &mdash; action</li>
-          <li><a href="/game/block-puzzle">🟦 Block Puzzle</a> &mdash; puzzle</li>
-          <li><a href="/game/whack-a-mole">🔨 Whack-a-Mole</a> &mdash; casual</li>
-        </ul>
-        <p>You can also browse short descriptions and controls for every title on the <a href="/games">Games page</a>.</p>
+      <section class="ab-section ab-mission" aria-labelledby="mission">
+        <div class="ab-wrap">
+          <p class="ab-eyebrow">Our mission</p>
+          <h2 id="mission" class="ab-h2 ab-mission-line">Make enjoyable, accessible browser games <em>easy to discover and play</em>, without unnecessary downloads or account registration.</h2>
+          <ol class="ab-steps">
+            <li><svg class="ab-ico" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><h3>Find a game</h3><p>Browse the catalogue or follow a direct link and land on the game itself.</p></li>
+            <li><svg class="ab-ico" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg><h3>Play in seconds</h3><p>No installer and no sign-up wall. The game loads and you are playing.</p></li>
+            <li><svg class="ab-ico" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18 9 12l4 3 7-9"/><path d="M15 6h5v5"/></svg><h3>Beat your best</h3><p>High scores stay in your own browser, ready for the next attempt.</p></li>
+          </ol>
+        </div>
       </section>
 
-      <section class="content-card prose" aria-labelledby="how-built">
-        <h2 id="how-built">How the site is built</h2>
-        <p>Neo Arcade Vault is a static website written with plain HTML, CSS and JavaScript. The games are drawn with the HTML5 Canvas or with standard page elements, and sound comes from the Web Audio API. There is no framework, no build step and nothing to install, which keeps pages light and fast.</p>
-        <p>The project includes automated tests for the game logic, such as scoring, collisions, the Tic-Tac-Toe AI and the puzzle rules, to help catch mistakes when games are updated.</p>
-        <p>Some of the site&rsquo;s code and content was created with the help of AI tools. The two typefaces used on the site, Outfit and Luckiest Guy, are third-party fonts loaded from Google Fonts under their own open licences &mdash; see our <a href="/terms#ip">Terms &amp; Conditions</a> for details.</p>
+      <section class="ab-section ab-diff" aria-labelledby="difference">
+        <div class="ab-wrap">
+          <p class="ab-eyebrow">What makes us different</p>
+          <h2 id="difference" class="ab-h2">Built around the player, not the paperwork.</h2>
+          <ul class="ab-feats">
+          <li class="ab-feat"><svg class="ab-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.4 9.4c0-1.1 1.1-1.8 2.6-1.8s2.6.7 2.6 1.8-1.1 1.6-2.6 2-2.6.9-2.6 2 1.1 1.8 2.6 1.8 2.6-.7 2.6-1.8"/></svg><h3>Free browser gaming</h3><p>Every game in the vault is free to play. Open a page and play, with nothing to buy.</p></li>
+          <li class="ab-feat"><svg class="ab-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v9M8 10l4 4 4-4"/><path d="M5 18h14"/><path d="m4 4 16 16" stroke-width="2"/></svg><h3>No downloads required</h3><p>Games run right in your browser tab, with no installs, no app store and no account.</p></li>
+          <li class="ab-feat"><svg class="ab-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="14" height="10" rx="1.6"/><path d="M6 19h7M9.5 15v4"/><rect x="17.5" y="8" width="4" height="11" rx="1.2"/></svg><h3>Desktop and mobile</h3><p>Layouts adapt to phones, tablets and computers, with touch controls and keyboard support where a game needs them.</p></li>
+          <li class="ab-feat"><svg class="ab-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 3 4 14h6l-1 7 9-11h-6z"/></svg><h3>Easy-to-access games</h3><p>Ten games, one clear catalogue, and a direct link for every title, so you are never far from your next round.</p></li>
+          <li class="ab-feat"><svg class="ab-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><h3>Player-friendly experience</h3><p>Quick sessions, readable controls, sound you can switch off, and optional cookies you decide on yourself.</p></li>
+          <li class="ab-feat"><svg class="ab-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg><h3>Local high-score saving</h3><p>Best scores, favorites and settings are saved in your own browser storage. Nothing to sign up for.</p></li>
+          </ul>
+        </div>
       </section>
 
-      <section class="content-card prose" aria-labelledby="who-we-are">
-        <h2 id="who-we-are">Who runs the site</h2>
-        <p>I created Neo Arcade Vault as an independent gaming project to bring free, fun, and accessible browser games together in one place.</p>
-        <p>Country: Pakistan. You can reach us through the <a href="/contact">contact page</a> or by email at <a href="mailto:zaim926awan@gmail.com">zaim926awan@gmail.com</a>.</p>
+      <section class="ab-section ab-games" aria-labelledby="games-we-offer">
+        <div class="ab-wrap">
+          <p class="ab-eyebrow">The gaming experience</p>
+          <h2 id="games-we-offer" class="ab-h2">Ten games. Pick one and go.</h2>
+          <p class="ab-intro">Action, arcade, puzzle, strategy and casual games, each with its own rules, scoring and difficulty. Every card below is a real screenshot from the game, and links straight to it.</p>
+
+          <a class="ab-feature" href="/game/endless-runner">
+            <img src="/assets/about/game-endless-runner.webp" width="640" height="480" loading="lazy" decoding="async" alt="Endless Runner gameplay: a runner jumping across a neon rooftop collecting coins">
+            <span class="ab-feature-body">
+              <span class="ab-game-cat">Action &middot; Newly upgraded</span>
+              <span class="ab-feature-name">Endless Runner</span>
+              <span class="ab-game-desc">Choose from three runners, jump, double jump and slide through a neon city, collect coins, and spend them on new runners and upgrades.</span>
+              <span class="ab-game-go">Play Endless Runner <svg class="ab-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </span>
+          </a>
+
+          <ul class="ab-game-grid">
+          <li class="ab-game"><a class="ab-game-link" href="/game/fruit-slice">
+            <img src="/assets/about/game-fruit-slice.webp" width="640" height="480" loading="lazy" decoding="async" alt="Fruit Slice gameplay screenshot">
+            <span class="ab-game-body"><span class="ab-game-cat">Action</span><span class="ab-game-name">Fruit Slice</span><span class="ab-game-desc">Swipe to slice fruit and dodge bombs against the clock.</span><span class="ab-game-go">Play now <svg class="ab-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a></li>
+          <li class="ab-game"><a class="ab-game-link" href="/game/neon-snake">
+            <img src="/assets/about/game-neon-snake.webp" width="640" height="480" loading="lazy" decoding="async" alt="Neon Snake gameplay screenshot">
+            <span class="ab-game-body"><span class="ab-game-cat">Arcade</span><span class="ab-game-name">Neon Snake</span><span class="ab-game-desc">Guide a glowing snake across a neon grid.</span><span class="ab-game-go">Play now <svg class="ab-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a></li>
+          <li class="ab-game"><a class="ab-game-link" href="/game/brick-breaker">
+            <img src="/assets/about/game-brick-breaker.webp" width="640" height="480" loading="lazy" decoding="async" alt="Brick Breaker gameplay screenshot">
+            <span class="ab-game-body"><span class="ab-game-cat">Arcade</span><span class="ab-game-name">Brick Breaker</span><span class="ab-game-desc">Bounce the ball, clear the bricks and chase power-ups.</span><span class="ab-game-go">Play now <svg class="ab-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a></li>
+          <li class="ab-game"><a class="ab-game-link" href="/game/space-shooter">
+            <img src="/assets/about/game-space-shooter.webp" width="640" height="480" loading="lazy" decoding="async" alt="Space Shooter gameplay screenshot">
+            <span class="ab-game-body"><span class="ab-game-cat">Action</span><span class="ab-game-name">Space Shooter</span><span class="ab-game-desc">Pilot a fighter through waves of enemy ships.</span><span class="ab-game-go">Play now <svg class="ab-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a></li>
+          <li class="ab-game"><a class="ab-game-link" href="/game/2048-puzzle">
+            <img src="/assets/about/game-2048-puzzle.webp" width="640" height="480" loading="lazy" decoding="async" alt="2048 Puzzle gameplay screenshot">
+            <span class="ab-game-body"><span class="ab-game-cat">Puzzle</span><span class="ab-game-name">2048 Puzzle</span><span class="ab-game-desc">Slide and merge numbered tiles toward 2048.</span><span class="ab-game-go">Play now <svg class="ab-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a></li>
+          <li class="ab-game"><a class="ab-game-link" href="/game/tic-tac-toe">
+            <img src="/assets/about/game-tic-tac-toe.webp" width="640" height="480" loading="lazy" decoding="async" alt="Tic-Tac-Toe gameplay screenshot">
+            <span class="ab-game-body"><span class="ab-game-cat">Strategy</span><span class="ab-game-name">Tic-Tac-Toe</span><span class="ab-game-desc">Play the computer or a friend on one device.</span><span class="ab-game-go">Play now <svg class="ab-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a></li>
+          <li class="ab-game"><a class="ab-game-link" href="/game/memory-match">
+            <img src="/assets/about/game-memory-match.webp" width="640" height="480" loading="lazy" decoding="async" alt="Memory Match gameplay screenshot">
+            <span class="ab-game-body"><span class="ab-game-cat">Casual</span><span class="ab-game-name">Memory Match</span><span class="ab-game-desc">Flip cards and find every matching pair.</span><span class="ab-game-go">Play now <svg class="ab-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a></li>
+          <li class="ab-game"><a class="ab-game-link" href="/game/block-puzzle">
+            <img src="/assets/about/game-block-puzzle.webp" width="640" height="480" loading="lazy" decoding="async" alt="Block Puzzle gameplay screenshot">
+            <span class="ab-game-body"><span class="ab-game-cat">Puzzle</span><span class="ab-game-name">Block Puzzle</span><span class="ab-game-desc">Drop and rotate blocks to clear full lines.</span><span class="ab-game-go">Play now <svg class="ab-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a></li>
+          <li class="ab-game"><a class="ab-game-link" href="/game/whack-a-mole">
+            <img src="/assets/about/game-whack-a-mole.webp" width="640" height="480" loading="lazy" decoding="async" alt="Whack-a-Mole gameplay screenshot">
+            <span class="ab-game-body"><span class="ab-game-cat">Casual</span><span class="ab-game-name">Whack-a-Mole</span><span class="ab-game-desc">Tap the moles as fast as you can, and skip the bombs.</span><span class="ab-game-go">Play now <svg class="ab-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a></li>
+          </ul>
+          <p class="ab-more">Short descriptions and controls for every title are on the <a href="/games">Games page</a>.</p>
+        </div>
       </section>
 
-      <section class="content-card prose" aria-labelledby="advertising">
-        <h2 id="advertising">Funding and advertising</h2>
-        <p>Neo Arcade Vault is free to play. The Games directory may display a third-party Native Banner advertisement from Adsterra. Advertising scripts are held until a visitor enables advertising in Cookie settings.</p>
-        <p>Advertising is supplied by third parties, and its appearance does not mean we endorse the advertiser. You can reject optional advertising or change your choice at any time using the Cookie settings control. Read our <a href="/privacy-policy#advertising">Privacy Policy</a> for details about advertising and data use.</p>
-        <p>For information about how data is handled, please read our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms">Terms &amp; Conditions</a>.</p>
+      <section class="ab-section ab-good" aria-labelledby="good-to-know">
+        <div class="ab-wrap">
+          <p class="ab-eyebrow ab-eyebrow-dark">Good to know</p>
+          <h2 id="good-to-know" class="ab-h2 ab-h2-dark">How the vault is made and funded.</h2>
+          <div class="ab-good-grid">
+            <article class="ab-note" aria-labelledby="how-built">
+              <h3 id="how-built">How the site is built</h3>
+              <p>Neo Arcade Vault is a static website written with plain HTML, CSS and JavaScript. The games are drawn with the HTML5 Canvas or with standard page elements, and sound comes from the Web Audio API. There is no framework, no build step and nothing to install, which keeps pages light and fast.</p>
+              <p>The project includes automated tests for the game logic, such as scoring, collisions, the Tic-Tac-Toe AI and the puzzle rules, to help catch mistakes when games are updated.</p>
+              <p>Some of the site&rsquo;s code and content was created with the help of AI tools. The two typefaces used on the site, Outfit and Luckiest Guy, are third-party fonts loaded from Google Fonts under their own open licences &mdash; see our <a href="/terms#ip">Terms &amp; Conditions</a> for details.</p>
+            </article>
+            <article class="ab-note" aria-labelledby="who-we-are">
+              <h3 id="who-we-are">Who runs the site</h3>
+              <p>I created Neo Arcade Vault as an independent gaming project to bring free, fun, and accessible browser games together in one place.</p>
+              <p>Country: Pakistan. You can reach us through the <a href="/contact">contact page</a> or by email at <a href="mailto:zaim926awan@gmail.com">zaim926awan@gmail.com</a>.</p>
+            </article>
+            <article class="ab-note" aria-labelledby="advertising">
+              <h3 id="advertising">Funding and advertising</h3>
+              <p>Neo Arcade Vault is free to play. The Games directory may display a third-party Native Banner advertisement from Adsterra. Advertising scripts are held until a visitor enables advertising in Cookie settings.</p>
+              <p>Advertising is supplied by third parties, and its appearance does not mean we endorse the advertiser. You can reject optional advertising or change your choice at any time using the Cookie settings control. Read our <a href="/privacy-policy#advertising">Privacy Policy</a> for details about advertising and data use.</p>
+              <p>For information about how data is handled, please read our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms">Terms &amp; Conditions</a>.</p>
+            </article>
+          </div>
+        </div>
       </section>
 
-      <section class="content-card prose" aria-labelledby="feedback">
-        <h2 id="feedback">Feedback and suggestions</h2>
-        <p>Found a bug, have an idea for a new game, or want to tell us something is confusing on your device? We would like to hear about it.</p>
-        <div class="btn-row">
-          <a class="btn-link" href="/contact">Contact us</a>
-          <a class="btn-link secondary" href="/games">Browse all games</a>
+      <section class="ab-section ab-cta" aria-labelledby="feedback">
+        <div class="ab-wrap ab-cta-inner">
+          <div>
+            <h2 id="feedback" class="ab-h2">Feedback and suggestions</h2>
+            <p>Found a bug, have an idea for a new game, or want to tell us something is confusing on your device? We would like to hear about it.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn-link ab-btn ab-btn-primary" href="/games">Browse all games <svg class="ab-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn-link secondary ab-btn ab-btn-ghost" href="/contact">Contact us</a>
+          </div>
         </div>
       </section>
     </main>
