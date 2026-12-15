@@ -766,7 +766,7 @@ test('Game pages: one <main>, header before it, footer after it, zoomable viewpo
 
 test('Game pages: each loads only its own game script, arcade.js last, and the engine can mount it', () => {
   const { ARCADE_GAMES } = require('../js/arcade.js');
-  const GAME_SCRIPTS = { 'fruit-slice': ['js/fruit.js', 'js/game.js'], snake: ['js/games/snake.js'], 'brick-breaker': ['js/games/brick-breaker.js'], 'space-shooter': ['js/games/space-shooter.js'], 'puzzle-2048': ['js/games/puzzle-2048.js'], 'tic-tac-toe': ['js/games/tic-tac-toe.js'], 'memory-match': ['js/games/memory-match.js'], 'endless-runner': ['js/games/endless-runner.js'], 'block-puzzle': ['js/games/block-puzzle.js'], 'whack-a-mole': ['js/games/whack-a-mole.js'] };
+  const GAME_SCRIPTS = { 'fruit-slice': ['js/fruit.js', 'js/game.js'], snake: ['js/games/snake.js'], 'brick-breaker': ['js/games/brick-breaker.js'], 'space-shooter': ['js/games/space-shooter.js'], 'puzzle-2048': ['js/games/puzzle-2048.js'], 'tic-tac-toe': ['js/games/tic-tac-toe.js'], 'memory-match': ['js/games/memory-match.js'], 'endless-runner': ['js/games/runner-core.js', 'js/games/runner-art.js', 'js/games/endless-runner.js'], 'block-puzzle': ['js/games/block-puzzle.js'], 'whack-a-mole': ['js/games/whack-a-mole.js'] };
   const everyGameScript = Object.values(GAME_SCRIPTS).flat();
   for (const g of ARCADE_GAMES) {
     const h = gameHtml(g.slug);

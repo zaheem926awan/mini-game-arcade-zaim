@@ -32,12 +32,12 @@ const SCRIPTS = {
   'puzzle-2048': ['audio.js', 'games/puzzle-2048.js'],
   'tic-tac-toe': ['audio.js', 'games/tic-tac-toe.js'],
   'memory-match': ['audio.js', 'games/memory-match.js'],
-  'endless-runner': ['audio.js', 'games/endless-runner.js'],
+  'endless-runner': ['audio.js', 'games/runner-core.js', 'games/runner-art.js', 'games/endless-runner.js'],
   'block-puzzle': ['audio.js', 'games/block-puzzle.js'],
   'whack-a-mole': ['audio.js', 'games/whack-a-mole.js']
 };
 
-const EXTRA_CSS = { 'brick-breaker': '/css/brick-breaker.css' };
+const EXTRA_CSS = { 'brick-breaker': '/css/brick-breaker.css', 'endless-runner': '/css/runner.css' };
 
 // Written content per game. Every fact here is taken from the matching /play guide page,
 // which tests/site-structure.test.js already checks against the game engine source.
@@ -142,17 +142,17 @@ const GAMES = {
   },
   'endless-runner': {
     seoTitle: 'Play Endless Runner: Free Running Game',
-    metaDesc: 'Play Endless Runner free online: jump, double jump and slide across neon rooftops, dodge spikes and laser drones and collect crystals. Keyboard or touch.',
-    quickStart: 'The runner starts at a steady pace and gets faster as your distance grows, up to a top speed. Your score is distance plus 25 points for every energy crystal, so a trail of three is worth 75. The hitbox is slightly forgiving, so very close misses do not always count as hits.',
-    deviceNote: 'On a computer, play with the keyboard: the game area and on-screen buttons respond to touch only, not to mouse clicks.',
-    closing: 'Endless Runner is free, runs in your browser and needs no download or account. Your best score is saved on your own device during the run.',
+    metaDesc: 'Play Endless Runner free online: pick one of three runners, jump, double jump and slide across neon rooftops and collect coins for upgrades. Keyboard or touch.',
+    quickStart: 'The runner starts at a steady pace and gets faster as your distance grows, up to a top speed. Your score is distance plus 25 points for every coin you pick up. Coins are also your currency: they are saved on this device and spent on new runners and upgrades. The hitbox is slightly forgiving, so very close misses do not always count as hits.',
+    deviceNote: 'Works with the keyboard, a mouse click on the game area, or touch: tap to jump, swipe down or hold SLIDE to slide.',
+    closing: 'Endless Runner is free, runs in your browser and needs no download or account. Your best score, coins, runners and upgrades are saved on your own device.',
     intro: [
-      'In Endless Runner your character runs forward on its own and you decide when to jump, double jump or slide. Spikes need a jump, laser drones need a slide, and energy crystals add to your score.',
-      'You have a single life, so one collision ends the run. The challenge is simply how far you can get.'
+      'In Endless Runner your character runs forward on its own and you decide when to jump, double jump or slide. Spikes, crates and saws need a jump, laser drones can be slid under, and ceiling gates must be slid under.',
+      'You have a single life, so one collision ends the run, unless a Shield upgrade absorbs it. Coins you collect are banked at the end of every run and can unlock two more runners and four upgrades.'
     ],
     facts: [['Category', 'Action'], ['Lives', '1 (a hit ends the run)'], ['Jumps', '2 before landing'], ['Best score', 'Saved in this browser']],
-    controls: [['Space, Up arrow or W', 'Jump. Press again in the air for a double jump.'], ['Down arrow or S (hold)', 'Slide. Release to stand up again.'], ['P or Esc', 'Pause and resume.'], ['Touch', 'Tap the game area to jump, or use the JUMP and SLIDE buttons.']],
-    tips: ['Start your slide just before a drone reaches you and hold it until it has passed.', 'Use the double jump on a tight spike so you do not land on the next obstacle.', 'Crystals are worth a small detour, but never a collision.']
+    controls: [['Space, Up arrow or W', 'Jump. Press again in the air for a double jump.'], ['Down arrow or S (hold)', 'Slide. Release to stand up again.'], ['P or Esc', 'Pause and resume.'], ['Touch', 'Tap the game area to jump, swipe down to slide, or use the JUMP and SLIDE buttons.']],
+    tips: ['Start your slide just before a drone reaches you and hold it until it has passed.', 'Use the double jump on a tight spike so you do not land on the next obstacle.', 'Coins are worth a small detour, but never a collision.']
   },
   'block-puzzle': {
     seoTitle: 'Play Block Puzzle: Free Falling Blocks Game',
