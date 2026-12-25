@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f0d0b">
   <!-- GA4 is loaded only after the visitor enables analytics in Cookie Settings. -->
   <title>Play Memory Match: Free Card Matching Game | Neo Arcade Vault</title>
-  <meta name="description" content="Play Memory Match free online: flip cards to find all eight pairs on a 4 x 4 grid, with no time limit and one to three stars for fewer moves. No download.">
+  <meta name="description" content="Play Memory Match free online: flip artifact cards to find every pair on Easy, Medium or Hard, with 1 to 3 stars, a best time and pause. No download needed.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://mini-game-arcade-zaim.vercel.app/game/memory-match">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Neo Arcade Vault">
   <meta property="og:title" content="Play Memory Match: Free Card Matching Game | Neo Arcade Vault">
-  <meta property="og:description" content="Play Memory Match free online: flip cards to find all eight pairs on a 4 x 4 grid, with no time limit and one to three stars for fewer moves. No download.">
+  <meta property="og:description" content="Play Memory Match free online: flip artifact cards to find every pair on Easy, Medium or Hard, with 1 to 3 stars, a best time and pause. No download needed.">
   <meta property="og:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
   <meta name="twitter:image:alt" content="Neo Arcade Vault — 10 free online mini-games">
   <meta name="twitter:title" content="Play Memory Match: Free Card Matching Game | Neo Arcade Vault">
-  <meta name="twitter:description" content="Play Memory Match free online: flip cards to find all eight pairs on a 4 x 4 grid, with no time limit and one to three stars for fewer moves. No download.">
+  <meta name="twitter:description" content="Play Memory Match free online: flip artifact cards to find every pair on Easy, Medium or Hard, with 1 to 3 stars, a best time and pause. No download needed.">
 
   <script type="application/ld+json">
 {
@@ -38,7 +38,7 @@
       "@type": "VideoGame",
       "@id": "https://mini-game-arcade-zaim.vercel.app/game/memory-match#game",
       "name": "Memory Match",
-      "description": "Play Memory Match free online: flip cards to find all eight pairs on a 4 x 4 grid, with no time limit and one to three stars for fewer moves. No download.",
+      "description": "Play Memory Match free online: flip artifact cards to find every pair on Easy, Medium or Hard, with 1 to 3 stars, a best time and pause. No download needed.",
       "url": "https://mini-game-arcade-zaim.vercel.app/game/memory-match",
       "genre": [
         "Casual"
@@ -96,6 +96,7 @@
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/vault.css">
+  <link rel="stylesheet" href="/css/memory-match.css">
   <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body data-game-page="memory-match">
@@ -150,8 +151,8 @@
         <div class="game-details-box">
           <div class="gd-col">
             <h2>How to play Memory Match online</h2>
-            <p>Click or Tap cards to reveal matching pairs.</p>
-            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.88rem;">Click or tap the cards. There are no keyboard controls and no pause button, so start a round when you have a few minutes.</p>
+            <p>Click or Tap cards to reveal matching pairs. Arrow keys with Enter also work; P pauses.</p>
+            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.88rem;">Click or tap the cards, or Tab to the board, use the arrow keys and press Enter or Space. P or Esc pauses and hides the cards.</p>
             <p style="margin-top: 8px; font-size: 0.88rem;"><a href="/play/memory-match">Read the full Memory Match guide: rules, scoring and tips</a></p>
           </div>
           <div class="gd-col stats-box">
@@ -166,14 +167,14 @@
         <div class="game-page-info">
           <section class="content-card prose" aria-labelledby="about-game">
             <h2 id="about-game">About Memory Match</h2>
-            <p>Memory Match lays out 16 face-down cards: eight pairs of arcade symbols. Flip two at a time, remember where each symbol is hiding and clear the board.</p>
-            <p>There is no time limit. Your result is rated from one to three stars by the number of moves you needed, and your fewest moves is saved on this device.</p>
-            <p>Memory Match is free, runs in your browser and needs no download or account. Your fewest moves is saved on your own device. It is one of 10 free games in the <a href="/games">Neo Arcade Vault games collection</a>.</p>
+            <p>Memory Match lays out face-down cards showing twelve original artifact drawings. Flip two at a time, remember where each artifact is hiding and clear the board.</p>
+            <p>There is no time limit. Your result is rated from one to three stars by the number of moves you needed, and your fewest moves and fastest time are saved on this device.</p>
+            <p>Memory Match is free, runs in your browser and needs no download or account. Your fewest moves and fastest time per level are saved on your own device. It is one of 10 free games in the <a href="/games">Neo Arcade Vault games collection</a>.</p>
           </section>
 
           <section class="content-card prose" aria-labelledby="game-quickstart">
             <h2 id="game-quickstart">Quick start for Memory Match</h2>
-            <p>Sixteen cards are shuffled face down, and flipping two counts as one move. Finish in 14 moves or fewer for three stars; the lowest possible is 8 moves. The timer starts as soon as the board appears, but it never changes your stars or your best result.</p>
+            <p>Choose Easy (6 pairs), Medium (8 pairs, the classic 4 x 4 board) or Hard (12 pairs). Flipping two cards counts as one move. On Medium, finish in 14 moves or fewer for three stars; the lowest possible is 8 moves. The clock starts on your first flip and never changes your stars.</p>
           </section>
 
           <section aria-labelledby="game-facts">
@@ -185,7 +186,7 @@
               </div>
               <div class="info-card">
                 <h3>Cards</h3>
-                <p>16 (8 pairs)</p>
+                <p>12, 16 or 24 (6, 8 or 12 pairs)</p>
               </div>
               <div class="info-card">
                 <h3>Rating</h3>
@@ -193,7 +194,7 @@
               </div>
               <div class="info-card">
                 <h3>Best score</h3>
-                <p>Fewest moves, saved in this browser</p>
+                <p>Fewest moves and fastest time, saved in this browser</p>
               </div>
             </div>
           </section>
@@ -205,8 +206,9 @@
                 <thead><tr><th scope="col">Input</th><th scope="col">What it does</th></tr></thead>
                 <tbody>
                   <tr><td>Mouse or touch</td><td>Click or tap a face-down card to flip it.</td></tr>
-                  <tr><td>Restart button</td><td>Reshuffle the cards and start a new game.</td></tr>
-                  <tr><td>PLAY AGAIN</td><td>Appears on the completion screen and starts a new game.</td></tr>
+                  <tr><td>Arrow keys, then Enter or Space</td><td>Move between cards and flip one.</td></tr>
+                  <tr><td>P or Esc</td><td>Pause and resume. The cards are hidden while paused.</td></tr>
+                  <tr><td>R</td><td>Reshuffle the cards and start a new game.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -267,6 +269,7 @@
 
   <script src="/js/site-shell.js"></script>
   <script src="/js/audio.js"></script>
+  <script src="/js/games/puzzle-kit.js"></script>
   <script src="/js/games/memory-match.js"></script>
   <script src="/js/motion.js"></script>
   <script src="/js/game-display.js"></script>

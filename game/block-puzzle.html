@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f0d0b">
   <!-- GA4 is loaded only after the visitor enables analytics in Cookie Settings. -->
-  <title>Play Block Puzzle: Free Falling Blocks Game | Neo Arcade Vault</title>
-  <meta name="description" content="Play Block Puzzle free online: rotate and drop seven falling shapes on a 10 x 20 board to clear lines, with ghost outline, hold slot and hard drop. No download.">
+  <title>Play Block Puzzle: Free Block Placement Game | Neo Arcade Vault</title>
+  <meta name="description" content="Play Block Puzzle free online: drag three pieces onto a 10 x 10 board to clear rows and columns and chain combos. Classic falling-block mode included.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://mini-game-arcade-zaim.vercel.app/game/block-puzzle">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -17,8 +17,8 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Neo Arcade Vault">
-  <meta property="og:title" content="Play Block Puzzle: Free Falling Blocks Game | Neo Arcade Vault">
-  <meta property="og:description" content="Play Block Puzzle free online: rotate and drop seven falling shapes on a 10 x 20 board to clear lines, with ghost outline, hold slot and hard drop. No download.">
+  <meta property="og:title" content="Play Block Puzzle: Free Block Placement Game | Neo Arcade Vault">
+  <meta property="og:description" content="Play Block Puzzle free online: drag three pieces onto a 10 x 10 board to clear rows and columns and chain combos. Classic falling-block mode included.">
   <meta property="og:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,8 +27,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
   <meta name="twitter:image:alt" content="Neo Arcade Vault — 10 free online mini-games">
-  <meta name="twitter:title" content="Play Block Puzzle: Free Falling Blocks Game | Neo Arcade Vault">
-  <meta name="twitter:description" content="Play Block Puzzle free online: rotate and drop seven falling shapes on a 10 x 20 board to clear lines, with ghost outline, hold slot and hard drop. No download.">
+  <meta name="twitter:title" content="Play Block Puzzle: Free Block Placement Game | Neo Arcade Vault">
+  <meta name="twitter:description" content="Play Block Puzzle free online: drag three pieces onto a 10 x 10 board to clear rows and columns and chain combos. Classic falling-block mode included.">
 
   <script type="application/ld+json">
 {
@@ -38,7 +38,7 @@
       "@type": "VideoGame",
       "@id": "https://mini-game-arcade-zaim.vercel.app/game/block-puzzle#game",
       "name": "Block Puzzle",
-      "description": "Play Block Puzzle free online: rotate and drop seven falling shapes on a 10 x 20 board to clear lines, with ghost outline, hold slot and hard drop. No download.",
+      "description": "Play Block Puzzle free online: drag three pieces onto a 10 x 10 board to clear rows and columns and chain combos. Classic falling-block mode included.",
       "url": "https://mini-game-arcade-zaim.vercel.app/game/block-puzzle",
       "genre": [
         "Puzzle"
@@ -96,6 +96,7 @@
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/vault.css">
+  <link rel="stylesheet" href="/css/block-puzzle.css">
   <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body data-game-page="block-puzzle">
@@ -150,8 +151,8 @@
         <div class="game-details-box">
           <div class="gd-col">
             <h2>How to play Block Puzzle online</h2>
-            <p>Left/Right, Up to Rotate, Space for Hard Drop, C to Hold.</p>
-            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.88rem;">On a computer, use the keyboard. On a phone, use the on-screen buttons below the board, because swipe gestures are not supported here.</p>
+            <p>Drag pieces (or 1-3, arrows, Enter). Classic Drop: Left/Right, Up to Rotate, Space to Hard Drop, C to Hold.</p>
+            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.88rem;">Drag pieces with a mouse or your finger, or press 1, 2 or 3 to pick a piece, use the arrow keys to move it and Enter to place it.</p>
             <p style="margin-top: 8px; font-size: 0.88rem;"><a href="/play/block-puzzle">Read the full Block Puzzle guide: rules, scoring and tips</a></p>
           </div>
           <div class="gd-col stats-box">
@@ -166,14 +167,14 @@
         <div class="game-page-info">
           <section class="content-card prose" aria-labelledby="about-game">
             <h2 id="about-game">About Block Puzzle</h2>
-            <p>Block Puzzle drops seven shapes onto a 10 x 20 board, one at a time. Move and rotate each piece so that it completes a full row, which then clears.</p>
-            <p>A ghost outline shows where the piece will land, one piece can be held for later and a hard drop locks it instantly. The pace quickens every ten lines, and the run ends when a new piece no longer fits.</p>
-            <p>Block Puzzle is free, runs in your browser and needs no download or account. Your best score stays on your own device. It is one of 10 free games in the <a href="/games">Neo Arcade Vault games collection</a>.</p>
+            <p>Block Puzzle is a placement puzzle on a 10 x 10 board. Drag three pieces at a time into the grid, complete rows and columns to clear them, and chain clears into combos.</p>
+            <p>A ghost preview shows where a piece will land and which lines it would clear. Pieces never rotate, and the run ends when no remaining piece fits. Choose Classic Drop on the start screen for the original falling-block game on a 10 x 20 board.</p>
+            <p>Block Puzzle is free, runs in your browser and needs no download or account. Your best score stays on your own device. The original falling-block game is still included as Classic Drop. It is one of 10 free games in the <a href="/games">Neo Arcade Vault games collection</a>.</p>
           </section>
 
           <section class="content-card prose" aria-labelledby="game-quickstart">
             <h2 id="game-quickstart">Quick start for Block Puzzle</h2>
-            <p>At level 1 a piece falls one row every 800 milliseconds, with the next piece shown in the NEXT box and your hold slot on the left. Every 10 lines raises the level, and line clears are worth 100, 300, 500 or 800 times the level, so surviving longer pays off.</p>
+            <p>You are always offered three pieces. Drag one onto empty cells; full rows and columns clear. You score 1 point per block placed, and 10 x n x n for n lines cleared at once, plus a bonus for clearing on consecutive pieces. The game ends when none of the pieces left in the tray fits.</p>
           </section>
 
           <section aria-labelledby="game-facts">
@@ -185,15 +186,15 @@
               </div>
               <div class="info-card">
                 <h3>Board</h3>
-                <p>10 x 20</p>
+                <p>10 x 10 (Classic Drop: 10 x 20)</p>
               </div>
               <div class="info-card">
-                <h3>Shapes</h3>
-                <p>7 (I, O, T, S, Z, J, L)</p>
+                <h3>Pieces</h3>
+                <p>21 pieces, three at a time</p>
               </div>
               <div class="info-card">
-                <h3>Hold slot</h3>
-                <p>1 piece</p>
+                <h3>Scoring</h3>
+                <p>Row and column clears with combos</p>
               </div>
             </div>
           </section>
@@ -204,11 +205,10 @@
               <table>
                 <thead><tr><th scope="col">Input</th><th scope="col">What it does</th></tr></thead>
                 <tbody>
-                  <tr><td>Left / Right arrows or A / D</td><td>Move the piece one cell sideways.</td></tr>
-                  <tr><td>Up arrow or W</td><td>Rotate clockwise.</td></tr>
-                  <tr><td>Space</td><td>Hard drop: send the piece to its landing spot.</td></tr>
-                  <tr><td>C or Shift</td><td>Hold or swap the held piece.</td></tr>
+                  <tr><td>Drag</td><td>Move a piece from the tray onto the board and release to place it.</td></tr>
+                  <tr><td>1, 2 or 3</td><td>Pick up a piece, then move it with the arrow keys and place it with Enter or Space. Esc puts it back.</td></tr>
                   <tr><td>P or Esc</td><td>Pause and resume.</td></tr>
+                  <tr><td>R</td><td>Start a new game.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -217,9 +217,9 @@
           <section class="content-card prose" aria-labelledby="game-tips">
             <h2 id="game-tips">Quick tips for Block Puzzle</h2>
             <ul>
-              <li>Use the ghost outline to check the landing spot before you drop.</li>
-              <li>You can hold only once per turn, so keep the hold for a piece you really cannot place.</li>
-              <li>Keep the stack low and flat. The game is over as soon as a new piece cannot fit at the top.</li>
+              <li>Look at all three pieces before you place any, because the best spot for one depends on the other two.</li>
+              <li>Keep a large open area. Scattered single holes only take a single block.</li>
+              <li>Chain your clears: a clear on every piece earns a combo bonus.</li>
             </ul>
             <p>Want the full rules, scoring table and answers to common questions? Read the <a href="/play/block-puzzle">Block Puzzle guide</a>.</p>
           </section>
@@ -239,7 +239,7 @@
               </article>
               <article class="info-card">
                 <h3><a href="/game/memory-match">Play Memory Match online</a></h3>
-                <p>Match eight pairs of cards in as few moves as you can.</p>
+                <p>Match artifact pairs on Easy, Medium or Hard in as few moves as you can.</p>
                 <p><a href="/play/memory-match">Memory Match guide: rules and tips</a></p>
               </article>
             </div>
@@ -269,6 +269,9 @@
 
   <script src="/js/site-shell.js"></script>
   <script src="/js/audio.js"></script>
+  <script src="/js/games/puzzle-kit.js"></script>
+  <script src="/js/games/block-forge.js"></script>
+  <script src="/js/games/block-classic.js"></script>
   <script src="/js/games/block-puzzle.js"></script>
   <script src="/js/motion.js"></script>
   <script src="/js/game-display.js"></script>
