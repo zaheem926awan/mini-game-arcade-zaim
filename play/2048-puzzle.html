@@ -94,7 +94,7 @@
           "name": "Do I have to stop at 2048?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. When you reach 2048, choose KEEP PLAYING to carry on with the same board."
+            "text": "No. When you reach 2048, choose Keep playing to carry on with the same board."
           }
         },
         {
@@ -126,7 +126,7 @@
           "name": "Is my progress saved if I leave?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Only your best score is saved, in this browser. The current board is not."
+            "text": "No. Your best score, best tile, games played and milestones are saved in this browser. The current board is not."
           }
         },
         {
@@ -166,7 +166,7 @@
           "name": "Can I get a tile bigger than 2048?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Choose KEEP PLAYING when 2048 appears. On a 4 x 4 board the largest tile that can ever exist is 131,072."
+            "text": "Yes. Choose Keep playing when 2048 appears. On a 4 x 4 board the largest tile that can ever exist is 131,072."
           }
         }
       ]
@@ -280,14 +280,15 @@
             <tbody>
               <tr><td><code>Arrow keys</code> or <code>W A S D</code></td><td>Slide all tiles up, down, left or right.</td></tr>
               <tr><td><code>Z</code> or <code>Backspace</code></td><td>Undo your last move.</td></tr>
-              <tr><td><code>Space</code> or <code>Enter</code></td><td>Start a new game after a game over.</td></tr>
-              <tr><td>Touch swipe</td><td>Swipe on the board (about 25 pixels or more) in the direction you want the tiles to slide.</td></tr>
-              <tr><td>On-screen D-pad</td><td>Four arrow buttons below the board. They work with touch and with mouse clicks.</td></tr>
-              <tr><td>Buttons at the top</td><td>Undo (back arrow) and new game (circular arrows).</td></tr>
+              <tr><td><code>Esc</code> or <code>P</code></td><td>Open the menu: resume, restart, instructions and sound.</td></tr>
+              <tr><td><code>R</code></td><td>Start a new game.</td></tr>
+              <tr><td>Touch swipe</td><td>Swipe on the board (a short flick is enough) in the direction you want the tiles to slide.</td></tr>
+              <tr><td>On-screen arrows</td><td>Four arrow buttons below the board, shown on touch screens.</td></tr>
+              <tr><td>Buttons above the board</td><td>Undo, New game, Menu and a sound toggle.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Dragging with the mouse on the board does not move tiles. Use the keyboard or click the D-pad buttons.</p>
+        <p>You can also drag with the mouse on the board. The game opens on a start screen: press Play to begin.</p>
       </section>
 
       <section class="content-card prose" aria-labelledby="scoring">
@@ -306,8 +307,8 @@
 
       <section class="content-card prose" aria-labelledby="how-it-ends">
         <h2 id="how-it-ends">How a round ends</h2>
-        <p>When a 2048 tile appears for the first time, an overlay says "YOU REACHED 2048!". You can choose KEEP PLAYING to carry on with the same board and keep scoring, or TRY AGAIN for a new game.</p>
-        <p>The game ends with "GAME OVER" when the board is full and no two neighbouring tiles match. The panel shows your score and best score, and Undo is still available from that screen.</p>
+        <p>When a 2048 tile appears for the first time, the tile glows gold, a short celebration plays and a panel says "You reached 2048". You can choose Keep playing to carry on with the same board and keep scoring, or New game.</p>
+        <p>The game ends with "Game over" when the board is full and no two neighbouring tiles match. The panel shows your final score, best score and moves, and Undo is still available from that screen.</p>
       </section>
 
       <section class="content-card prose" aria-labelledby="features">
@@ -315,7 +316,9 @@
         <ul>
           <li><strong>One-step undo.</strong> Takes back your latest move, including its score.</li>
           <li><strong>Keep playing after 2048.</strong> The board is not cut off when you win.</li>
-          <li>The board itself is not saved when you leave, only your best score.</li>
+          <li><strong>Milestones.</strong> Building a 128, 512, 1024, 2048 and 4096 tile each unlocks a small achievement, saved on this device together with your best tile and games played.</li>
+          <li><strong>Sound.</strong> Short synthesized effects for moves, merges and big tiles. Sound only starts after your first tap or key press and can be muted.</li>
+          <li>The board itself is not saved when you leave, only your best score and milestones.</li>
         </ul>
       </section>
 
@@ -328,7 +331,7 @@
             <tbody>
               <tr><td>A tile of 2048</td><td>The tiles on the board add up to at least 2048 when you win, and every new tile averages 2.2 in value (90% twos, 10% fours), so a win needs roughly 930 or more successful moves.</td></tr>
               <tr><td>Score at 2048</td><td>Each merge scores the new tile, so a board that has reached 2048 has usually scored in the region of 20,000 points.</td></tr>
-              <tr><td>Beyond 2048</td><td>You can choose KEEP PLAYING. On a 4 x 4 board with 2s and 4s the largest tile that can ever be built is 131,072.</td></tr>
+              <tr><td>Beyond 2048</td><td>You can choose Keep playing. On a 4 x 4 board with 2s and 4s the largest tile that can ever be built is 131,072.</td></tr>
             </tbody>
           </table>
         </div>
@@ -342,7 +345,7 @@
           <li><strong>Use the merge-once rule.</strong> Four equal tiles in a row slide into two merged tiles in a single move, while three equal tiles merge only the pair nearest the wall. Lining up four of a kind clears more space than three.</li>
           <li><strong>Keep a row ordered.</strong> If your bottom row runs from large to small, a new 2 or 4 is easy to merge into the chain. A gap in that row is a warning sign.</li>
           <li><strong>Count merges, not points.</strong> Points are a side effect. If a move does not create a merge or keep your big tile where it is, check whether a different direction does.</li>
-          <li><strong>Treat Undo as a one-time probe.</strong> It only goes back one move, so use it when a new tile lands in a bad place, and remember a blocked press replaces the saved step.</li>
+          <li><strong>Treat Undo as a one-time probe.</strong> It only goes back one move, so use it when a new tile lands in a bad place.</li>
           <li><strong>Near the end, look for pairs.</strong> With a nearly full board, scan every row and column for two equal neighbours before you move. One available merge gives you one more tile of breathing room.</li>
         </ul>
         <p>The same stacking-and-clearing skill transfers to the <a href="/play/block-puzzle">Block Puzzle guide</a>. Or <a href="/game/2048-puzzle">play 2048 Puzzle</a> now.</p>
@@ -352,7 +355,7 @@
         <h2 id="tips">Tips for beginners</h2>
         <ul>
           <li>Undo right after a move you regret. It only goes back one move, and it cannot be used twice in a row.</li>
-          <li>Trying a direction that cannot move is harmless: no tile is added. But it counts as your latest step for Undo, so Undo after a blocked press will not take you back any further.</li>
+          <li>Trying a direction that cannot move is harmless: no tile is added and your saved Undo step is kept.</li>
           <li>Slide towards the wall in a regular pattern. A common way to play is to keep your biggest tile in one corner, though the game does not require it.</li>
           <li>Before a move, check rows and columns for pairs that will merge together, because each merge scores the new tile value.</li>
           <li>Remember that a new tile appears after every move that works, so avoid filling the board with tiles that do not match.</li>
@@ -363,7 +366,7 @@
         <h2 id="faq">2048 Puzzle FAQ</h2>
         <div class="faq-item">
           <h3>Do I have to stop at 2048?</h3>
-          <p>No. When you reach 2048, choose KEEP PLAYING to carry on with the same board.</p>
+          <p>No. When you reach 2048, choose Keep playing to carry on with the same board.</p>
         </div>
         <div class="faq-item">
           <h3>Can I undo more than one move?</h3>
@@ -379,7 +382,7 @@
         </div>
         <div class="faq-item">
           <h3>Is my progress saved if I leave?</h3>
-          <p>No. Only your best score is saved, in this browser. The current board is not.</p>
+          <p>No. Your best score, best tile, games played and milestones are saved in this browser. The current board is not.</p>
         </div>
         <div class="faq-item">
           <h3>Can I play 2048 Puzzle on a phone?</h3>
@@ -399,7 +402,7 @@
         </div>
         <div class="faq-item">
           <h3>Can I get a tile bigger than 2048?</h3>
-          <p>Yes. Choose KEEP PLAYING when 2048 appears. On a 4 x 4 board the largest tile that can ever exist is 131,072.</p>
+          <p>Yes. Choose Keep playing when 2048 appears. On a 4 x 4 board the largest tile that can ever exist is 131,072.</p>
         </div>
       </section>
 
@@ -408,11 +411,11 @@
         <div class="card-grid">
           <article class="info-card">
             <h3><a href="/play/block-puzzle">Block Puzzle guide</a></h3>
-            <p>Clear lines on a 10 x 20 board with hold and ghost outline.</p>
+            <p>Drag three pieces onto a 10 x 10 board and clear rows and columns.</p>
           </article>
           <article class="info-card">
             <h3><a href="/play/memory-match">Memory Match guide</a></h3>
-            <p>Match eight pairs of cards in as few moves as you can.</p>
+            <p>Match artifact pairs on Easy, Medium or Hard in as few moves as you can.</p>
           </article>
           <article class="info-card">
             <h3><a href="/play/tic-tac-toe">Tic-Tac-Toe guide</a></h3>
