@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f0d0b">
   <!-- GA4 is loaded only after the visitor enables analytics in Cookie Settings. -->
 <title>How to Play Memory Match: Rules, Stars &amp; Tips | Neo Arcade Vault</title>
-  <meta name="description" content="How to play Memory Match: flip two cards at a time, match 8 pairs, how moves, the timer and the 1 to 3 star rating work, and tips to clear the board.">
+  <meta name="description" content="How to play Memory Match: flip two cards at a time, match 6, 8 or 12 pairs, how moves, the timer and the 1 to 3 star rating work, and tips to clear the board.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://mini-game-arcade-zaim.vercel.app/play/memory-match">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Neo Arcade Vault">
   <meta property="og:title" content="How to Play Memory Match: Rules, Stars &amp; Tips | Neo Arcade Vault">
-  <meta property="og:description" content="How to play Memory Match: flip two cards at a time, match 8 pairs, how moves, the timer and the 1 to 3 star rating work, and tips to clear the board.">
+  <meta property="og:description" content="How to play Memory Match: flip two cards at a time, match 6, 8 or 12 pairs, how moves, the timer and the 1 to 3 star rating work, and tips to clear the board.">
   
   <meta property="og:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
 <meta property="og:url" content="https://mini-game-arcade-zaim.vercel.app/play/memory-match">
   
   <meta name="twitter:title" content="How to Play Memory Match: Rules, Stars &amp; Tips | Neo Arcade Vault">
-  <meta name="twitter:description" content="How to play Memory Match: flip two cards at a time, match 8 pairs, how moves, the timer and the 1 to 3 star rating work, and tips to clear the board.">
+  <meta name="twitter:description" content="How to play Memory Match: flip two cards at a time, match 6, 8 or 12 pairs, how moves, the timer and the 1 to 3 star rating work, and tips to clear the board.">
 
   <script type="application/ld+json">
 {
@@ -40,7 +40,7 @@
       "@type": "VideoGame",
       "@id": "https://mini-game-arcade-zaim.vercel.app/play/memory-match#game",
       "name": "Memory Match",
-      "description": "How to play Memory Match: flip two cards at a time, match 8 pairs, how moves, the timer and the 1 to 3 star rating work, and tips to clear the board.",
+      "description": "How to play Memory Match: flip two cards at a time, match 6, 8 or 12 pairs, how moves, the timer and the 1 to 3 star rating work, and tips to clear the board.",
       "url": "https://mini-game-arcade-zaim.vercel.app/play/memory-match",
       "genre": [
         "Casual",
@@ -94,7 +94,7 @@
           "name": "Is there a time limit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The timer only records how long you took."
+            "text": "No. The timer only records how long you took, and your fastest time per level is saved."
           }
         },
         {
@@ -102,7 +102,7 @@
           "name": "How are the stars decided?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "By moves: 3 stars for 14 or fewer, 2 stars for 15 to 20, and 1 star for 21 or more."
+            "text": "By moves. On the 8-pair Medium board: 3 stars for 14 or fewer, 2 stars for 15 to 20, and 1 star for 21 or more. Easy and Hard scale those limits to their number of pairs."
           }
         },
         {
@@ -134,7 +134,7 @@
           "name": "Can I play Memory Match with the keyboard?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Click or tap the cards."
+            "text": "Yes. Tab to the board, use the arrow keys to move between cards and Enter or Space to flip one."
           }
         },
         {
@@ -142,7 +142,7 @@
           "name": "What is the fewest moves possible?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Eight, one for each pair, which only happens if every pair is found on the first try."
+            "text": "Eight on the Medium board, one for each pair, which only happens if every pair is found on the first try. Easy needs 6 and Hard 12."
           }
         },
         {
@@ -150,7 +150,7 @@
           "name": "Why can I not click right after a mismatch?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The two cards stay locked for about 0.75 seconds so you can see them. Clicks during that time are ignored."
+            "text": "The two cards stay locked for about 0.8 seconds so you can see them. Clicks during that time are ignored."
           }
         }
       ]
@@ -205,7 +205,7 @@
       <section class="page-hero">
         <div class="hero-tag">Casual game</div>
         <h1 class="page-title">Memory Match: Guide &amp; Rules</h1>
-        <p class="page-lead">Memory Match is a card-flipping game on a 4 x 4 grid with eight pairs of arcade symbols. Flip two cards at a time, remember where each symbol is hiding and clear the board in as few moves as you can. There is no move limit: your result is judged on the number of moves, with one to three stars.</p>
+        <p class="page-lead">Memory Match is a card-flipping game with three board sizes and a set of twelve original artifact drawings. Flip two cards at a time, remember where each artifact is hiding and clear the board in as few moves as you can. There is no move limit: your result is judged on the number of moves, with one to three stars, and your best time is kept too.</p>
         <div class="btn-row">
           <a class="btn-link" href="/game/memory-match">Play Memory Match now</a>
           <a class="btn-link secondary" href="/games">Browse all games</a>
@@ -222,7 +222,7 @@
           </div>
           <div class="info-card">
             <h3>Cards</h3>
-            <p>16 (8 pairs)</p>
+            <p>12, 16 or 24 (6, 8 or 12 pairs)</p>
           </div>
           <div class="info-card">
             <h3>Rating</h3>
@@ -230,7 +230,7 @@
           </div>
           <div class="info-card">
             <h3>Best score</h3>
-            <p>Fewest moves, saved in this browser</p>
+            <p>Fewest moves and fastest time, saved in this browser</p>
           </div>
         </div>
       </section>
@@ -253,9 +253,9 @@
 
       <section class="content-card prose" aria-labelledby="how-to-play">
         <h2 id="how-to-play">How to play Memory Match</h2>
-        <p>Each game shuffles 16 face-down cards. The eight symbols, each used on two cards, are 👾 🚀 💎 ⚡ 🎮 🍒 💣 and 👑.</p>
-        <p>Flipping two cards counts as one move. If the symbols match, both cards stay face up. If they do not match, they flip back after about three-quarters of a second, and you cannot flip anything else during that moment.</p>
-        <p>The timer starts counting seconds as soon as the board appears, not when you flip your first card, and stops when the last pair is matched. The time is shown in your results, but it does not affect your stars or your best score, and there is no time limit.</p>
+        <p>Each game shuffles face-down cards on a 4 x 4 grid on Medium (3 x 4 with 6 pairs on Easy, 6 x 4 with 12 pairs on Hard). The artifacts are twelve original drawings: Prism, Orbit, Helix, Monolith, Nova, Lattice, Rift, Shard, Gate, Lens, Spiral and Beacon. Each board uses a random selection of them, every one on exactly two cards, and each has its own shape as well as its own colour.</p>
+        <p>Flipping two cards counts as one move. If the symbols match, both cards stay face up. If they do not match, they turn back after a pause of about 0.8 seconds, and you cannot flip anything else during that moment.</p>
+        <p>The clock starts when you flip your first card, not when the board appears, and stops when the last pair is matched. It can be paused, and pausing hides the cards so you cannot peek. The time is shown in your results and saved as your best time for that level, but it does not affect your stars, and there is no time limit.</p>
       </section>
 
       <section class="content-card prose" aria-labelledby="controls">
@@ -266,11 +266,11 @@
             <tbody>
               <tr><td>Mouse or touch</td><td>Click or tap a face-down card to flip it.</td></tr>
               <tr><td>Restart button (circular arrows)</td><td>Reshuffles the cards and starts a new game, with the move count and timer back at zero.</td></tr>
-              <tr><td>PLAY AGAIN</td><td>Appears on the completion screen and starts a new game.</td></tr>
+              <tr><td>Play again</td><td>Appears on the completion screen and starts a new game at the same level. Change level returns to the start screen.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>There are no keyboard controls and no pause button in this game.</p>
+        <p>Keyboard: Tab to the board, use the arrow keys to move between cards and Enter or Space to flip one. <code>P</code> or <code>Esc</code> pauses and resumes, and <code>R</code> restarts. The sound button mutes the effects, which only start after your first tap or key press.</p>
       </section>
 
       <section class="content-card prose" aria-labelledby="scoring">
@@ -290,7 +290,7 @@
 
       <section class="content-card prose" aria-labelledby="how-it-ends">
         <h2 id="how-it-ends">How a round ends</h2>
-        <p>The game is complete when all 8 pairs are matched. The "MEMORY GRID CLEARED!" screen shows your stars, moves, time and best number of moves. There is no way to lose.</p>
+        <p>The game is complete when every pair is matched. The "Dimension restored" screen shows your stars, time, moves, matches, accuracy and longest chain of matches, and marks a new best. There is no way to lose.</p>
       </section>
 
       <section class="content-card prose" aria-labelledby="features">
@@ -298,13 +298,14 @@
         <ul>
           <li><strong>Star rating.</strong> One to three stars based on the number of moves.</li>
           <li><strong>Shuffled every game.</strong> The layout is different each time.</li>
-          <li><strong>Timer.</strong> Shown for your own interest, with no time pressure attached to it.</li>
+          <li><strong>Timer and best time.</strong> The clock starts on your first flip and your fastest time is saved per level, with no time pressure attached to it.</li>
+          <li><strong>Three levels, pause and milestones.</strong> Easy, Medium and Hard boards, a pause that hides the cards, and four achievements: Sharp Recall, Chain Reaction, Quick Sync and Dimension Walker.</li>
         </ul>
       </section>
 
       <section class="content-card prose" aria-labelledby="progression">
         <h2 id="progression">Difficulty and progression</h2>
-        <p>Memory Match never changes: the board is always 4 x 4 with 16 cards and 8 pairs, and the cards are shuffled at the start of every game. There are no levels, so improvement shows up in your move count and your stars.</p>
+        <p>Memory Match has three boards: Easy (3 x 4, 6 pairs), Medium (4 x 4, 16 cards and 8 pairs, the original board) and Hard (6 x 4, 12 pairs). Cards are shuffled at the start of every game. The table below is for the Medium board; improvement shows up in your move count, your stars and your best time.</p>
         <div class="table-scroll">
           <table>
             <thead><tr><th scope="col">Moves</th><th scope="col">Stars</th><th scope="col">What it means</th></tr></thead>
@@ -316,7 +317,7 @@
             </tbody>
           </table>
         </div>
-        <p>A move is one pair of flips, not one flip. The timer counts seconds while you play but does not affect your stars. The best score is the fewest moves you have ever needed, saved in this browser.</p>
+        <p>A move is one pair of flips, not one flip. The timer counts seconds while you play but does not affect your stars. For Easy and Hard the star limits scale with the number of pairs (3 stars within 10 moves on Easy and 21 on Hard, 2 stars within 15 and 30). Your best is the fewest moves you have ever needed per level, plus your fastest time, saved in this browser.</p>
       </section>
 
       <section class="content-card prose" aria-labelledby="strategy">
@@ -324,8 +325,8 @@
         <ul>
           <li><strong>Use your first flip on a card you have not seen.</strong> Each turn, start by turning an unknown card. If its partner is already known, flip that for a free match. If not, turn a second unknown card and learn two positions at once.</li>
           <li><strong>A miss is not wasted.</strong> If both cards were new, you just learned two positions. Only a miss where you could have matched a known card is a real mistake.</li>
-          <li><strong>Name positions as you go.</strong> Say "row 2, column 3 is the rocket" out loud or in your head. The eight symbols are an alien, a rocket, a gem, a bolt, a gamepad, a cherry, a bomb and a crown, and short names make them easier to hold.</li>
-          <li><strong>Wait for the flip-back.</strong> After a miss, the cards stay locked for about 0.75 seconds and clicks in that window are ignored. Look at both cards for the whole time instead of clicking early.</li>
+          <li><strong>Name positions as you go.</strong> Say "row 2, column 3 is the rocket" out loud or in your head. The twelve artifacts are the Prism, Orbit, Helix, Monolith, Nova, Lattice, Rift, Shard, Gate, Lens, Spiral and Beacon, and short names make them easier to hold.</li>
+          <li><strong>Wait for the flip-back.</strong> After a miss, the cards stay locked for about 0.8 seconds and clicks in that window are ignored. Look at both cards for the whole time instead of clicking early.</li>
           <li><strong>Work the map from one edge.</strong> Exploring in a fixed order, such as row by row, means you always know which cards are still unseen.</li>
           <li><strong>Chase moves, not speed.</strong> Stars depend only on moves, so there is no reason to rush. A slow, careful game earns the same three stars.</li>
         </ul>
@@ -346,7 +347,7 @@
       <section class="content-card prose" aria-labelledby="good-to-know">
         <h2 id="good-to-know">Good to know</h2>
         <ul>
-          <li>The timer cannot be paused. It starts when the board appears.</li>
+          <li>The clock starts on your first flip, pauses on its own if you switch to another tab, and can be paused by hand. The cards are hidden while paused.</li>
         </ul>
       </section>
 
@@ -354,11 +355,11 @@
         <h2 id="faq">Memory Match FAQ</h2>
         <div class="faq-item">
           <h3>Is there a time limit?</h3>
-          <p>No. The timer only records how long you took.</p>
+          <p>No. The timer only records how long you took, and your fastest time per level is saved.</p>
         </div>
         <div class="faq-item">
           <h3>How are the stars decided?</h3>
-          <p>By moves: 3 stars for 14 or fewer, 2 stars for 15 to 20, and 1 star for 21 or more.</p>
+          <p>By moves. On the 8-pair Medium board: 3 stars for 14 or fewer, 2 stars for 15 to 20, and 1 star for 21 or more. Easy and Hard scale those limits to their number of pairs.</p>
         </div>
         <div class="faq-item">
           <h3>What counts as one move?</h3>
@@ -374,15 +375,15 @@
         </div>
         <div class="faq-item">
           <h3>Can I play Memory Match with the keyboard?</h3>
-          <p>No. Click or tap the cards.</p>
+          <p>Yes. Tab to the board, use the arrow keys to move between cards and Enter or Space to flip one.</p>
         </div>
               <div class="faq-item">
           <h3>What is the fewest moves possible?</h3>
-          <p>Eight, one for each pair, which only happens if every pair is found on the first try.</p>
+          <p>Eight on the Medium board, one for each pair, which only happens if every pair is found on the first try. Easy needs 6 and Hard 12.</p>
         </div>
         <div class="faq-item">
           <h3>Why can I not click right after a mismatch?</h3>
-          <p>The two cards stay locked for about 0.75 seconds so you can see them. Clicks during that time are ignored.</p>
+          <p>The two cards stay locked for about 0.8 seconds so you can see them. Clicks during that time are ignored.</p>
         </div>
       </section>
 

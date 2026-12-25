@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f0d0b">
   <!-- GA4 is loaded only after the visitor enables analytics in Cookie Settings. -->
 <title>How to Play Tic-Tac-Toe: Rules, Modes &amp; Tips | Neo Arcade Vault</title>
-  <meta name="description" content="How to play Tic-Tac-Toe online: rules, vs Computer and 2 Players modes, Easy, Medium and Invincible difficulty, the win tally and tips for beginners.">
+  <meta name="description" content="How to play Tic-Tac-Toe online: rules, vs Computer and 2 Players modes, Easy, Medium and Hard difficulty, the session scoreboard and tips for beginners.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://mini-game-arcade-zaim.vercel.app/play/tic-tac-toe">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Neo Arcade Vault">
   <meta property="og:title" content="How to Play Tic-Tac-Toe: Rules, Modes &amp; Tips | Neo Arcade Vault">
-  <meta property="og:description" content="How to play Tic-Tac-Toe online: rules, vs Computer and 2 Players modes, Easy, Medium and Invincible difficulty, the win tally and tips for beginners.">
+  <meta property="og:description" content="How to play Tic-Tac-Toe online: rules, vs Computer and 2 Players modes, Easy, Medium and Hard difficulty, the session scoreboard and tips for beginners.">
   
   <meta property="og:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
 <meta property="og:url" content="https://mini-game-arcade-zaim.vercel.app/play/tic-tac-toe">
   
   <meta name="twitter:title" content="How to Play Tic-Tac-Toe: Rules, Modes &amp; Tips | Neo Arcade Vault">
-  <meta name="twitter:description" content="How to play Tic-Tac-Toe online: rules, vs Computer and 2 Players modes, Easy, Medium and Invincible difficulty, the win tally and tips for beginners.">
+  <meta name="twitter:description" content="How to play Tic-Tac-Toe online: rules, vs Computer and 2 Players modes, Easy, Medium and Hard difficulty, the session scoreboard and tips for beginners.">
 
   <script type="application/ld+json">
 {
@@ -40,7 +40,7 @@
       "@type": "VideoGame",
       "@id": "https://mini-game-arcade-zaim.vercel.app/play/tic-tac-toe#game",
       "name": "Tic-Tac-Toe",
-      "description": "How to play Tic-Tac-Toe online: rules, vs Computer and 2 Players modes, Easy, Medium and Invincible difficulty, the win tally and tips for beginners.",
+      "description": "How to play Tic-Tac-Toe online: rules, vs Computer and 2 Players modes, Easy, Medium and Hard difficulty, the session scoreboard and tips for beginners.",
       "url": "https://mini-game-arcade-zaim.vercel.app/play/tic-tac-toe",
       "genre": [
         "Strategy",
@@ -92,7 +92,7 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Can I beat the Invincible computer?",
+          "name": "Can I beat the Hard computer?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No. It checks every possible continuation, so the best result you can get against it is a draw."
@@ -103,7 +103,7 @@
           "name": "Can I play as O or move second?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not in the computer mode. You are always X and you always move first."
+            "text": "Not in the computer mode. You are always X, but the opening move alternates, so the computer starts every second round."
           }
         },
         {
@@ -119,7 +119,7 @@
           "name": "Is my score saved?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The win tally lasts only while the page stays open, and there is no best score in this game."
+            "text": "The session scoreboard lasts only while the page stays open. Your all-time win, loss and draw record against each computer level is saved on this device."
           }
         },
         {
@@ -127,7 +127,7 @@
           "name": "What happens when I change difficulty?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The board is cleared and a new round starts, but the tally stays."
+            "text": "Changing the difficulty or mode is done from the mode screen and starts a fresh match with a zeroed scoreboard."
           }
         },
         {
@@ -135,7 +135,7 @@
           "name": "How does Medium play?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It chooses the best move about 65% of the time and a random move the rest of the time."
+            "text": "It takes a win when it can, blocks yours when it must and prefers the centre and corners, but it looks only one move ahead and plays a random move about 12% of the time."
           }
         },
         {
@@ -214,7 +214,7 @@
       <section class="page-hero">
         <div class="hero-tag">Strategy game</div>
         <h1 class="page-title">Tic-Tac-Toe: Guide &amp; Rules</h1>
-        <p class="page-lead">Tic-Tac-Toe on a 3 x 3 grid, either against the computer or against a friend on the same device. In the computer mode you play X and move first, and the opponent can be set to Easy, Medium or Invincible. Get three in a row, across, down or diagonally, before your opponent does.</p>
+        <p class="page-lead">Tic-Tac-Toe on a 3 x 3 grid, in a small neon arena: play the computer on Easy, Medium or Hard, or take turns with a friend on the same device. A scoreboard, session history and a pre-game mode screen frame the match. Get three in a row, across, down or diagonally, before your opponent does.</p>
         <div class="btn-row">
           <a class="btn-link" href="/game/tic-tac-toe">Play Tic-Tac-Toe now</a>
           <a class="btn-link secondary" href="/games">Browse all games</a>
@@ -235,11 +235,11 @@
           </div>
           <div class="info-card">
             <h3>Difficulty</h3>
-            <p>Easy, Medium, Invincible</p>
+            <p>Easy, Medium, Hard</p>
           </div>
           <div class="info-card">
             <h3>Score</h3>
-            <p>Win tally, not saved</p>
+            <p>Session scoreboard; AI record saved</p>
           </div>
         </div>
       </section>
@@ -262,9 +262,9 @@
 
       <section class="content-card prose" aria-labelledby="how-to-play">
         <h2 id="how-to-play">How to play Tic-Tac-Toe</h2>
-        <p><strong>X always moves first.</strong> In the Vs Computer mode you are X and the computer plays O after a short pause. In the 2 Players mode, X and O take turns on the same screen, so you can pass the device back and forth with a friend.</p>
-        <p>The three difficulty levels change how the computer chooses its moves. <strong>Invincible</strong> uses the minimax method, which looks ahead through every possible continuation, so the best you can do against it is a draw. <strong>Medium</strong> plays the best move about 65% of the time and a random legal move otherwise. <strong>Easy</strong> always plays a random legal move.</p>
-        <p>When a round ends the board stays as it is until you press the new round button. The tally of X wins, ties and O wins is kept while the page stays open. Changing mode or difficulty gives you a fresh board but keeps the tally. Reloading the page or leaving the game resets it.</p>
+        <p><strong>X moves first in round one</strong>, and the starting player alternates every round. In the Vs Computer mode you are X and the computer plays O after a short pause, so in every second round the computer opens. In the 2 Players mode, Player 1 is X and Player 2 is O on the same screen, so you can pass the device back and forth with a friend.</p>
+        <p>The three difficulty levels change how the computer chooses its moves. <strong>Hard</strong> uses the minimax method, which looks ahead through every possible continuation, so the best you can do against it is a draw. <strong>Medium</strong> takes a win when it can, blocks yours when it must and prefers the centre and corners, but it does not look ahead and plays a random legal move about 12% of the time. <strong>Easy</strong> plays a random legal move and only takes an available win about 30% of the time.</p>
+        <p>When a round ends the board stays as it is until you press Next round (or N). The scoreboard of X wins, draws and O wins, and a row of result chips for the session, are kept while the page stays open. Starting a new match from the mode screen resets them. Your all-time win, loss and draw record against each computer level is saved on this device.</p>
       </section>
 
       <section class="content-card prose" aria-labelledby="controls">
@@ -274,13 +274,13 @@
             <thead><tr><th scope="col">Input</th><th scope="col">What it does</th></tr></thead>
             <tbody>
               <tr><td>Mouse or touch</td><td>Click or tap an empty cell to place your mark.</td></tr>
-              <tr><td>VS COMPUTER and 2 PLAYERS buttons</td><td>Switch mode. This starts a fresh board.</td></tr>
-              <tr><td>Difficulty menu</td><td>Choose Invincible, Medium or Easy in the computer mode. This also starts a fresh board.</td></tr>
-              <tr><td>New round button (circular arrows)</td><td>Clears the board and starts a new round with X to move.</td></tr>
+              <tr><td>Mode screen</td><td>Pick Vs Computer or Two players, choose Easy, Medium or Hard, then press Enter the arena.</td></tr>
+              <tr><td>Arrow keys, then <code>Enter</code> or <code>Space</code></td><td>Move between squares and place your mark. The keys <code>1</code> to <code>9</code> also place a mark.</td></tr>
+              <tr><td><code>N</code> or Next round, <code>R</code> or Restart round</td><td>Start the next round, or restart the current one. <code>Esc</code> or <code>P</code> opens the arena menu (resume, restart match, reset scores, instructions, sound, change mode).</td></tr>
             </tbody>
           </table>
         </div>
-        <p>There are no dedicated keyboard shortcuts in this game.</p>
+        <p>The sound button mutes the effects. Sound only starts after your first tap or key press.</p>
       </section>
 
       <section class="content-card prose" aria-labelledby="scoring">
@@ -289,19 +289,19 @@
           <table>
             <thead><tr><th scope="col">Event</th><th scope="col">Result</th></tr></thead>
             <tbody>
-              <tr><td>A round won by X</td><td>X wins +1 in the tally</td></tr>
-              <tr><td>A round won by O</td><td>O wins +1 in the tally</td></tr>
-              <tr><td>A full board with no line</td><td>Ties +1 in the tally</td></tr>
+              <tr><td>A round won by X</td><td>X wins +1 on the scoreboard</td></tr>
+              <tr><td>A round won by O</td><td>O wins +1 on the scoreboard</td></tr>
+              <tr><td>A full board with no line</td><td>Draws +1 on the scoreboard</td></tr>
             </tbody>
           </table>
         </div>
-        <p>There are no points and no best score in this game, only the tally for the current visit.</p>
+        <p>There are no points. The scoreboard counts rounds for the current visit, and your all-time record against each computer level is saved on this device. Four small achievements (First Blood, Arena Regular, The Wall, Hat Trick) unlock from that record.</p>
       </section>
 
       <section class="content-card prose" aria-labelledby="how-it-ends">
         <h2 id="how-it-ends">How a round ends</h2>
         <p>A round ends when one player has three marks in a row (any of the 3 rows, 3 columns or 2 diagonals), or when all nine cells are filled with no winning line, which is a draw.</p>
-        <p>The status line announces the result: "YOU WON!" or "COMPUTER WINS!" in the computer mode, "PLAYER X WINS!" or "PLAYER O WINS!" in the 2 Players mode, or "IT'S A DRAW!".</p>
+        <p>The status line announces the result: "X WINS!", "O WINS!" or "DRAW!". A bar under the board then names the winner (for example "You win" or "AI wins") and offers Next round.</p>
       </section>
 
       <section class="content-card prose" aria-labelledby="features">
@@ -316,28 +316,28 @@
 
       <section class="content-card prose" aria-labelledby="progression">
         <h2 id="progression">Difficulty and progression</h2>
-        <p>Tic-Tac-Toe has no levels, so the only difficulty is who you play. In VS Computer mode you are X and always move first, and the computer is O.</p>
+        <p>Tic-Tac-Toe has no levels, so the only difficulty is who you play. In Vs Computer mode you are X and the computer is O. Round one starts with X, and the opener alternates after that.</p>
         <div class="table-scroll">
           <table>
             <thead><tr><th scope="col">Setting</th><th scope="col">How the computer plays</th><th scope="col">What you can achieve</th></tr></thead>
             <tbody>
-              <tr><td>Easy</td><td>Every move is chosen at random.</td><td>You should win most games by making two threats at once.</td></tr>
-              <tr><td>Medium</td><td>Plays the best move 65% of the time and a random move the other 35%.</td><td>You can win: about one turn in three is a random move that may not block your line.</td></tr>
-              <tr><td>Invincible (Minimax)</td><td>Searches every possible continuation and never makes a mistake.</td><td>The best result is a draw. It cannot be beaten.</td></tr>
+              <tr><td>Easy</td><td>Chooses a random legal move, and takes an available win only about 30% of the time. It never blocks.</td><td>You should win most games by making two threats at once.</td></tr>
+              <tr><td>Medium</td><td>Wins and blocks when it can, prefers the centre and corners, and makes a random move about 12% of the time.</td><td>You can win with a fork: it only looks one move ahead, so two threats at once beat it.</td></tr>
+              <tr><td>Hard (Minimax)</td><td>Searches every possible continuation and never makes a mistake.</td><td>The best result is a draw. It cannot be beaten.</td></tr>
               <tr><td>2 Players</td><td>No computer. Two people share the board and take turns.</td><td>Whoever sets up two threats first wins.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>The board has 9 squares and 8 winning lines: 3 rows, 3 columns and 2 diagonals. The win tally counts X wins, O wins and ties while the page stays open and starts again from zero when you reload.</p>
+        <p>The board has 9 squares and 8 winning lines: 3 rows, 3 columns and 2 diagonals. The scoreboard counts X wins, O wins and draws while the page stays open and starts again from zero when you reload or start a new match.</p>
       </section>
 
       <section class="content-card prose" aria-labelledby="strategy">
         <h2 id="strategy">Strategy for higher scores</h2>
         <ul>
-          <li><strong>Open in a corner or the centre.</strong> Both are safe first moves. Against the Invincible setting, a corner opening forces the computer to answer in the centre to hold the draw, and any other reply gives you a winning position.</li>
+          <li><strong>Open in a corner or the centre.</strong> Both are safe first moves. Against the Hard setting, a corner opening forces the computer to answer in the centre to hold the draw, and any other reply gives you a winning position.</li>
           <li><strong>Always scan for two in a row.</strong> Before every move, check whether the other side has two marks on a line with the third square empty. That square is your next move unless you can win first.</li>
           <li><strong>Win with a fork.</strong> A fork is a move that creates two winning threats at once, so the opponent can only block one. This is how every win against Easy or Medium is made, and it is the main reason to take corners.</li>
-          <li><strong>Do not chase a win against Invincible.</strong> It does not play randomly, so no trap works. Use it to practise defence and to learn the forced draws.</li>
+          <li><strong>Do not chase a win against Hard.</strong> It does not play randomly, so no trap works. Use it to practise defence and to learn the forced draws.</li>
           <li><strong>Against Medium, set traps early.</strong> Its random move can leave a threat unblocked, so create a threat on your second move and keep creating them.</li>
           <li><strong>Play 2 Players to see real mistakes.</strong> A human opponent misses forks that the computer never would, which is the best way to practise spotting them.</li>
         </ul>
@@ -349,28 +349,28 @@
         <ul>
           <li>You move first as X, so you can claim the centre or a corner on your first turn.</li>
           <li>On every turn, check whether your opponent has two in a line with an empty third cell, and block it.</li>
-          <li>Against Invincible, aim not to lose. A draw is the best possible result.</li>
+          <li>Against Hard, aim not to lose. A draw is the best possible result.</li>
           <li>Use Easy and Medium to practise spotting two-way threats, where one move creates two possible lines at once.</li>
-          <li>Use the 2 Players mode to keep a running tally against a friend over several rounds.</li>
+          <li>Use the 2 Players mode to keep a running scoreboard against a friend over several rounds.</li>
         </ul>
       </section>
 
       <section class="content-card prose" aria-labelledby="good-to-know">
         <h2 id="good-to-know">Good to know</h2>
         <ul>
-          <li>Only a completed row, column or diagonal is highlighted in gold. The round is over when the status line announces a result.</li>
+          <li>A completed row, column or diagonal is struck through by a glowing line. The round is over when the status line announces a result.</li>
         </ul>
       </section>
 
       <section class="content-card prose" aria-labelledby="faq">
         <h2 id="faq">Tic-Tac-Toe FAQ</h2>
         <div class="faq-item">
-          <h3>Can I beat the Invincible computer?</h3>
+          <h3>Can I beat the Hard computer?</h3>
           <p>No. It checks every possible continuation, so the best result you can get against it is a draw.</p>
         </div>
         <div class="faq-item">
           <h3>Can I play as O or move second?</h3>
-          <p>Not in the computer mode. You are always X and you always move first.</p>
+          <p>Not in the computer mode. You are always X, but the opening move alternates, so the computer starts every second round.</p>
         </div>
         <div class="faq-item">
           <h3>Can I play with a friend?</h3>
@@ -378,15 +378,15 @@
         </div>
         <div class="faq-item">
           <h3>Is my score saved?</h3>
-          <p>No. The win tally lasts only while the page stays open, and there is no best score in this game.</p>
+          <p>The session scoreboard lasts only while the page stays open. Your all-time win, loss and draw record against each computer level is saved on this device.</p>
         </div>
         <div class="faq-item">
           <h3>What happens when I change difficulty?</h3>
-          <p>The board is cleared and a new round starts, but the tally stays.</p>
+          <p>Changing the difficulty or mode is done from the mode screen and starts a fresh match with a zeroed scoreboard.</p>
         </div>
         <div class="faq-item">
           <h3>How does Medium play?</h3>
-          <p>It chooses the best move about 65% of the time and a random move the rest of the time.</p>
+          <p>It takes a win when it can, blocks yours when it must and prefers the centre and corners, but it looks only one move ahead and plays a random move about 12% of the time.</p>
         </div>
               <div class="faq-item">
           <h3>What is a fork?</h3>
@@ -407,7 +407,7 @@
         <div class="card-grid">
           <article class="info-card">
             <h3><a href="/play/memory-match">Memory Match guide</a></h3>
-            <p>Match eight pairs of cards in as few moves as you can.</p>
+            <p>Match artifact pairs on Easy, Medium or Hard in as few moves as you can.</p>
           </article>
           <article class="info-card">
             <h3><a href="/play/2048-puzzle">2048 Puzzle guide</a></h3>
@@ -415,7 +415,7 @@
           </article>
           <article class="info-card">
             <h3><a href="/play/block-puzzle">Block Puzzle guide</a></h3>
-            <p>Clear lines on a 10 x 20 board with hold and ghost outline.</p>
+            <p>Drag three pieces onto a 10 x 10 board and clear rows and columns.</p>
           </article>
         </div>
         <div class="btn-row">

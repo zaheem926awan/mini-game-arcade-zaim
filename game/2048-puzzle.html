@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f0d0b">
   <!-- GA4 is loaded only after the visitor enables analytics in Cookie Settings. -->
   <title>Play 2048 Puzzle: Free Tile Merge Game | Neo Arcade Vault</title>
-  <meta name="description" content="Play the 2048 puzzle game free online: slide and merge tiles on a 4 x 4 board to reach 2048, with a one-step undo for bad moves. Keyboard or swipe. No download.">
+  <meta name="description" content="Play the 2048 puzzle game free online: slide and merge tiles on a 4 x 4 board to reach 2048, with one-step undo, milestones and sound. Play with keys or swipe.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://mini-game-arcade-zaim.vercel.app/game/2048-puzzle">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Neo Arcade Vault">
   <meta property="og:title" content="Play 2048 Puzzle: Free Tile Merge Game | Neo Arcade Vault">
-  <meta property="og:description" content="Play the 2048 puzzle game free online: slide and merge tiles on a 4 x 4 board to reach 2048, with a one-step undo for bad moves. Keyboard or swipe. No download.">
+  <meta property="og:description" content="Play the 2048 puzzle game free online: slide and merge tiles on a 4 x 4 board to reach 2048, with one-step undo, milestones and sound. Play with keys or swipe.">
   <meta property="og:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
   <meta name="twitter:image:alt" content="Neo Arcade Vault — 10 free online mini-games">
   <meta name="twitter:title" content="Play 2048 Puzzle: Free Tile Merge Game | Neo Arcade Vault">
-  <meta name="twitter:description" content="Play the 2048 puzzle game free online: slide and merge tiles on a 4 x 4 board to reach 2048, with a one-step undo for bad moves. Keyboard or swipe. No download.">
+  <meta name="twitter:description" content="Play the 2048 puzzle game free online: slide and merge tiles on a 4 x 4 board to reach 2048, with one-step undo, milestones and sound. Play with keys or swipe.">
 
   <script type="application/ld+json">
 {
@@ -38,7 +38,7 @@
       "@type": "VideoGame",
       "@id": "https://mini-game-arcade-zaim.vercel.app/game/2048-puzzle#game",
       "name": "2048 Puzzle",
-      "description": "Play the 2048 puzzle game free online: slide and merge tiles on a 4 x 4 board to reach 2048, with a one-step undo for bad moves. Keyboard or swipe. No download.",
+      "description": "Play the 2048 puzzle game free online: slide and merge tiles on a 4 x 4 board to reach 2048, with one-step undo, milestones and sound. Play with keys or swipe.",
       "url": "https://mini-game-arcade-zaim.vercel.app/game/2048-puzzle",
       "genre": [
         "Puzzle"
@@ -96,6 +96,7 @@
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/vault.css">
+  <link rel="stylesheet" href="/css/puzzle-2048.css">
   <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body data-game-page="puzzle-2048">
@@ -150,8 +151,8 @@
         <div class="game-details-box">
           <div class="gd-col">
             <h2>How to play 2048 Puzzle online</h2>
-            <p>Arrow Keys / WASD, Swipe, or Touch D-Pad.</p>
-            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.88rem;">Use the arrow keys or WASD, swipe on the board, or tap the on-screen arrows. Dragging with the mouse does not move tiles.</p>
+            <p>Arrow Keys / WASD, Swipe, or on-screen arrows. Z to Undo, Esc for the menu.</p>
+            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.88rem;">Use the arrow keys or WASD, swipe or drag on the board, or tap the on-screen arrows shown on touch screens.</p>
             <p style="margin-top: 8px; font-size: 0.88rem;"><a href="/play/2048-puzzle">Read the full 2048 Puzzle guide: rules, scoring and tips</a></p>
           </div>
           <div class="gd-col stats-box">
@@ -166,14 +167,14 @@
         <div class="game-page-info">
           <section class="content-card prose" aria-labelledby="about-game">
             <h2 id="about-game">About 2048 Puzzle</h2>
-            <p>2048 Puzzle is played on a 4 x 4 board. Each move slides every tile one way and merges equal neighbours into a tile of double the value, and a new tile appears after every move that works.</p>
+            <p>2048 Puzzle is played on a 4 x 4 board with a neon look. Each move slides every tile one way and merges equal neighbours into a tile of double the value, and a new tile appears after every move that works.</p>
             <p>Reach 2048 to win, or keep going for a higher score. If a move goes wrong, the one-step undo can take it back.</p>
-            <p>2048 Puzzle is free, runs in your browser and needs no download or account. Only your best score is kept on your own device, not the current board. It is one of 10 free games in the <a href="/games">Neo Arcade Vault games collection</a>.</p>
+            <p>2048 Puzzle is free, runs in your browser and needs no download or account. Your best score, best tile and milestones are kept on your own device, not the current board. It is one of 10 free games in the <a href="/games">Neo Arcade Vault games collection</a>.</p>
           </section>
 
           <section class="content-card prose" aria-labelledby="game-quickstart">
             <h2 id="game-quickstart">Quick start for 2048 Puzzle</h2>
-            <p>The board opens with two tiles, each a 2 or, about one time in ten, a 4. Your first merge of two 2s makes a 4 and scores 4 points, because a merge scores the value of the new tile. Only your best score is saved when you leave, not the board, so a short session is a natural fit.</p>
+            <p>The board opens with two tiles, each a 2 or, about one time in ten, a 4. Your first merge of two 2s makes a 4 and scores 4 points, because a merge scores the value of the new tile. Only your best score, best tile and milestones are saved when you leave, not the board, so a short session is a natural fit.</p>
           </section>
 
           <section aria-labelledby="game-facts">
@@ -206,8 +207,10 @@
                 <tbody>
                   <tr><td>Arrow keys or W A S D</td><td>Slide all tiles up, down, left or right.</td></tr>
                   <tr><td>Z or Backspace</td><td>Undo your last move.</td></tr>
-                  <tr><td>Swipe</td><td>Swipe on the board in the direction you want the tiles to slide.</td></tr>
-                  <tr><td>On-screen D-pad</td><td>Four arrow buttons below the board.</td></tr>
+                  <tr><td>P or Esc</td><td>Open the menu: resume, restart, instructions and sound.</td></tr>
+                  <tr><td>R</td><td>Start a new game.</td></tr>
+                  <tr><td>Swipe</td><td>Swipe or drag on the board in the direction you want the tiles to slide.</td></tr>
+                  <tr><td>On-screen arrows</td><td>Four arrow buttons below the board on touch screens.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -228,12 +231,12 @@
             <div class="card-grid">
               <article class="info-card">
                 <h3><a href="/game/block-puzzle">Play Block Puzzle online</a></h3>
-                <p>Clear lines on a 10 x 20 board with hold and ghost outline.</p>
+                <p>Drag three pieces onto a 10 x 10 board and clear rows and columns.</p>
                 <p><a href="/play/block-puzzle">Block Puzzle guide: rules and tips</a></p>
               </article>
               <article class="info-card">
                 <h3><a href="/game/memory-match">Play Memory Match online</a></h3>
-                <p>Match eight pairs of cards in as few moves as you can.</p>
+                <p>Match artifact pairs on Easy, Medium or Hard in as few moves as you can.</p>
                 <p><a href="/play/memory-match">Memory Match guide: rules and tips</a></p>
               </article>
               <article class="info-card">
@@ -268,6 +271,7 @@
 
   <script src="/js/site-shell.js"></script>
   <script src="/js/audio.js"></script>
+  <script src="/js/games/puzzle-kit.js"></script>
   <script src="/js/games/puzzle-2048.js"></script>
   <script src="/js/motion.js"></script>
   <script src="/js/game-display.js"></script>

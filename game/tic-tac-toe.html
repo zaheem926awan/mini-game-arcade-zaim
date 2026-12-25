@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f0d0b">
   <!-- GA4 is loaded only after the visitor enables analytics in Cookie Settings. -->
   <title>Play Tic-Tac-Toe vs Computer or Friend | Neo Arcade Vault</title>
-  <meta name="description" content="Play Tic-Tac-Toe free online against the computer on Easy, Medium or Invincible, or take turns with a friend on one device. Instant start, no sign-up.">
+  <meta name="description" content="Play Tic-Tac-Toe free online in a neon arena: beat the computer on Easy, Medium or Hard, or take turns with a friend on one device. Scoreboard included.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://mini-game-arcade-zaim.vercel.app/game/tic-tac-toe">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Neo Arcade Vault">
   <meta property="og:title" content="Play Tic-Tac-Toe vs Computer or Friend | Neo Arcade Vault">
-  <meta property="og:description" content="Play Tic-Tac-Toe free online against the computer on Easy, Medium or Invincible, or take turns with a friend on one device. Instant start, no sign-up.">
+  <meta property="og:description" content="Play Tic-Tac-Toe free online in a neon arena: beat the computer on Easy, Medium or Hard, or take turns with a friend on one device. Scoreboard included.">
   <meta property="og:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://mini-game-arcade-zaim.vercel.app/assets/neo-arcade-vault-social.jpg">
   <meta name="twitter:image:alt" content="Neo Arcade Vault — 10 free online mini-games">
   <meta name="twitter:title" content="Play Tic-Tac-Toe vs Computer or Friend | Neo Arcade Vault">
-  <meta name="twitter:description" content="Play Tic-Tac-Toe free online against the computer on Easy, Medium or Invincible, or take turns with a friend on one device. Instant start, no sign-up.">
+  <meta name="twitter:description" content="Play Tic-Tac-Toe free online in a neon arena: beat the computer on Easy, Medium or Hard, or take turns with a friend on one device. Scoreboard included.">
 
   <script type="application/ld+json">
 {
@@ -38,7 +38,7 @@
       "@type": "VideoGame",
       "@id": "https://mini-game-arcade-zaim.vercel.app/game/tic-tac-toe#game",
       "name": "Tic-Tac-Toe",
-      "description": "Play Tic-Tac-Toe free online against the computer on Easy, Medium or Invincible, or take turns with a friend on one device. Instant start, no sign-up.",
+      "description": "Play Tic-Tac-Toe free online in a neon arena: beat the computer on Easy, Medium or Hard, or take turns with a friend on one device. Scoreboard included.",
       "url": "https://mini-game-arcade-zaim.vercel.app/game/tic-tac-toe",
       "genre": [
         "Strategy"
@@ -97,6 +97,7 @@
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/vault.css">
+  <link rel="stylesheet" href="/css/tic-tac-toe.css">
   <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body data-game-page="tic-tac-toe">
@@ -151,8 +152,8 @@
         <div class="game-details-box">
           <div class="gd-col">
             <h2>How to play Tic-Tac-Toe online</h2>
-            <p>Click or Tap cells to place X and O.</p>
-            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.88rem;">Click or tap an empty cell. There are no keyboard shortcuts, and 2 Players mode is for two people sharing one device, not online play.</p>
+            <p>Click or Tap cells, or use arrow keys with Enter, or keys 1 to 9.</p>
+            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.88rem;">Click or tap a square, or use the arrow keys with Enter, or press 1 to 9. Two players mode is for two people sharing one device, not online play.</p>
             <p style="margin-top: 8px; font-size: 0.88rem;"><a href="/play/tic-tac-toe">Read the full Tic-Tac-Toe guide: rules, scoring and tips</a></p>
           </div>
           <div class="gd-col stats-box">
@@ -167,14 +168,14 @@
         <div class="game-page-info">
           <section class="content-card prose" aria-labelledby="about-game">
             <h2 id="about-game">About Tic-Tac-Toe</h2>
-            <p>Tic-Tac-Toe here has two modes: a computer opponent set to Easy, Medium or Invincible, or two players sharing one device. In the computer mode you play X and move first.</p>
-            <p>A win tally is kept while the page stays open, and a completed line is highlighted so you can see exactly how the round ended.</p>
-            <p>Tic-Tac-Toe is free, runs in your browser and needs no download or account. The win tally lasts only while the page stays open. It is one of 10 free games in the <a href="/games">Neo Arcade Vault games collection</a>.</p>
+            <p>Tic-Tac-Toe here is a small neon arena with two modes: a computer opponent set to Easy, Medium or Hard, or two players sharing one device. In the computer mode you play X.</p>
+            <p>A scoreboard, a row of result chips for the session and a glowing line through the winning squares show exactly how each round ended.</p>
+            <p>Tic-Tac-Toe is free, runs in your browser and needs no download or account. The scoreboard lasts while the page stays open, and your record against each computer level is saved on your own device. It is one of 10 free games in the <a href="/games">Neo Arcade Vault games collection</a>.</p>
           </section>
 
           <section class="content-card prose" aria-labelledby="game-quickstart">
             <h2 id="game-quickstart">Quick start for Tic-Tac-Toe</h2>
-            <p>You play X and move first. Try Easy to see how the computer replies, then move up to Medium, which picks the best move about 65% of the time, and finally Invincible, where a draw is the best result you can get. Changing mode or difficulty clears the board but keeps your tally.</p>
+            <p>Pick Vs Computer or Two players on the mode screen. You play X and open round one, and the opener alternates after that. Try Easy first, then Medium, which wins and blocks when it can but plays a random move about 12% of the time, and finally Hard, where a draw is the best result you can get.</p>
           </section>
 
           <section aria-labelledby="game-facts">
@@ -186,15 +187,15 @@
               </div>
               <div class="info-card">
                 <h3>Modes</h3>
-                <p>Vs Computer or 2 Players</p>
+                <p>Vs Computer or Two players</p>
               </div>
               <div class="info-card">
                 <h3>Difficulty</h3>
-                <p>Easy, Medium, Invincible</p>
+                <p>Easy, Medium, Hard</p>
               </div>
               <div class="info-card">
                 <h3>Score</h3>
-                <p>Win tally, not saved</p>
+                <p>Session scoreboard; AI record saved</p>
               </div>
             </div>
           </section>
@@ -205,10 +206,10 @@
               <table>
                 <thead><tr><th scope="col">Input</th><th scope="col">What it does</th></tr></thead>
                 <tbody>
-                  <tr><td>Mouse or touch</td><td>Click or tap an empty cell to place your mark.</td></tr>
-                  <tr><td>VS COMPUTER / 2 PLAYERS</td><td>Switch mode. This starts a fresh board.</td></tr>
-                  <tr><td>Difficulty menu</td><td>Choose Invincible, Medium or Easy in the computer mode.</td></tr>
-                  <tr><td>New round button</td><td>Clear the board and start again with X to move.</td></tr>
+                  <tr><td>Mouse or touch</td><td>Click or tap an empty square to place your mark.</td></tr>
+                  <tr><td>Arrow keys, then Enter or Space</td><td>Move between squares and place your mark. Keys 1 to 9 also place a mark.</td></tr>
+                  <tr><td>N or R</td><td>Next round, or restart the current round.</td></tr>
+                  <tr><td>P or Esc</td><td>Open the arena menu: resume, restart match, reset scores, instructions, sound and change mode.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -217,9 +218,9 @@
           <section class="content-card prose" aria-labelledby="game-tips">
             <h2 id="game-tips">Quick tips for Tic-Tac-Toe</h2>
             <ul>
-              <li>You move first as X, so you can claim the centre or a corner on your first turn.</li>
-              <li>Every turn, check whether your opponent has two in a line with an empty third cell, and block it.</li>
-              <li>Against Invincible, aim not to lose. A draw is the best possible result.</li>
+              <li>Open in a corner or the centre. Both are safe first moves.</li>
+              <li>Every turn, check whether your opponent has two in a line with an empty third square, and block it.</li>
+              <li>Against Hard, aim not to lose. A draw is the best possible result.</li>
             </ul>
             <p>Want the full rules, scoring table and answers to common questions? Read the <a href="/play/tic-tac-toe">Tic-Tac-Toe guide</a>.</p>
           </section>
@@ -229,7 +230,7 @@
             <div class="card-grid">
               <article class="info-card">
                 <h3><a href="/game/memory-match">Play Memory Match online</a></h3>
-                <p>Match eight pairs of cards in as few moves as you can.</p>
+                <p>Match artifact pairs on Easy, Medium or Hard in as few moves as you can.</p>
                 <p><a href="/play/memory-match">Memory Match guide: rules and tips</a></p>
               </article>
               <article class="info-card">
@@ -269,6 +270,7 @@
 
   <script src="/js/site-shell.js"></script>
   <script src="/js/audio.js"></script>
+  <script src="/js/games/puzzle-kit.js"></script>
   <script src="/js/games/tic-tac-toe.js"></script>
   <script src="/js/motion.js"></script>
   <script src="/js/game-display.js"></script>
