@@ -36,7 +36,7 @@
 .bf-cells { display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr); aspect-ratio: 1; outline: none; }
 .bf-cell { position: relative; padding: 0; aspect-ratio: 1; }
 .bf-cell::before { content: ''; position: absolute; inset: 1.5px; border-radius: 22%; background: rgba(130, 155, 230, .07); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(150, 170, 230, .06); transition: background .12s; }
-.bf-cell:nth-child(10n+5)::before, .bf-cell:nth-child(10n+6)::before { background: rgba(130, 155, 230, .085); }
+.bf-cell:where(:nth-child(10n+5), :nth-child(10n+6))::before { background: rgba(130, 155, 230, .085); }
 .bf-cell.filled::before { animation: bf-land .24s cubic-bezier(.3, 1.6, .5, 1); }
 .bf-cell.ghost-ok::before { opacity: .5; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--mc) 90%, #fff); animation: none; }
 .bf-cell.ghost-bad::before { background: rgba(255, 90, 90, .35); box-shadow: inset 0 0 0 1.5px rgba(255, 120, 120, .8); }

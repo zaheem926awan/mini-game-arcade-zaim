@@ -2227,3 +2227,56 @@ html.gd-lock, html.gd-lock body { overflow: hidden !important; overscroll-behavi
 .nf-side .nf-shift { width: 78px; height: 78px; }
 
 @media (prefers-reduced-motion: reduce) { .nf-mult, .nf-meter.deny .nf-bar { animation: none; } .nf-bar i { transition: none; } }
+
+/* Whack-a-Mole: cabinet playfield, characters and hammer */
+.mole-hole { overflow: visible; border: 5px solid #8e99ab; border-color: #cbd3df #7b8598 #3d4556 #8e99ab; background: radial-gradient(ellipse at 50% 70%, #000 35%, #17100d 62%, #3a2a20); box-shadow: inset 0 14px 20px #000, 0 6px 0 #1b202b, 0 10px 18px rgba(0,0,0,.6), 0 0 16px rgba(0,210,211,.28); }
+.mole-chamber { overflow: hidden; border-radius: 50%; }
+.mole-creature { width: 88%; height: 88%; bottom: -100%; background: none; border: 0; }
+.mole-creature.active { bottom: 2%; }
+.mole-sprite, .mole-sprite svg { width: 100%; height: 100%; }
+.mole-creature.active svg { animation: mole-idle 1.1s ease-in-out infinite; transform-origin: 50% 100%; }
+.mole-creature.type-gold, .mole-creature.type-bomb { box-shadow: none; }
+.mole-creature.type-gold svg { filter: drop-shadow(0 0 8px #ffd32a); }
+.mole-creature.type-bomb svg { filter: drop-shadow(0 0 8px #ff4757); }
+.mole-creature.whacked { transform: scale(1.18, .68); transform-origin: 50% 100%; }
+.mole-eye { animation: mole-blink 2.4s infinite; transform-origin: 50% 42px; }
+.mole-spark { animation: mole-blink .2s infinite; transform-origin: 86px 12px; }
+.mole-hole:has(.whacked)::after { content: ''; position: absolute; inset: -6%; border-radius: 50%; border: 4px solid #fff3b0; box-shadow: 0 0 18px #ffb020; pointer-events: none; animation: mole-ring .25s ease-out forwards; }
+.mole-hammer { position: absolute; z-index: 9; width: 52px; height: 30px; margin: -26px 0 0 -12px; border-radius: 7px; background: linear-gradient(#e8b579, #9a5f2e 55%, #5b3517); box-shadow: inset 7px 0 #aab4c4, inset -7px 0 #aab4c4; pointer-events: none; transform-origin: 160% 140%; animation: mole-swing .26s ease-in forwards; }
+.mole-hammer::after { content: ''; position: absolute; left: 21px; top: 28px; width: 10px; height: 42px; border-radius: 5px; background: #7a4a24; }
+@keyframes mole-idle { 50% { transform: rotate(3deg) scaleY(.96); } }
+@keyframes mole-blink { 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes mole-ring { from { transform: scale(.5); } to { transform: scale(1.25); opacity: 0; } }
+@keyframes mole-swing { 0% { transform: rotate(55deg); } 55%, 100% { transform: rotate(-20deg); } }
+@media (prefers-reduced-motion: reduce) { .mole-creature.active svg, .mole-eye, .mole-spark, .mole-hammer { animation: none; } }
+
+.vault-game .mole-grid .mole-hole { border-color: #cbd3df #7b8598 #3d4556 #8e99ab; }
+.mole-creature.active:not(.whacked) { animation: mole-pop .3s cubic-bezier(.3,1.6,.5,1); }
+.mole-fx { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.mole-fx i { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3px; border-radius: 50%; background: #b98a5a; animation: mole-bit .5s ease-out forwards; }
+.fx-gold i { background: #ffe45c; box-shadow: 0 0 9px #ffc400; }
+.fx-boom i { width: 11px; height: 11px; background: #ff6b35; box-shadow: 0 0 12px #ff2d2d; }
+.fx-boom::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(#fff, #ffb020 30%, #ff3b30 55%, transparent 72%); animation: mole-ring .4s ease-out forwards; }
+.mole-fx b { position: absolute; left: 0; right: 0; top: 20%; text-align: center; font-size: 1.35rem; color: #fff; text-shadow: 0 2px 4px #000; animation: mole-score .65s ease-out forwards; }
+.fx-gold b { color: #ffe45c; }
+.fx-boom b { color: #ff6b6b; }
+.quake { animation: mole-quake .35s linear; }
+#mole-overlay .neon-title { letter-spacing: .12em; text-shadow: 0 0 18px rgba(0,210,211,.8); }
+#mole-overlay-stats .stat-box { border: 1px solid rgba(0,210,211,.45); border-radius: 12px; padding: 8px; box-shadow: inset 0 0 14px rgba(0,210,211,.15); }
+@keyframes mole-pop { 0% { transform: translateY(30%) scale(1.15,.75); } 100% { transform: none; } }
+@keyframes mole-bit { to { transform: translate(var(--x), var(--y)) scale(.2); opacity: 0; } }
+@keyframes mole-score { to { transform: translateY(-34px); opacity: 0; } }
+@keyframes mole-quake { 25% { transform: translate(-6px, 3px); } 50% { transform: translate(5px, -3px); } 75% { transform: translate(-3px, 1px); } }
+@media (prefers-reduced-motion: reduce) { .mole-creature.active:not(.whacked), .quake, .mole-fx i { animation: none; } .mole-fx i { display: none; } }
+.vault-game .game-hud .hud-stat { border-bottom: 2px solid rgba(0,210,211,.55); box-shadow: inset 0 -10px 14px -10px rgba(0,210,211,.5); }
+#mole-score, #mole-combo { font-variant-numeric: tabular-nums; text-shadow: 0 0 10px rgba(214,255,61,.55); }
+
+/* Anticipation peek, head movement, golden exit, pause freeze */
+.mole-creature.active:not(.whacked) { animation: mole-pop .34s ease-out; }
+@keyframes mole-pop { 0% { transform: translateY(85%); } 35% { transform: translateY(58%) scale(1.08,.9); } 75% { transform: translateY(-6%) scale(.95,1.08); } 100% { transform: none; } }
+@keyframes mole-idle { 25% { transform: rotate(-3deg); } 50% { transform: scaleY(.96); } 75% { transform: rotate(4deg); } }
+.mole-creature.type-gold:not(.active) { filter: brightness(2.4) drop-shadow(0 0 14px #ffd32a); transition: bottom .22s ease-in, filter .1s; }
+.mole-frozen, .mole-frozen * { animation-play-state: paused !important; }
+#mole-overlay { background: radial-gradient(circle at 50% 20%, rgba(0,210,211,.22), rgba(8,9,14,.95) 65%); }
+#mole-overlay button { box-shadow: 0 0 18px rgba(214,255,61,.45); }
+@media (max-width: 480px) { .mole-hammer { scale: .75; } }
