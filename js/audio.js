@@ -53,6 +53,27 @@ class SoundManager {
   /**
    * Blade swoosh sound (filtered noise sweep)
    */
+  // [start Hz, end Hz, seconds, wave, volume]
+  playArcade(name) {
+    if (!this.enabled || !this.ctx) return;
+    const [from, to, len, wave, vol] = {
+      pop: [180, 420, 0.09, 'sine', 0.07], swing: [520, 140, 0.11, 'triangle', 0.05],
+      thud: [150, 45, 0.14, 'square', 0.09], warn: [880, 660, 0.18, 'sawtooth', 0.035],
+      combo: [520, 1320, 0.22, 'triangle', 0.08], start: [260, 1040, 0.35, 'square', 0.05],
+      gold: [880, 1760, 0.4, 'sine', 0.09]
+    }[name];
+    const t = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+    osc.type = wave;
+    osc.frequency.setValueAtTime(from, t);
+    osc.frequency.exponentialRampToValueAtTime(to, t + len);
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + len);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(t);
+    osc.stop(t + len);
+  }
+
   playSwoosh() {
     if (!this.enabled) return;
     this.init();

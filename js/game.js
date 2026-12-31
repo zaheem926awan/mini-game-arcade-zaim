@@ -244,6 +244,9 @@ class FruitArcadeGame {
     // Game state
     this.state = 'START'; // 'START' | 'COUNTDOWN' | 'PLAYING' | 'PAUSED' | 'GAMEOVER'
     this.score = 0;
+    this.streak = 0;
+    this.sfx('playArcade', 'start');
+    if (this.bg) this.bg.splats = [];
     this.highScore = parseInt(this.readStore('fruit_arcade_high_score') || '0', 10) || 0;
     this.maxTime = 60;
     this.timer = this.maxTime;
@@ -831,12 +834,23 @@ class FruitArcadeGame {
     fruit.active = false;
 
     if (fruit.isBomb) {
+      this.streak = 0;
       this.triggerBombExplosion(fruit);
       return;
     }
 
     const type = fruit.type;
+    const milestone = Math.floor(this.score / 500);
     this.score += type.points;
+    this.bg.splat?.(fruit.x, fruit.y, type.juice || type.color);
+    for (let i = 0; i < 6; i++) this.particles.push(new JuiceParticle(fruit.x, fruit.y, '#ffffff', 0.9));
+    if (type.isGolden) this.sfx('playArcade', 'gold');
+    // Reward major score milestones and long slicing streaks
+    this.streak = (this.streak || 0) + 1;
+    if (Math.floor(this.score / 500) > milestone || this.streak % 15 === 0) {
+      this.hitStop(500, 0.35);
+      this.bg.flash('255,165,2');
+    }
     this.totalFruitsSliced++;
     this.currentSwipeCombo++;
     this.lastSlicePos = { x: fruit.x, y: fruit.y };
@@ -858,6 +872,13 @@ class FruitArcadeGame {
 
     this.sfx('playSplat', type.id === 'golden' ? 'apple' : type.id);
 
+    // Brief slow motion for golden captures and the third fruit of a swipe
+    if (type.isGolden || this.currentSwipeCombo === 3) {
+      this.hitStop(450, 0.35);
+      this.bg.flash(type.isGolden ? '255,211,42' : '0,210,211');
+      this.effects.push(new ShockRing(fruit.x, fruit.y, type.color, 170, 8));
+    }
+
     this.floatingTexts.push(new FloatingScoreText(`+${type.points}`, fruit.x, fruit.y - 10, type.color));
 
     // Split halves, cut flash, stain & juice
@@ -867,7 +888,8 @@ class FruitArcadeGame {
     this.splats.push(new JuiceSplat(fruit.x, fruit.y, type.juice || type.color, fruit.radius / 36));
     if (this.splats.length > 28) this.splats.shift();
 
-    const particleCount = type.isGolden ? 30 : 18;
+    const lite = typeof navigator !== 'undefined' && navigator.hardwareConcurrency <= 4;
+    const particleCount = Math.round((type.isGolden ? 30 : 18) * (lite ? 0.55 : 1));
     for (let k = 0; k < particleCount; k++) {
       this.particles.push(new JuiceParticle(fruit.x, fruit.y, type.juice || type.color, type.isGolden ? 1.2 : 1));
     }
@@ -1258,6 +1280,15 @@ class FruitArcadeGame {
     const lvl = this.level;
     const w = this.width;
     const margin = Math.min(90, w * 0.12);
+
+    // Crossfire: alternating launches from both sides
+    if (lvl >= 2 && Math.random() < 0.14) {
+      for (let i = 0; i < 4; i++) {
+        const x = i % 2 ? w - margin : margin;
+        this.spawnQueue.push({ at: this.playTime + i * 180, key: this.pickFruitKey(), x });
+      }
+      return;
+    }
 
     // Fruit frenzy bonus wave (no bombs)
     if (lvl >= 3 && Math.random() < 0.12) {

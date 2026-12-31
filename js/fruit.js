@@ -125,6 +125,39 @@ function drawStar4(ctx, x, y, size, alpha) {
 /**
  * Active whole fruit or bomb soaring across screen
  */
+// Each fruit is drawn once, then given skin grain and directional light.
+const FRUIT_SPRITES = {};
+function fruitSprite(fruit) {
+  const id = fruit.type.id;
+  if (id in FRUIT_SPRITES) return FRUIT_SPRITES[id];
+  try {
+    const r = fruit.radius, c = document.createElement('canvas');
+    c.width = c.height = r * 8;
+    const g = c.getContext('2d');
+    g.scale(2, 2);
+    g.translate(r * 2, r * 2);
+    const draw = { watermelon: 'drawWatermelon', orange: 'drawOrange', strawberry: 'drawStrawberry', banana: 'drawBanana', pineapple: 'drawPineapple', kiwi: 'drawKiwi' }[id];
+    if (draw) fruit[draw](g); else fruit.drawApple(g, id === 'golden');
+    g.globalCompositeOperation = 'source-atop';
+    const n = id === 'kiwi' ? 900 : 420;
+    for (let i = 0; i < n; i++) {
+      const a = i * 2.39996, d = Math.sqrt(i / n) * r * 1.6;
+      g.fillStyle = i % 3 ? 'rgba(40,15,0,0.16)' : 'rgba(255,255,230,0.2)';
+      g.fillRect(Math.cos(a) * d, Math.sin(a) * d, id === 'kiwi' ? 0.6 : 1.4, id === 'kiwi' ? 3 : 1.4);
+    }
+    const light = g.createRadialGradient(-r * 0.45, -r * 0.5, 0, 0, 0, r * 1.5);
+    light.addColorStop(0, 'rgba(255,255,255,0.3)');
+    light.addColorStop(0.45, 'rgba(255,255,255,0)');
+    light.addColorStop(1, 'rgba(0,0,20,0.5)');
+    g.fillStyle = light;
+    g.fillRect(-r * 2, -r * 2, r * 4, r * 4);
+    FRUIT_SPRITES[id] = c;
+  } catch (e) {
+    FRUIT_SPRITES[id] = null;
+  }
+  return FRUIT_SPRITES[id];
+}
+
 class Fruit {
   constructor(typeKey, startX, startY, vx, vy, gravity = 0.38) {
     this.type = FRUIT_TYPES[typeKey] || FRUIT_TYPES.WATERMELON;
@@ -184,7 +217,11 @@ class Fruit {
       ctx.shadowOffsetY = 4;
     }
 
-    switch (this.type.id) {
+    const skin = !this.isBomb && fruitSprite(this);
+    if (skin) {
+      const d = this.radius * 4;
+      ctx.drawImage(skin, -d / 2, -d / 2, d, d);
+    } else switch (this.type.id) {
       case 'watermelon': this.drawWatermelon(ctx); break;
       case 'orange': this.drawOrange(ctx); break;
       case 'strawberry': this.drawStrawberry(ctx); break;
@@ -768,7 +805,8 @@ class JuiceParticle {
     this.vx = Math.cos(angle) * speed;
     this.vy = Math.sin(angle) * speed - 1;
     this.gravity = 0.28;
-    this.radius = 2.5 + Math.random() * 4.5;
+    const kind = Math.random();
+    this.radius = kind < 0.4 ? 1 + Math.random() * 1.5 : 2.5 + Math.random() * 4.5;
     this.color = color;
     this.alpha = 1;
     this.decay = 0.02 + Math.random() * 0.025;
@@ -1057,7 +1095,9 @@ class BladeTrail {
   }
 
   addPoint(x, y) {
-    this.points.push({ x, y, time: performance.now() });
+    const last = this.points[this.points.length - 1];
+    const fast = last && Math.hypot(x - last.x, y - last.y) > 28;
+    this.points.push({ x, y, time: performance.now(), spark: fast ? Math.random() * 6.28 : null });
     if (this.points.length > 70) this.points.shift();
   }
 
@@ -1072,6 +1112,18 @@ class BladeTrail {
 
   render(ctx) {
     if (this.points.length < 2) return;
+
+    ctx.save();
+    ctx.fillStyle = '#dffcff';
+    for (const p of this.points) {
+      if (p.spark === null || p.spark === undefined) continue;
+      const age = (performance.now() - p.time) / this.maxAgeMs;
+      const reach = 6 + age * 22, size = Math.max(0, 3 * (1 - age));
+      ctx.beginPath();
+      ctx.arc(p.x + Math.cos(p.spark) * reach, p.y + Math.sin(p.spark) * reach, size / 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
 
     ctx.save();
     ctx.lineCap = 'round';
@@ -1316,3 +1368,82 @@ if (typeof module !== 'undefined' && module.exports) {
     ArcadeBackground
   };
 }
+
+// ---- Cinematic layer: interiors, splatter, lighting, blade bloom ----
+(() => {
+  const TAU = Math.PI * 2;
+  const dot = (ctx, x, y, r, fill) => { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = fill; ctx.fill(); };
+  const line = (ctx, x1, y1, x2, y2, style, width) => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.strokeStyle = style; ctx.lineWidth = width; ctx.stroke(); };
+
+  const cut = FruitHalf.prototype.drawCrossSection;
+  FruitHalf.prototype.drawCrossSection = function (ctx) {
+    cut.call(this, ctx);
+    const r = this.radius, id = this.type.id;
+    ctx.save();
+    // Juice fibres radiating from the core
+    for (let i = 0; i < 22; i++) {
+      const a = (i / 22) * TAU, inner = r * 0.2, outer = r * (0.55 + (i % 3) * 0.07);
+      line(ctx, Math.cos(a) * inner, Math.sin(a) * inner, Math.cos(a) * outer, Math.sin(a) * outer, 'rgba(255,255,255,0.2)', 1);
+    }
+    if (id === 'banana') for (let i = 0; i < 9; i++) dot(ctx, Math.cos(i * 2.1) * r * 0.2, Math.sin(i * 2.1) * r * 0.2, 1.6, '#6b4a1f');
+    if (id === 'pineapple') { dot(ctx, 0, 0, r * 0.22, '#fff0a0'); for (let i = 0; i < 12; i++) dot(ctx, Math.cos(i * TAU / 12) * r * 0.62, Math.sin(i * TAU / 12) * r * 0.62, 2, '#c98a00'); }
+    // Wet highlights
+    dot(ctx, -r * 0.35, -r * 0.38, r * 0.11, 'rgba(255,255,255,0.45)');
+    dot(ctx, -r * 0.16, -r * 0.52, r * 0.05, 'rgba(255,255,255,0.6)');
+    ctx.restore();
+  };
+
+  ArcadeBackground.prototype.splat = function (x, y, color) {
+    this.splats = this.splats || [];
+    this.splats.push({ x, y, color, life: 1, seed: Math.random() * TAU });
+    if (this.splats.length > 14) this.splats.shift();
+  };
+  const scene = ArcadeBackground.prototype.render;
+  ArcadeBackground.prototype.render = function (ctx, dt = 1) {
+    scene.call(this, ctx, dt);
+    const w = this.w, h = this.h;
+    if (!w || !h) return;
+    ctx.save();
+    // Cool key light and warm rim light
+    [[0.15, 0.1, '0,190,255'], [0.9, 0.95, '255,110,40']].forEach(([fx, fy, rgb]) => {
+      const g = ctx.createRadialGradient(w * fx, h * fy, 0, w * fx, h * fy, Math.max(w, h) * 0.65);
+      g.addColorStop(0, `rgba(${rgb},0.13)`);
+      g.addColorStop(1, `rgba(${rgb},0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.fill();
+    });
+    for (let i = 0; i < 24; i++) dot(ctx, (i * 137.5 + Math.sin(this.t * 0.01 + i) * 14) % w, h - ((i * 71 + this.t * (0.15 + (i % 4) * 0.07)) % h), 0.8 + (i % 3) * 0.5, 'rgba(180,230,255,0.25)');
+    this.splats = (this.splats || []).filter(s => (s.life -= 0.008 * dt) > 0);
+    for (const s of this.splats) {
+      ctx.globalAlpha = s.life * 0.32;
+      dot(ctx, s.x, s.y, 17, s.color);
+      for (let i = 0; i < 9; i++) {
+        const a = s.seed + i * 0.7, d = 20 + (i * 13) % 34;
+        dot(ctx, s.x + Math.cos(a) * d, s.y + Math.sin(a) * d, 2 + (i % 4), s.color);
+      }
+      line(ctx, s.x, s.y, s.x, s.y + 24 + (1 - s.life) * 40, s.color, 3);
+    }
+    ctx.restore();
+  };
+
+  const blade = BladeTrail.prototype.render;
+  BladeTrail.prototype.render = function (ctx, ...rest) {
+    const p = this.points;
+    if (p.length > 2) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = this.color || '#00e5ff';
+      // Smoothed outer bloom, widening toward the blade tip
+      for (let i = 1; i < p.length - 1; i++) {
+        ctx.globalAlpha = 0.22 * (i / p.length);
+        ctx.lineWidth = 4 + 16 * (i / p.length);
+        ctx.beginPath();
+        ctx.moveTo((p[i - 1].x + p[i].x) / 2, (p[i - 1].y + p[i].y) / 2);
+        ctx.quadraticCurveTo(p[i].x, p[i].y, (p[i].x + p[i + 1].x) / 2, (p[i].y + p[i + 1].y) / 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    blade.call(this, ctx, ...rest);
+  };
+})();
