@@ -4,6 +4,23 @@
  * combo streaks, 30-second timer, accuracy calculation, and touch controls.
  */
 
+// Original inline SVG characters: three fur variants, a gold mole and a fused bomb.
+function moleArt(type, v = 0) {
+  const id = `m${type}${v % 3}`;
+  if (type === 'bomb') {
+    return `<svg viewBox="0 0 100 100" aria-label="bomb"><defs><radialGradient id="${id}" cx=".35" cy=".3"><stop stop-color="#7b8494"/><stop offset=".5" stop-color="#20242e"/><stop offset="1" stop-color="#05060a"/></radialGradient></defs><path d="M62 28q6-20 24-16" fill="none" stroke="#c9a36a" stroke-width="4"/><circle class="mole-spark" cx="86" cy="12" r="8" fill="#ffd32a"/><rect x="50" y="22" width="20" height="14" rx="3" transform="rotate(30 60 29)" fill="#555d6b"/><circle cx="48" cy="62" r="34" fill="url(#${id})" stroke="#ff4757" stroke-width="3"/><path d="M36 50l24 24M60 50L36 74" stroke="#ff4757" stroke-width="7" stroke-linecap="round"/></svg>`;
+  }
+  const [hi, mid, low] = type === 'gold' ? ['#fff6b0', '#f4b81f', '#8a5a00'] : [['#b08366', '#74503c', '#3b261c'], ['#9a9298', '#5f5860', '#2e2a32'], ['#c4976a', '#8b5e38', '#48301c']][v % 3];
+  let fur = '';
+  for (let i = 0; i < 46; i++) {
+    const x = 24 + (i * 37) % 53, y = 22 + (i * 23) % 70;
+    fur += `M${x} ${y}l${(x - 50) / 12} 5`;
+  }
+  const eye = (x) => `<g class="mole-eye"><ellipse cx="${x}" cy="42" rx="6" ry="7" fill="#120b08"/><circle cx="${x - 2}" cy="39" r="2.2" fill="#fff"/></g>`;
+  const paw = (x) => `<g transform="translate(${x} 86)"><ellipse rx="13" ry="9" fill="#e7a596"/><path d="M-7 3v7M0 4v8M7 3v7" stroke="#f6e3d3" stroke-width="3" stroke-linecap="round"/></g>`;
+  return `<svg viewBox="0 0 100 100" aria-label="${type} mole"><defs><radialGradient id="${id}" cx=".38" cy=".25" r=".85"><stop stop-color="${hi}"/><stop offset=".5" stop-color="${mid}"/><stop offset="1" stop-color="${low}"/></radialGradient></defs><circle cx="23" cy="30" r="9" fill="${mid}"/><circle cx="77" cy="30" r="9" fill="${mid}"/><path d="M14 100V52C14 22 30 9 50 9s36 13 36 43v48z" fill="url(#${id})"/><path d="${fur}" stroke="${hi}" stroke-width=".9" opacity=".65"/>${eye(35)}${eye(65)}<ellipse cx="50" cy="63" rx="20" ry="15" fill="#e9c4a8"/><ellipse cx="50" cy="55" rx="10" ry="7" fill="#e5737f"/><ellipse cx="47" cy="53" rx="3" ry="2" fill="#ffd3d8"/><path d="M44 71q6 5 12 0" fill="none" stroke="#5a2b22" stroke-width="2"/><path d="M46 73h8v6h-8z" fill="#fff"/><path d="M34 62L8 56M34 66L9 69M66 62l26-6M66 66l25 3" stroke="#fff" opacity=".7"/>${paw(24)}${paw(76)}</svg>`;
+}
+
 class WhackAMoleGame {
   constructor(container, sound) {
     this.container = container;
@@ -110,7 +127,7 @@ class WhackAMoleGame {
       hole.innerHTML = `
         <div class="mole-chamber">
           <div class="mole-creature" data-hole="${i}">
-            <div class="mole-sprite">🐹</div>
+            <div class="mole-sprite">${moleArt('mole', i)}</div>
           </div>
         </div>
         <div class="mole-rim"></div>
@@ -123,12 +140,17 @@ class WhackAMoleGame {
       }, { passive: false });
       creature.addEventListener('mousedown', () => this.whack(i));
 
+      hole.addEventListener?.('pointerdown', (e) => {
+        this.swingHammer(hole, e);
+        this.whack(i); // the whole hole is the target, so hits register during the pop-up animation
+      });
       this.boardEl.appendChild(hole);
       this.holes.push(hole);
     }
   }
 
   start() {
+    this.boardEl.classList?.remove('mole-frozen');
     this.clearAllMoles();
     clearInterval(this.timerInterval);
     clearInterval(this.spawnInterval);
@@ -161,12 +183,14 @@ class WhackAMoleGame {
     }, 1000);
 
     // Spawner loop
+    this.sound?.playArcade?.('start');
     this.scheduleNextSpawn();
   }
 
   pause() {
     if (this.state !== 'PLAYING') return;
     this.state = 'PAUSED';
+    this.boardEl.classList?.add('mole-frozen');
     this.overlayTitle.textContent = 'PAUSED';
     this.overlayDesc.textContent = 'Mallets down. Press RESUME or P to jump back into the cyber vault.';
     this.overlayStats.classList.add('hidden');
@@ -175,6 +199,7 @@ class WhackAMoleGame {
   }
 
   resume() {
+    this.boardEl.classList?.remove('mole-frozen');
     if (this.state !== 'PAUSED') return;
     this.state = 'PLAYING';
     this.overlay.classList.add('hidden');
@@ -188,7 +213,9 @@ class WhackAMoleGame {
   scheduleNextSpawn() {
     clearTimeout(this.spawnTimeout); // keep exactly one spawn chain alive across pause/resume
     if (this.state !== 'PLAYING') return;
-    const delay = 450 + Math.random() * 450;
+    // Spawns quicken steadily over the 30-second round
+    const progress = (30 - this.timer) / 30;
+    const delay = (450 + Math.random() * 450) * (1.15 - 0.4 * progress);
     this.spawnTimeout = setTimeout(() => {
       this.popMole();
       this.scheduleNextSpawn();
@@ -209,23 +236,24 @@ class WhackAMoleGame {
     const roll = Math.random();
 
     let type = 'mole';
-    let symbol = '🐹';
     let duration = 900 + Math.random() * 400;
 
     if (roll < 0.22) {
       type = 'gold';
-      symbol = '⭐';
       duration = 750; // faster
     } else if (roll < 0.42) {
       type = 'bomb';
-      symbol = '💣';
       duration = 1100;
     }
 
+    duration *= 1.12 - 0.27 * ((30 - this.timer) / 30);
+
     const creature = this.holes[idx]?.querySelector('.mole-creature');
     if (!creature) return;
+    this.sound?.playArcade?.(type === 'bomb' ? 'warn' : type === 'gold' ? 'gold' : 'pop');
+    if (type === 'gold') this.burst(idx, 'gold', '★');
     const sprite = creature.querySelector?.('.mole-sprite');
-    if (sprite) sprite.textContent = symbol;
+    if (sprite) sprite.innerHTML = moleArt(type, Math.floor(Math.random() * 3));
 
     creature.className = `mole-creature active type-${type}`;
 
@@ -245,6 +273,40 @@ class WhackAMoleGame {
     creature.classList.remove('active', 'whacked', 'type-mole', 'type-gold', 'type-bomb');
   }
 
+  swingHammer(hole, e) {
+    if (this.state !== 'PLAYING' || !hole.getBoundingClientRect) return;
+    this.sound?.playArcade?.('swing');
+    const box = hole.getBoundingClientRect();
+    const hammer = document.createElement('i');
+    hammer.className = 'mole-hammer';
+    hammer.style.left = `${((e.clientX - box.left) / box.width) * 100}%`;
+    hammer.style.top = `${((e.clientY - box.top) / box.height) * 100}%`;
+    hole.appendChild(hammer);
+    setTimeout(() => hammer.remove(), 260);
+  }
+
+  // Debris and floating score at the struck hole
+  burst(idx, kind, label) {
+    const hole = this.holes[idx];
+    if (!hole?.getBoundingClientRect) return;
+    const fx = document.createElement('span');
+    fx.className = `mole-fx fx-${kind}`;
+    const lite = typeof navigator !== 'undefined' && navigator.hardwareConcurrency <= 4;
+    const n = (kind === 'mole' ? 8 : 16) / (lite ? 2 : 1);
+    for (let i = 0; i < n; i++) {
+      const bit = document.createElement('i');
+      const a = (i / n) * Math.PI * 2, d = 45 + (i % 3) * 18;
+      bit.style.setProperty('--x', `${Math.cos(a) * d}px`);
+      bit.style.setProperty('--y', `${Math.sin(a) * d}px`);
+      fx.appendChild(bit);
+    }
+    const text = document.createElement('b');
+    text.textContent = label;
+    fx.appendChild(text);
+    hole.appendChild(fx);
+    setTimeout(() => fx.remove(), 650);
+  }
+
   clearAllMoles() {
     for (let i = 0; i < 9; i++) {
       this.hideMole(i);
@@ -255,7 +317,8 @@ class WhackAMoleGame {
   whack(idx) {
     if (this.state !== 'PLAYING') return;
     const mole = this.activeMoles[idx];
-    if (!mole) return;
+    if (!mole || mole.hit) return;
+    mole.hit = true; // one mole scores once
 
     this.whacks++;
     const creature = this.holes[idx].querySelector('.mole-creature');
@@ -267,6 +330,9 @@ class WhackAMoleGame {
       this.combo = 0;
       this.score = Math.max(0, this.score - 15);
       this.sound?.playBombExplosion();
+      this.burst(idx, 'boom', '-15');
+      this.boardEl.classList?.add('quake');
+      setTimeout(() => this.boardEl.classList?.remove('quake'), 350);
 
       // Shake hole
       this.holes[idx].classList.add('shake');
@@ -282,6 +348,9 @@ class WhackAMoleGame {
       const earned = Math.floor(pts * multiplier);
 
       this.score += earned;
+      this.burst(idx, mole.type, `+${earned}`);
+      this.sound?.playArcade?.('thud');
+      if (this.combo === 2 || this.combo % 4 === 0) this.sound?.playArcade?.('combo');
 
       if (mole.type === 'gold') {
         this.sound?.playPowerup();
@@ -333,6 +402,7 @@ class WhackAMoleGame {
     clearInterval(this.timerInterval);
     clearInterval(this.spawnInterval);
     this.state = 'PAUSED';
+    this.boardEl.classList?.add('mole-frozen');
   }
 }
 

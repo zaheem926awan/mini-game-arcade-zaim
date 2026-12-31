@@ -397,10 +397,10 @@ class BlockClassicGame {
       const lineScores = [0, 100, 300, 500, 800];
       this.score += (lineScores[linesCleared] || 1000) * this.level;
       this.lines += linesCleared;
-      this.sound?.playScore();
+      this.sound?.playCombo?.(linesCleared);
 
       if (linesCleared === 4) {
-        this.sound?.playWin();
+        this.sound?.playWin?.();
       }
 
       this.level = Math.floor(this.lines / 10) + 1;
